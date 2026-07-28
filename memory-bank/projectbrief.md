@@ -2,7 +2,7 @@
 
 ## Project Name
 
-Fitness Coaching Platform
+**Move Over** — Personal Training & Fitness Coaching Platform
 
 ---
 
@@ -10,7 +10,7 @@ Fitness Coaching Platform
 
 Build a production-ready fitness coaching platform that enables fitness professionals to sell programmes, deliver digital content, manage members, and grow their online coaching business.
 
-The platform should provide a premium experience for both coaches and customers while allowing the coach to manage the system independently without ongoing developer support.
+The platform provides a premium experience for both coaches and customers while allowing the coach to manage the system independently without ongoing developer support.
 
 ---
 
@@ -18,7 +18,7 @@ The platform should provide a premium experience for both coaches and customers 
 
 Create a scalable foundation for a modern online fitness business.
 
-The platform should combine:
+The platform combines:
 
 - professional marketing website
 - content management system
@@ -27,7 +27,7 @@ The platform should combine:
 - workout content delivery
 - business management capabilities
 
-The system should be built as a reusable foundation that can support future fitness businesses and SaaS-style growth.
+The system is built as a reusable foundation that can support future fitness businesses and SaaS-style growth.
 
 ---
 
@@ -35,7 +35,7 @@ The system should be built as a reusable foundation that can support future fitn
 
 ### Fitness Coaches
 
-The platform should help coaches:
+The platform helps coaches:
 
 - showcase their expertise
 - sell fitness programmes
@@ -45,7 +45,7 @@ The platform should help coaches:
 
 ### Customers
 
-The platform should allow customers to:
+The platform allows customers to:
 
 - discover programmes
 - purchase fitness products
@@ -57,15 +57,15 @@ The platform should allow customers to:
 
 ## Core Product Goals
 
-The platform should be:
+The platform is:
 
 ### Professional
 
-Provide a premium experience that builds trust and represents a serious fitness brand.
+Provides a premium experience that builds trust and represents a serious fitness brand.
 
 ### Easy To Manage
 
-Non-technical users should be able to:
+Non-technical users can:
 
 - update content
 - manage programmes
@@ -77,7 +77,7 @@ without developer assistance.
 
 ### Scalable
 
-The architecture should support future growth:
+The architecture supports future growth:
 
 - more programmes
 - more users
@@ -86,7 +86,7 @@ The architecture should support future growth:
 
 ### Fast And Reliable
 
-Prioritize:
+Prioritizes:
 
 - performance
 - accessibility
@@ -97,13 +97,13 @@ Prioritize:
 
 ## Core Capabilities
 
-The platform should support:
+The platform supports:
 
 ### Marketing Website
 
-- homepage
+- homepage with hero, features, and CTA sections
 - about section
-- programmes
+- programmes listing and detail pages
 - testimonials
 - FAQs
 - contact
@@ -111,7 +111,7 @@ The platform should support:
 
 ### Content Management
 
-Administrators should manage:
+Administrators manage:
 
 - pages
 - images
@@ -131,7 +131,7 @@ Support:
 
 ### Member Experience
 
-Customers should have access to:
+Customers access:
 
 - account area
 - purchased programmes
@@ -143,18 +143,18 @@ Customers should have access to:
 Support:
 
 - workout videos
-- external video integrations
+- external video integrations (YouTube/Vimeo)
 - organised content libraries
 
 ### Payments
 
-Support secure purchasing workflows.
+Support secure purchasing workflows via Stripe.
 
 ---
 
 ## Product Principles
 
-The platform should follow these principles:
+The platform follows these principles:
 
 - premium user experience
 - simple content management

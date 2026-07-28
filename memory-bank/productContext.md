@@ -2,7 +2,7 @@
 
 ## Product Purpose
 
-This platform exists to help fitness professionals build and operate a modern online coaching business.
+Move Over is a fitness coaching platform that helps fitness professionals build and operate a modern online coaching business.
 
 Many coaches have expertise but lack a professional digital system for:
 
@@ -31,7 +31,7 @@ Fitness coaches often depend on disconnected tools for:
 
 This creates unnecessary complexity and makes growth difficult.
 
-The platform should bring these capabilities together into one manageable system.
+The platform brings these capabilities together into one manageable system.
 
 ---
 
@@ -45,13 +45,13 @@ Customers need a simple and professional experience to:
 - track their resources
 - interact with the coaching platform
 
-The experience should feel trustworthy, modern, and easy to use.
+The experience feels trustworthy, modern, and easy to use.
 
 ---
 
 ## User Experience Goals
 
-The platform should create a feeling of:
+The platform creates a feeling of:
 
 - professionalism
 - trust
@@ -59,17 +59,17 @@ The platform should create a feeling of:
 - simplicity
 - progress
 
-Users should not feel overwhelmed by technology.
+Users do not feel overwhelmed by technology.
 
-The coach should feel confident managing their business.
+The coach feels confident managing their business.
 
-Customers should feel they are using a premium fitness service.
+Customers feel they are using a premium fitness service.
 
 ---
 
 ## Business Goals
 
-The platform should help fitness professionals:
+The platform helps fitness professionals:
 
 - increase online revenue opportunities
 - reduce dependence on manual processes
@@ -83,15 +83,15 @@ The platform should help fitness professionals:
 
 ### Simplicity
 
-Complex systems should feel simple to use.
+Complex systems feel simple to use.
 
-Administrative tasks should be straightforward.
+Administrative tasks are straightforward.
 
 ---
 
 ### Trust
 
-The platform should communicate quality through:
+The platform communicates quality through:
 
 - design
 - performance
@@ -102,15 +102,15 @@ The platform should communicate quality through:
 
 ### Independence
 
-The coach should be able to manage everyday operations without developer involvement.
+The coach can manage everyday operations without developer involvement.
 
-The system should empower non-technical users.
+The system empowers non-technical users.
 
 ---
 
 ### Growth
 
-The platform should support future expansion:
+The platform supports future expansion:
 
 - additional programmes
 - more customers
@@ -123,7 +123,7 @@ The platform should support future expansion:
 
 ### Coach Expectations
 
-A coach should be able to:
+A coach can:
 
 - update website content
 - manage programmes
@@ -137,7 +137,7 @@ without needing technical knowledge.
 
 ### Customer Expectations
 
-Customers should be able to:
+Customers can:
 
 - browse confidently
 - purchase easily
@@ -149,6 +149,6 @@ Customers should be able to:
 
 ## Long-Term Vision
 
-The platform should become a reusable foundation for online fitness businesses.
+The platform becomes a reusable foundation for online fitness businesses.
 
-It should not only solve one coach's needs but provide a scalable product architecture that can support different coaching businesses in the future.
+It is not only a solution for one coach's needs but a scalable product architecture that can support different coaching businesses in the future.

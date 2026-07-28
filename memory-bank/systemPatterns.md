@@ -18,6 +18,7 @@ The system combines a public marketing experience, content management, digital p
 
 The application is organized around clear boundaries:
 
+```
 Frontend Experience
 |
 Application Logic
@@ -25,6 +26,7 @@ Application Logic
 Backend Services
 |
 CMS / Database / External Services
+```
 
 Each layer has a clear responsibility.
 
@@ -44,7 +46,15 @@ Core principles:
 - feature-oriented organization
 - shared design system
 
-The application should avoid unnecessary client-side complexity.
+The application avoids unnecessary client-side complexity.
+
+### Route Groups
+
+The application uses Next.js route groups to separate concerns:
+
+- `app/(app)/` — Public-facing marketing and content routes
+- `app/(payload)/` — Auto-generated Payload CMS admin (do not modify)
+- `app/my-route/` — Example custom route (currently commented out)
 
 ---
 
@@ -68,15 +78,13 @@ Preferred approach:
 - SEO-focused rendering
 - optimized performance
 
----
-
 ## Authenticated Experience
 
 Examples:
 
 - member dashboard
 - account area
-- purchased content
+- purchased programmes
 - user-specific features
 
 Preferred approach:
@@ -91,6 +99,7 @@ Preferred approach:
 
 Data flow should remain predictable:
 
+```
 User Interaction
 |
 UI Component
@@ -100,6 +109,7 @@ Action / Service Layer
 Backend Logic
 |
 Database / External Service
+```
 
 Avoid placing business rules directly inside UI components.
 
@@ -109,7 +119,7 @@ Avoid placing business rules directly inside UI components.
 
 ## Public Data
 
-Public content should primarily use server-side access.
+Public content primarily uses server-side access.
 
 Examples:
 
@@ -123,11 +133,9 @@ The goal:
 - fast initial load
 - simple architecture
 
----
-
 ## Application Data
 
-Authenticated application data should use TanStack Query where appropriate.
+Authenticated application data uses TanStack Query where appropriate.
 
 Examples:
 
@@ -160,19 +168,34 @@ Responsibilities include:
 - structured content
 - backend operations
 
-CMS structures should represent business concepts rather than technical database structures.
+CMS structures represent business concepts rather than technical database structures.
+
+### Collection Groups
+
+Collections are organized into admin groups for clarity:
+
+- **Fitness Content**: Programmes, Programme Phases, Programme Days, Workouts, Exercises
+- **Commerce**: Purchases
+- **Content**: Testimonials, FAQs, Pages
+- **System**: Users, Media
+
+### Draft/Publish Workflow
+
+Programmes and Pages use `versions.drafts: true` for content staging.
+
+The `publicRead` access function filters content by `_status: "published"` for non-admin/coach users.
 
 ---
 
 # Business Logic Pattern
 
-Business logic should be isolated from:
+Business logic is isolated from:
 
 - UI components
 - CMS configuration
 - database implementation details
 
-Important workflows should have clear locations.
+Important workflows have clear locations.
 
 Examples:
 
@@ -181,24 +204,44 @@ Examples:
 - customer workflows
 - content permissions
 
+### Access Control Functions
+
+Access control is centralized in `cms/access/index.ts`:
+
+- `isAdminOrCoach` — collection-level access for admin and coach roles
+- `isAdmin` — collection-level access for admin role only
+- `isSelf` — row-level access scoping customers to their own data
+- `isAdminOrCoachField` — field-level access for admin and coach roles
+- `publicRead` — public read access for published content
+
 ---
 
 # Component Architecture
 
 The UI follows a layered component approach.
 
+```
 ui/
-reusable primitives
+  reusable primitives
 
 components/
-shared product components
+  shared product components
 
 features/
-feature-specific components
+  feature-specific components
+```
 
 Shared components should be created when reuse is meaningful.
 
 Avoid premature abstraction.
+
+### Current Components
+
+- `components/ui/button.tsx` — Button primitive using @base-ui/react, with cva variants
+
+### Utilities
+
+- `lib/utils.ts` — `cn()` function combining clsx and tailwind-merge
 
 ---
 
@@ -206,12 +249,37 @@ Avoid premature abstraction.
 
 The application uses:
 
-- shadcn/ui as component foundations
-- Tailwind CSS for styling
-- custom theme tokens
+- shadcn/ui (base-lyra style) as component foundations
+- Tailwind CSS v4 for styling
+- custom theme tokens (OKLCH color system, dark mode)
+- hugeicons icon library
+- @base-ui/react for accessible primitives
 - reusable UI patterns
 
 The goal is a unique premium product experience rather than default component styling.
+
+### Color System
+
+Colors use OKLCH color space with semantic tokens:
+
+- `--primary`, `--primary-foreground`
+- `--secondary`, `--secondary-foreground`
+- `--muted`, `--muted-foreground`
+- `--accent`, `--accent-foreground`
+- `--background`, `--foreground`
+- `--card`, `--card-foreground`
+- `--border`, `--input`, `--ring`
+- `--destructive`
+- `--chart-1` through `--chart-5`
+- Sidebar tokens
+
+### Typography
+
+Fonts: Geist Sans (sans), Geist Mono (mono), JetBrains Mono (code).
+
+### Dark Mode
+
+Dark mode implemented via `.dark` class with inverted color tokens.
 
 ---
 
@@ -223,6 +291,18 @@ Frontend restrictions are only user experience improvements.
 
 Actual permissions must always be enforced server-side.
 
+### User Roles
+
+- **admin** — Full system access
+- **coach** — Full content management access
+- **customer** — Own data only, scoped by `isSelf` access
+
+### Auth Collection
+
+Users collection uses Payload's built-in `auth: true` with email/password authentication.
+
+The `role` field has create/update access restricted to admin only.
+
 ---
 
 # External Services Pattern
@@ -231,29 +311,40 @@ External services should be isolated.
 
 Examples:
 
-- payments
-- email
-- file storage
-- analytics
+- payments (Stripe)
+- email (Resend)
+- file storage (Cloudflare R2)
+- analytics (PostHog)
+- monitoring (Sentry)
 
 Integrations should not be scattered throughout the application.
+
+### Planned Integrations
+
+- **Stripe** — Checkout sessions, webhook handling, purchase records
+- **Cloudflare R2** — Media storage (configured in .env.example, not yet in payload.config.ts)
+- **Resend** — Transactional emails
+- **Sentry** — Error monitoring (configured in .env.example, not yet in code)
+- **PostHog** — Product analytics (planned)
 
 ---
 
 # Media Architecture
 
-Media handling should support:
+Media handling supports:
 
 - workout videos
 - images
 - content resources
 
-Media workflows should consider:
+Media workflows consider:
 
-- storage
-- permissions
+- storage (Cloudflare R2 planned)
+- permissions (public read)
 - performance
 - organization
+
+The `Media` collection is a standard Payload upload collection with an `alt` field.
 
 ---
 
@@ -269,3 +360,14 @@ Consider:
 - Does this fit existing patterns?
 
 Avoid adding complexity without a clear requirement.
+
+---
+
+# Development Workflow
+
+1. Understand existing architecture
+2. Implement changes following project patterns
+3. Validate locally
+4. Run checks (lint, type-check)
+5. Update documentation
+6. Update Memory Bank when necessary

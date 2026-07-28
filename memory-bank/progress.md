@@ -2,7 +2,9 @@
 
 ## Project Status
 
-Status: Phase 1 — CMS Collections + Public Layout Complete
+Status: **Phase 1 — Project Foundation Complete**
+
+The project has a solid foundation with CMS collections, public frontend, and all configuration in place. Ready to proceed with Phase 2 (authentication and member experience).
 
 ---
 
@@ -10,20 +12,24 @@ Status: Phase 1 — CMS Collections + Public Layout Complete
 
 ### Engineering Foundation
 
-- `.clinerules` structure created with all guidelines
+- `.clinerules` structure created with all guidelines (00-core-engineering through 09-definition-of-done)
 - Engineering standards, architecture, frontend, backend, UI, security, testing, documentation rules defined
+- Memory Bank structure created (projectbrief, productContext, activeContext, systemPatterns, techContext, progress)
 
 ### Product Documentation
 
-- Project brief, product context, system patterns, technical context
+- Project brief, product context, system patterns, technical context — all updated and accurate
 
 ### Project Setup
 
 - Next.js 16.2.12 initialized with TypeScript strict mode
 - Payload CMS 3.86.0 configured with PostgreSQL adapter
-- shadcn/ui + Tailwind CSS v4 configured
-- ESLint configured
-- `.env.example` created
+- shadcn/ui (base-lyra style, taupe base color, hugeicons icon library) + Tailwind CSS v4 configured
+- ESLint configured (eslint-config-next with core-web-vitals and typescript)
+- Prettier configured
+- Husky and lint-staged configured (prepare script in package.json)
+- pnpm-workspace.yaml configured with sharp overrides and allowBuilds
+- `.env.example` created with all required variables
 
 ### CMS Collections (11 total)
 
@@ -35,68 +41,79 @@ Status: Phase 1 — CMS Collections + Public Layout Complete
 ### Access Control
 
 - `cms/access/index.ts` — admin, coach, customer role checks
+- `isAdminOrCoach`, `isAdmin`, `isSelf`, `isAdminOrCoachField`, `publicRead` functions
 - Public read access for content, admin/coach write
+- Purchases: read is admin/coach only, create disabled (Stripe webhook)
+- Draft/publish workflow for Programmes and Pages
 
 ### Public Frontend
 
 - App layout with header (logo, nav, sign in) and footer
-- Homepage with hero section, feature cards, CTA
+- Homepage with hero section, feature cards, CTA section
+- Brand identity: "Move Over" — Personal Training & Fitness Coaching
+- Tailwind CSS v4 with OKLCH color system and dark mode
+- Fonts: Geist Sans, Geist Mono, JetBrains Mono
+- shadcn/ui Button component using @base-ui/react
+
+### Generated Types
+
+- `payload-types.ts` generated (731 lines) — up-to-date with current collections
 
 ---
 
 ## In Progress
 
-- Type errors from stale `payload-types.ts` (needs regeneration)
+- None (Phase 1 fully complete)
 
 ---
 
 ## Remaining
 
-### Infrastructure
-
-- [ ] Husky git hooks (needs install)
-- [ ] GitHub Actions CI/CD
-- [ ] Sentry monitoring
-
-### Auth (Phase 3)
+### Phase 2: Authentication & Member Experience
 
 - [ ] Login page
 - [ ] Signup page
 - [ ] Session management
+- [ ] Programme listing page (public, server-side data)
+- [ ] Programme detail page (public, server-side data)
+- [ ] About page (using Pages CMS collection)
 
-### Pages (Phase 4)
-
-- [ ] Programme listing page
-- [ ] Programme detail page
-- [ ] About page
-
-### Member Experience (Phase 4)
-
-- [ ] Dashboard layout
-- [ ] Purchased programmes list
-- [ ] Workout viewer
-
-### Payments (Phase 5)
+### Phase 3: Payments & Access Control
 
 - [ ] Stripe checkout integration
 - [ ] Webhook handler
 - [ ] Purchase-to-access flow
+- [ ] Purchased programmes list (member area)
+- [ ] Workout viewer (member area)
 
-### Polish (Phase 6)
+### Phase 4: Infrastructure & Polish
 
-- [ ] Loading states
-- [ ] Error states
-- [ ] Responsive polish
+- [ ] Install Husky git hooks
+- [ ] GitHub Actions CI/CD
+- [ ] Sentry monitoring integration
+- [ ] Cloudflare R2 storage integration
+- [ ] Resend email integration
 - [ ] Testing infrastructure
 - [ ] Tests
+- [ ] Loading states
+- [ ] Error states
+- [ ] Empty states
+- [ ] Responsive polish
+- [ ] Update README.md (currently default Next.js boilerplate)
 
 ---
 
 ## Known Issues
 
-- `payload-types.ts` needs regeneration (requires database connection)
-- TypeScript errors on `role` property — will resolve when types are regenerated
-- Collection slug type errors — same root cause
+- README.md is still the default Next.js boilerplate — needs updating with project-specific documentation
+- `app/my-route/route.ts` is a commented-out example route — can be removed or used as a template
+- Husky is in devDependencies with `prepare: husky` script, but git hooks may need to be installed manually
+- Cloudflare R2 is configured in `.env.example` but not yet implemented in `payload.config.ts`
+- Sentry is configured in `.env.example` but not yet integrated in code
+- Stripe is configured in `.env.example` but not yet integrated in code
+- No auth routes exist yet (login/signup pages referenced in layout but not created)
+- No programme listing/detail pages exist yet (links in layout/page point to /programmes and /about)
+- No member dashboard exists yet
 
 ---
 
@@ -105,3 +122,7 @@ Status: Phase 1 — CMS Collections + Public Layout Complete
 - Do not modify `app/(payload)/` files — they are auto-generated by Payload
 - All CMS content should be structured using the CMS admin panel
 - Follow `.clinerules` and Memory Bank documentation
+- `payload-types.ts` is auto-generated — regenerate with `pnpm generate:types` after collection changes
+- The `role` field on Users has create/update access restricted to admin only
+- Purchases collection create access is disabled — purchases are created via Stripe webhook
+- Use `pnpm` as the package manager (not npm or yarn)
