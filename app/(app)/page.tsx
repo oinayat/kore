@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 
 import config from "@/payload.config";
 import "./globals.css";
+import { Button } from "@/components/ui/button";
 
 export default async function HomePage() {
   const headers = await getHeaders();
@@ -52,6 +53,14 @@ export default async function HomePage() {
         <a className="codeLink" href={fileURL}>
           <code>app/(app)/page.tsx</code>
         </a>
+        <Button variant="default">Something?</Button>
+        <Button variant="destructive">Something?</Button>
+        <Button variant="ghost">Something?</Button>
+        <Button variant="link">Something?</Button>
+        <Button variant="outline">Something?</Button>
+        <Button variant="secondary" disabled>
+          Something?
+        </Button>
       </div>
     </div>
   );
