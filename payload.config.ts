@@ -5,8 +5,8 @@ import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
 
-import { Users } from "./collections/Users";
-import { Media } from "./collections/Media";
+import { Users } from "./cms/collections/Users";
+import { Media } from "./cms/collections/Media";
 import { Programmes } from "./cms/collections/Programmes";
 import { ProgrammePhases } from "./cms/collections/ProgrammePhases";
 import { ProgrammeDays } from "./cms/collections/ProgrammeDays";

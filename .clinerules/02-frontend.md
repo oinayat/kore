@@ -63,6 +63,8 @@ Type errors should be treated as design problems, not obstacles.
 
 # Next.js Guidelines
 
+@AGENTS.md
+
 Use modern Next.js patterns.
 
 Prefer:
