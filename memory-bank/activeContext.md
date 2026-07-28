@@ -2,9 +2,7 @@
 
 ## Current Focus
 
-Project initialization and architecture preparation.
-
-The project foundation is being established before implementation begins.
+Phase 1 is in progress: CMS collections created and public layout built.
 
 ---
 
@@ -12,86 +10,72 @@ The project foundation is being established before implementation begins.
 
 Phase 1: Project Foundation
 
-Completed:
+### Completed
 
-- Cline rules created
-- Engineering standards defined
-- Architecture principles defined
-- Data strategy defined
-- Backend approach defined
-- UI system principles defined
-- Security guidelines defined
-- Testing philosophy defined
-- Documentation workflow defined
+- `.clinerules` and Memory Bank structure created
+- Next.js 16.2.12 + Payload CMS 3.86.0 initialized
+- shadcn/ui with Tailwind CSS v4 configured
+- PostgreSQL adapter configured
+- ESLint and TypeScript strict mode configured
 
-Memory Bank initialization in progress.
+### CMS Collections Created
 
----
+**Fitness Content group:**
 
-## Current Decisions
+- `Programmes` — Fitness programmes with pricing, cover image, phases
+- `Programme Phases` — Phases within a programme
+- `Programme Days` — Days within a phase
+- `Workouts` — Workout sessions with video, exercises
+- `Exercises` — Exercise definitions with sets/reps/video
 
-### Architecture
+**Commerce group:**
 
-The application will use a modern full-stack architecture with:
+- `Purchases` — Payment records with Stripe tracking
 
-- Next.js application framework
-- Payload CMS as backend and CMS layer
-- PostgreSQL database
-- TanStack Query for application server state
-- shadcn/ui as UI foundation
-- Tailwind CSS for styling
+**Content group:**
 
----
+- `Testimonials` — Client testimonials
+- `FAQs` — Frequently asked questions
+- `Pages` — Editable CMS pages
 
-### Frontend Approach
+**Users:**
 
-Current decisions:
+- Added `role` field (admin / coach / customer)
+- Added `name` field
 
-- Server Components by default
-- Client Components only when required
-- Public content optimized for SEO
-- Interactive application experiences use appropriate client state patterns
+### Access Control
 
----
+- `cms/access/index.ts` created with role-based access functions
+- Admin and coach roles have full content access
+- Customers are scoped to their own data
 
-### Data Approach
+### Public Frontend
 
-Current decisions:
+- Root layout with header, footer, site metadata
+- Homepage with hero, features, and CTA sections
+- Navigation links to Programmes, About, Sign In
 
-- Public content uses server-side data patterns
-- Authenticated application experiences use TanStack Query where appropriate
-- Server state should not be duplicated unnecessarily
+### Environment
 
----
-
-## Current Work
-
-Preparing the project environment and documentation foundation.
-
-No application code has been generated yet.
+- `.env.example` created with all required variables
 
 ---
 
 ## Next Steps
 
-1. Complete remaining Memory Bank initialization
-2. Review architecture decisions
-3. Initialize application repository
-4. Configure development environment
-5. Implement core platform foundation
-6. Build features incrementally
+1. Set up Husky and GitHub Actions CI/CD (need user to install Husky)
+2. Build auth routes (login, signup)
+3. Build programme listing and detail pages
+4. Build member dashboard
+5. Integrate Stripe payments
+6. Add Sentry monitoring
+7. Configure testing infrastructure
 
 ---
 
 ## Active Considerations
 
-Future decisions that need evaluation:
-
-- final deployment architecture
-- database hosting choice
-- media delivery strategy
-- authentication workflows
-- content access model
-- payment flow implementation
-
-These decisions should be documented when finalized.
+- `payload-types.ts` needs regeneration (requires database connection)
+- Deployment platform still flexible
+- Database hosting to be decided during deployment phase
+- Media storage strategy to be finalized

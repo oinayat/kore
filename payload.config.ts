@@ -7,6 +7,15 @@ import sharp from "sharp";
 
 import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
+import { Programmes } from "./cms/collections/Programmes";
+import { ProgrammePhases } from "./cms/collections/ProgrammePhases";
+import { ProgrammeDays } from "./cms/collections/ProgrammeDays";
+import { Workouts } from "./cms/collections/Workouts";
+import { Exercises } from "./cms/collections/Exercises";
+import { Purchases } from "./cms/collections/Purchases";
+import { Testimonials } from "./cms/collections/Testimonials";
+import { Faqs } from "./cms/collections/Faqs";
+import { Pages } from "./cms/collections/Pages";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -18,7 +27,19 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [
+    Users,
+    Media,
+    Programmes,
+    ProgrammePhases,
+    ProgrammeDays,
+    Workouts,
+    Exercises,
+    Purchases,
+    Testimonials,
+    Faqs,
+    Pages,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
