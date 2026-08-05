@@ -4,6 +4,8 @@
 
 Phase 1 is complete: CMS collections created, public layout built, and project foundation established. The project is ready to move into Phase 2 (authentication and member experience).
 
+Project status verified at commit `d50e63d` (2026-07-28): working tree clean, husky pre-commit hook installed and verified, `.env.example` committed as a safe template.
+
 ---
 
 ## Current Phase
@@ -18,8 +20,9 @@ Phase 1: Project Foundation — **Complete**
 - PostgreSQL adapter configured
 - ESLint and TypeScript strict mode configured
 - Husky and lint-staged configured (prepare script in package.json)
+- `.husky/pre-commit` hook installed with `pnpm exec lint-staged` — verified working (commit c343601)
 - Prettier configured
-- `.env.example` created with all required variables
+- `.env.example` created with all required variables and committed (whitelisted in `.gitignore` via `!.env.example`)
 
 ### CMS Collections Created (11 total)
 
@@ -133,12 +136,11 @@ move-over/
 
 ### Phase 4: Infrastructure & Polish
 
-1. Install Husky git hooks
-2. Set up GitHub Actions CI/CD
-3. Add Sentry monitoring
-4. Configure testing infrastructure
-5. Add loading, error, and empty states
-6. Responsive polish
+1. Set up GitHub Actions CI/CD
+2. Add Sentry monitoring
+3. Configure testing infrastructure
+4. Add loading, error, and empty states
+5. Responsive polish
 
 ---
 
@@ -155,4 +157,4 @@ move-over/
 - No member dashboard built yet
 - README.md is still the default Next.js boilerplate — needs updating
 - `app/my-route/route.ts` is a commented-out example route
-- Husky is in devDependencies with `prepare: husky` script, but hooks may need installation
+- Husky pre-commit hook is installed (`pnpm exec lint-staged`) and verified working

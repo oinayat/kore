@@ -28,8 +28,9 @@ The project has a solid foundation with CMS collections, public frontend, and al
 - ESLint configured (eslint-config-next with core-web-vitals and typescript)
 - Prettier configured
 - Husky and lint-staged configured (prepare script in package.json)
+- `.husky/pre-commit` hook installed (`pnpm exec lint-staged`) and verified working (commit c343601)
 - pnpm-workspace.yaml configured with sharp overrides and allowBuilds
-- `.env.example` created with all required variables
+- `.env.example` created with all required variables and committed (whitelisted via `!.env.example` in `.gitignore` and `.clineignore`)
 
 ### CMS Collections (11 total)
 
@@ -88,7 +89,7 @@ The project has a solid foundation with CMS collections, public frontend, and al
 
 ### Phase 4: Infrastructure & Polish
 
-- [ ] Install Husky git hooks
+- [x] Install Husky git hooks (pre-commit with lint-staged, verified in commit c343601)
 - [ ] GitHub Actions CI/CD
 - [ ] Sentry monitoring integration
 - [ ] Cloudflare R2 storage integration
@@ -107,7 +108,6 @@ The project has a solid foundation with CMS collections, public frontend, and al
 
 - README.md is still the default Next.js boilerplate — needs updating with project-specific documentation
 - `app/my-route/route.ts` is a commented-out example route — can be removed or used as a template
-- Husky is in devDependencies with `prepare: husky` script, but git hooks may need to be installed manually
 - Cloudflare R2 is configured in `.env.example` but not yet implemented in `payload.config.ts`
 - Sentry is configured in `.env.example` but not yet integrated in code
 - Stripe is configured in `.env.example` but not yet integrated in code
