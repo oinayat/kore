@@ -80,6 +80,40 @@ Always use official documentation.
 
 ---
 
+# Documentation Sources
+
+Use `grounded-docs` MCP as the source of truth for external library APIs.
+
+Consult MCP documentation only when implementation requires knowledge of:
+
+- API methods and signatures
+- Configuration options and defaults
+- Framework-specific behavior
+- Version-specific usage
+
+Relevant technologies:
+
+- Payload CMS
+- React Hook Form
+- Zod
+- shadcn/ui
+
+Do not use MCP for:
+
+- Existing project patterns
+- Decisions already defined in Memory Bank or .clinerules
+- General TypeScript or application logic
+
+Never invent library APIs or configuration.
+
+If documentation does not resolve the issue:
+
+- Inspect existing codebase patterns
+- State uncertainty explicitly
+- Ask before making architectural changes
+
+---
+
 # Changes
 
 When modifying existing code:
