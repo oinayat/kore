@@ -2,6 +2,9 @@
 
 # Next.js: ALWAYS read docs before coding
 
-Before any Next.js work, find and read the relevant doc in `node_modules/next/dist/docs/`. Your training data is outdated — the docs are the source of truth.
+Before Next.js framework work, read relevant Next.js docs from node_modules/next/dist/docs/ when available.
+
+This instruction applies only to Next.js documentation.
+Do not generalize this pattern to other dependencies.
 
 <!-- END:nextjs-agent-rules -->
