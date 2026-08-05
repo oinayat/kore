@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { isAdminOrCoachAdmin } from "../access";
 
 export const Users: CollectionConfig = {
   slug: "users",
@@ -6,6 +7,9 @@ export const Users: CollectionConfig = {
     useAsTitle: "email",
   },
   auth: true,
+  access: {
+    admin: isAdminOrCoachAdmin,
+  },
   fields: [
     {
       name: "role",

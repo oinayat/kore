@@ -1,21 +1,35 @@
 import type { Access, FieldAccess } from "payload";
+import type { User } from "../../payload-types";
+
+const isStaff = (user?: User | null) =>
+  user?.role === "admin" || user?.role === "coach";
+
+/**
+ * Admin dashboard access.
+ * Only admin and coach can enter /admin.
+ */
+export const isAdminOrCoachAdmin = ({
+  req: { user },
+}: {
+  req: {
+    user?: User | null;
+  };
+}) => {
+  return isStaff(user);
+};
 
 /**
  * Admin and coach users can access all content.
  */
 export const isAdminOrCoach: Access = ({ req: { user } }) => {
-  if (!user) return false;
-  if (user.role === "admin" || user.role === "coach") return true;
-  return false;
+  return isStaff(user);
 };
 
 /**
  * Only admin users can access.
  */
 export const isAdmin: Access = ({ req: { user } }) => {
-  if (!user) return false;
-  if (user.role === "admin") return true;
-  return false;
+  return user?.role === "admin";
 };
 
 /**
@@ -23,7 +37,9 @@ export const isAdmin: Access = ({ req: { user } }) => {
  */
 export const isSelf: Access = ({ req: { user } }) => {
   if (!user) return false;
-  if (user.role === "admin" || user.role === "coach") return true;
+
+  if (isStaff(user)) return true;
+
   return {
     id: {
       equals: user.id,
@@ -32,19 +48,18 @@ export const isSelf: Access = ({ req: { user } }) => {
 };
 
 /**
- * Field-level access: only admin/coach can edit.
+ * Field-level access.
  */
 export const isAdminOrCoachField: FieldAccess = ({ req: { user } }) => {
-  if (!user) return false;
-  if (user.role === "admin" || user.role === "coach") return true;
-  return false;
+  return isStaff(user);
 };
 
 /**
  * Public read access, admin/coach write access.
  */
 export const publicRead: Access = ({ req: { user } }) => {
-  if (user?.role === "admin" || user?.role === "coach") return true;
+  if (isStaff(user)) return true;
+
   return {
     _status: {
       equals: "published",
