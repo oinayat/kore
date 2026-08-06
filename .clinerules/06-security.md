@@ -1,231 +1,92 @@
+---
+description: "Security, Auth, Validation, Secrets"
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.env"
+  - "**/.env.example"
+  - "app/api/**"
+  - "lib/auth/**"
+  - "cms/access/**"
+  - "payload.config.ts"
+  - "!node_modules/**"
+---
+
 # Security Guidelines
 
-## Security Philosophy
+## Philosophy
 
-Security is a fundamental part of engineering.
+- **Mandatory:** Security is a core requirement, not an afterthought.
+- **Mindset:** Assume users make mistakes and attackers exist.
+- **Standard:** Follow OWASP principles.
+- **Scope:** Every feature must consider Auth, Data Protection, Input Validation, and Abuse Prevention.
 
-Do not treat security as a final step.
+## Authentication & Authorization
 
-Every feature should consider:
+- **AuthN (Who):** Secure sessions, password handling, recovery, verification, expiration.
+  - **Rule:** Never expose auth data. **No secrets in client code.**
+- **AuthZ (What):** Explicit server-side checks for every action.
+  - **Rule:** **Never** rely on frontend restrictions (hiding buttons/routes is not security).
+  - **Check:** Verify permissions on every request.
 
-- authentication
-- authorization
-- data protection
-- input validation
-- failure scenarios
-- abuse prevention
+## Input Validation
 
-Design systems assuming users can make mistakes and attackers may attempt misuse.
+- **Rule:** **Never trust external input.**
+- **Boundaries:** Forms, API requests, query params, file uploads, external responses.
+- **Strategy:** Use schemas (e.g., Zod) at all system boundaries. Reject invalid data early.
 
-Follow OWASP security principles.
+## Data Protection
 
----
+- **Principle:** Least privilege access.
+- **Handling:** Secure storage, minimal data collection, safe error messages.
+- **Never Expose:** Secrets, private user data, internal system details.
 
-# Authentication
+## Secrets Management
 
-Authentication systems must be designed securely.
+- **Rule:** **Never commit secrets.** Use environment variables only.
+- **Scope:** DB credentials, API keys, payment/auth secrets.
+- **Practice:** Maintain safe `.env.example` (no real credentials).
 
-Consider:
+## API & Database Security
 
-- secure sessions
-- password handling
-- account recovery
-- email verification
-- session expiration
-- protected routes
+- **API:** Auth, AuthZ, validation, rate limiting, secure error handling.
+  - **Rule:** Assume all requests are untrusted.
+- **DB:** Validate inputs, use parameterized queries, limit permissions.
+  - **Rule:** **No** direct unsafe DB operations from user input.
 
-Never expose sensitive authentication data.
+## File Uploads
 
-Never store secrets in client-side code.
+- **Requirements:** Validate type/size, enforce storage permissions, scan for malware.
+- **Rule:** **Never trust** filenames or metadata.
 
----
+## Payments
 
-# Authorization
+- **Rule:** **Server-side verification only.**
+- **Checks:** Webhook signatures, event validation, idempotency (prevent duplicates).
+- **Never:** Grant access based on client-side state.
 
-Authentication answers:
+## Third-Party Services
 
-"Who is this user?"
+- **Integration:** Protect API keys, handle failures/outages gracefully.
+- **Rule:** **Never expose** third-party credentials.
 
-Authorization answers:
+## Error Handling
 
-"What is this user allowed to do?"
+- **User View:** Helpful, safe messages (no stack traces, secrets, or config).
+- **Dev View:** Log useful info securely.
 
-Always implement authorization checks on the server.
+## Dependencies
 
-Never rely only on frontend restrictions.
+- **Check:** Maintenance status, known vulnerabilities, update frequency.
+- **Rule:** Avoid abandoned or high-risk libraries.
 
-Examples:
+## Security Review Checklist
 
-- hiding a button is not security
-- protecting a route is not enough
-- checking permissions must happen server-side
+Before merging, verify:
 
----
-
-# Input Validation
-
-Never trust external input.
-
-Validate:
-
-- forms
-- API requests
-- query parameters
-- uploaded files
-- external service responses
-
-Use schemas and validation at system boundaries.
-
-Invalid data should be rejected early.
-
----
-
-# Data Protection
-
-Protect user information.
-
-Consider:
-
-- least privilege access
-- secure storage
-- minimal data collection
-- safe error messages
-
-Never expose:
-
-- secrets
-- private user data
-- internal system details
-
----
-
-# Environment Variables and Secrets
-
-Secrets must:
-
-- never be committed
-- never appear in frontend code
-- use environment variables
-- have clear documentation
-
-Examples:
-
-- database credentials
-- API keys
-- payment secrets
-- authentication secrets
-
-Maintain a safe `.env.example` without real credentials.
-
----
-
-# API Security
-
-APIs should always consider:
-
-- authentication
-- authorization
-- validation
-- rate limiting
-- error handling
-
-Never assume requests are trustworthy.
-
----
-
-# Database Security
-
-Database access should:
-
-- validate inputs
-- use safe queries
-- limit permissions
-- avoid unnecessary exposure
-
-Never allow direct unsafe database operations from user input.
-
----
-
-# File Upload Security
-
-All uploads must consider:
-
-- allowed file types
-- file size limits
-- storage permissions
-- malicious files
-- access control
-
-Never trust uploaded filenames or metadata.
-
----
-
-# Payments Security
-
-Payment systems require server-side verification.
-
-Always:
-
-- verify webhook signatures
-- validate payment events
-- prevent duplicate processing
-- protect purchase access
-
-Never grant paid access based only on client-side state.
-
----
-
-# Third-Party Services
-
-External services must be integrated safely.
-
-Consider:
-
-- API key protection
-- failed requests
-- unexpected responses
-- service outages
-
-Do not expose third-party credentials.
-
----
-
-# Error Handling
-
-Errors should help developers without revealing sensitive information.
-
-Do not expose:
-
-- database details
-- internal stack traces
-- secrets
-- system configuration
-
-Log useful information securely.
-
----
-
-# Dependencies
-
-Keep dependencies secure.
-
-Before adding packages:
-
-- check maintenance status
-- avoid abandoned libraries
-- update regularly
-- review security concerns
-
----
-
-# Security Review
-
-When implementing a new feature, consider:
-
-- Can users access data they should not?
-- Can input be manipulated?
-- Can permissions be bypassed?
-- Can secrets leak?
-- Can actions be abused?
-
-Security checks should happen during development, not after release.
+- [ ] Can users access unauthorized data?
+- [ ] Can input be manipulated?
+- [ ] Can permissions be bypassed?
+- [ ] Can secrets leak?
+- [ ] Can actions be abused?
+      _Security checks happen during development, not post-release._

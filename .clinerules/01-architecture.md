@@ -1,165 +1,77 @@
+---
+description: "Feature-first architecture, separation of concerns"
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "app/**"
+  - "cms/**"
+  - "components/**"
+  - "features/**"
+  - "lib/**"
+  - "memory-bank/**"
+  - "!node_modules/**"
+---
+
 # Architecture Guidelines
 
-## Architecture Philosophy
+## Philosophy
 
-Build systems that are easy to understand, extend, and maintain.
+- **Long-term Clarity > Short-term Speed.**
+- **Simplicity First:** No abstractions until a pattern repeats 3x.
+- **Explicit > Implicit:** Favor clear, simple solutions over clever ones.
 
-Optimize for long-term clarity over short-term speed.
+## Project Structure
 
-Avoid unnecessary complexity.
+- **Feature-First:** Organize by business feature, not technical type.
+  - A feature folder must contain: UI, logic, validation, types, actions, hooks, and utils for _that feature_.
+- **No Spreading:** Keep a feature's code co-located. Do not split one feature across unrelated folders.
 
-Do not introduce abstractions before they are needed.
+## Separation of Concerns
 
-Prefer simple, explicit solutions that can grow naturally.
+- **Boundaries:** Strictly separate Presentation, Logic, Data, External Services, and Config.
+- **UI:** Pure presentation only. No complex business rules.
+- **Logic:** Independent of UI implementation.
+- **Integrations:** Isolate external services behind clear interfaces.
 
----
+## Components
 
-# Project Structure
+- **SRP:** Single Responsibility Principle only.
+- **Prefer:** Small, composable, reusable.
+- **Avoid:** Large components, deep nesting, mixed responsibilities.
 
-Organize code around business features rather than technical categories.
+## Business Logic
 
-Prefer feature-based architecture.
+- **Location:** Must live in dedicated logic layers, NOT in:
+  - UI components
+  - Route handlers
+  - DB queries
+  - CMS config
+- **Requirement:** Logic must be reusable and testable.
 
-A feature should contain the code that belongs together:
+## Data Flow
 
-- UI components
-- business logic
-- validation
-- types
-- server actions
-- hooks
-- utilities
+- **Predictability:** Clear inputs, clear outputs, explicit state.
+- **Avoid:** Hidden mutations, unnecessary global state, implicit dependencies.
 
-Avoid spreading one feature across many unrelated folders.
+## Server/Client Boundaries
 
----
+- **Server-Default:** Execute on the server whenever possible.
+- **Client-Only:** Use client code strictly for interaction/interactivity.
+- **No Unnecessary Client Components:** Do not 'use client' without a specific reason.
 
-# Separation of Concerns
+## External Services
 
-Keep clear boundaries between:
+- **Isolation:** Isolate payments, email, storage, auth, etc.
+- **Centralization:** Never scatter API calls. Use dedicated integration layers.
 
-- presentation layer
-- business logic
-- data access
-- external services
-- configuration
+## Scalability
 
-UI components should not contain complex business rules.
+- **Realistic Growth:** Design for actual needs, not hypothetical complexity.
+- **Check:** Before adding features, verify reusability, permissions, auditing, and background processing needs.
 
-Business logic should not depend on UI implementation.
+## Documentation
 
-External integrations should be isolated behind clear interfaces.
-
----
-
-# Components
-
-Components should have a single responsibility.
-
-Prefer:
-
-- small focused components
-- composition
-- reusable patterns
-
-Avoid:
-
-- large components
-- deeply nested conditional rendering
-- components handling unrelated responsibilities
-
----
-
-# Business Logic
-
-Business rules should have a clear home.
-
-Do not place important business logic inside:
-
-- UI components
-- route handlers
-- database queries
-- CMS configuration
-
-Keep business logic reusable and testable.
-
----
-
-# Data Flow
-
-Make data flow predictable.
-
-Prefer:
-
-- clear inputs
-- clear outputs
-- explicit state changes
-
-Avoid:
-
-- hidden mutations
-- unnecessary global state
-- unclear dependencies
-
----
-
-# Server and Client Boundaries
-
-Use server-side capabilities by default.
-
-Prefer server execution when possible.
-
-Use client-side code only when interaction requires it.
-
-Do not convert components to client components without a reason.
-
----
-
-# External Services
-
-Third-party services should be isolated.
-
-Examples:
-
-- payments
-- email
-- storage
-- analytics
-- authentication
-
-Do not scatter external API calls throughout the application.
-
-Create clear integration boundaries.
-
----
-
-# Scalability
-
-Design for future growth without overengineering.
-
-When adding a feature, consider:
-
-- Will this be reused?
-- Will this need permissions?
-- Will this need auditing?
-- Will this need background processing?
-- Will this affect existing users?
-
-Do not build imaginary complexity.
-
-Build foundations that support realistic growth.
-
----
-
-# Architecture Decisions
-
-When making significant architecture decisions:
-
-Document:
-
-- the decision
-- why it was chosen
-- alternatives considered
-- future implications
-
-Update the Memory Bank when architecture changes.
+- **Decisions:** Document significant changes (Decision, Why, Alternatives, Future Impact).
+- **Memory Bank:** Update immediately upon architectural shifts.

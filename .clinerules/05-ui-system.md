@@ -1,270 +1,78 @@
+---
+description: "Design system, shadcn/ui, theming"
+paths:
+  - "**/*.tsx"
+  - "**/*.jsx"
+  - "components/**"
+  - "app/**"
+  - "features/**"
+  - "!app/api/**"
+  - "!cms/**"
+  - "!node_modules/**"
+---
+
 # UI System Guidelines
 
-## Design Philosophy
+## Philosophy
 
-The user interface is part of the product experience.
+- **Premium Experience:** Intentional, polished, consistent. No generic interfaces.
+- **Priorities:** Clarity, hierarchy, accessibility, responsiveness.
+- **Goal:** Every screen must feel part of a unified product.
 
-Do not create generic interfaces.
+## Design System First
 
-Every screen should feel intentional, polished, and consistent.
+- **Rule:** No one-off UI solutions. Use existing patterns.
+- **Foundation:** Reusable components, shared primitives, design tokens.
+- **Consistency:** Strict adherence to spacing, typography, and visual patterns.
 
-Prioritize:
+## shadcn/ui Implementation
 
-- clarity
-- simplicity
-- visual hierarchy
-- accessibility
-- responsiveness
-- usability
+- **Role:** shadcn is a **primitive**, not the final product.
+- **Customization:** **Never** use default styling without adapting to the product design.
+- **Decision:** Before creating a component:
+  1. Can an existing primitive solve this?
+  2. Should this become a reusable pattern?
+  3. Will it appear elsewhere?
 
-The goal is a premium software experience.
+## Component Architecture
 
----
+Strict separation by responsibility:
 
-# Design System First
+- `ui/`: Primitive, generic components (buttons, inputs). **No business logic.**
+- `components/`: Shared product components (headers, cards).
+- `features/`: Feature-specific components (composing the above).
 
-Build UI using a consistent design system.
+## Styling & Theming
 
-Prefer:
+- **Tokens:** Use CSS variables and semantic color tokens. **No hardcoded colors.**
+- **Pattern:** Tailwind utilities + theme tokens.
+- **Avoid:** Random values, repeated arbitrary classes, inconsistent spacing.
+- **Theming:** Define semantic tokens (colors, typography, spacing) centrally.
 
-- reusable components
-- shared primitives
-- design tokens
-- consistent spacing
-- consistent typography
-- predictable patterns
+## Interactive Feedback
 
-Do not create one-off UI solutions when a reusable pattern should exist.
+- **Mandatory States:** Hover, focus, loading, disabled, validation, success, error.
+- **Rule:** Users must always understand the current state.
 
----
+## Motion
 
-# shadcn/ui Guidelines
+- **Purpose:** Feedback, transitions, explaining relationships.
+- **Avoid:** Unnecessary, distracting, or performance-heavy animations.
+- **Style:** Subtle and purposeful only.
 
-Use shadcn/ui as a component foundation.
+## Empty, Loading, Error States
 
-Do not use default shadcn styling without customization.
+- **Requirement:** Every feature must handle:
+  - **Loading:** Clear indication of activity.
+  - **Empty:** Context + actionable next step.
+  - **Error:** Helpful guidance, no blank screens.
 
-Treat shadcn components as primitives that should be adapted to the product's design language.
+## Performance
 
-Before creating a new component:
+- **Rule:** Minimize client components and heavy dependencies.
+- **Strategy:** Server rendering, optimized assets, lazy loading.
 
-Consider:
+## Consistency Check
 
-- does an existing primitive solve this?
-- should this become a reusable component?
-- will this pattern appear elsewhere?
-
----
-
-# Component Architecture
-
-Separate components by responsibility.
-
-Prefer:
-
-ui/
-primitive components
-
-components/
-shared product components
-
-features/
-feature-specific components
-
-Keep reusable components independent from business logic.
-
-Feature components may compose shared components.
-
----
-
-# Styling Principles
-
-Use consistent styling patterns.
-
-Prefer:
-
-- Tailwind CSS utilities
-- CSS variables
-- theme tokens
-- reusable variants
-
-Avoid:
-
-- random styling decisions
-- repeated arbitrary values
-- inconsistent spacing
-- duplicated styles
-
----
-
-# Theming
-
-Design themes intentionally.
-
-Use:
-
-- semantic color tokens
-- consistent typography scale
-- predictable spacing system
-- reusable visual patterns
-
-Do not hardcode colors throughout components.
-
-Components should consume the design system.
-
----
-
-# Responsive Design
-
-Design mobile-first.
-
-Every interface should work well across:
-
-- mobile
-- tablet
-- desktop
-
-Do not treat mobile as a later adjustment.
-
-Consider:
-
-- touch targets
-- navigation
-- content hierarchy
-- performance
-
----
-
-# Layout Principles
-
-Layouts should prioritize:
-
-- readability
-- whitespace
-- hierarchy
-- consistency
-
-Avoid overcrowded interfaces.
-
-Use visual grouping to guide users.
-
----
-
-# Typography
-
-Typography should create clear hierarchy.
-
-Consider:
-
-- headings
-- body text
-- labels
-- supporting information
-
-Avoid excessive font sizes or inconsistent text styles.
-
----
-
-# Animation and Motion
-
-Motion should improve the experience.
-
-Use animation for:
-
-- feedback
-- transitions
-- explaining relationships
-
-Avoid:
-
-- unnecessary animations
-- distracting effects
-- animations that reduce performance
-
-Prefer subtle, purposeful motion.
-
----
-
-# Forms and Interactive Elements
-
-Interactive elements should provide clear feedback.
-
-Include:
-
-- hover states
-- focus states
-- loading states
-- disabled states
-- validation feedback
-- success states
-- error states
-
-Users should always understand what is happening.
-
----
-
-# Accessibility
-
-All UI must consider accessibility.
-
-Requirements:
-
-- semantic HTML
-- keyboard navigation
-- visible focus states
-- accessible labels
-- appropriate contrast
-- screen reader support
-
-Accessibility is part of quality, not an optional improvement.
-
----
-
-# Empty, Loading, and Error States
-
-Every feature should consider:
-
-## Loading
-
-Users should understand that something is happening.
-
-## Empty
-
-Users should understand why there is no content and what they can do next.
-
-## Error
-
-Users should receive useful guidance.
-
-Never leave blank screens.
-
----
-
-# Performance
-
-UI decisions should consider performance.
-
-Avoid:
-
-- unnecessary client components
-- heavy dependencies
-- excessive animations
-- large bundles
-
-Prefer:
-
-- server rendering where appropriate
-- optimized assets
-- lazy loading when useful
-
----
-
-# Product Consistency
-
-Before adding new UI:
-
-Check existing patterns.
-
-New components should feel like they belong to the same product.
-
-Consistency is more valuable than creating something unique every time.
+- **Before Coding:** Verify against existing patterns.
+- **Goal:** New UI must feel native to the product.

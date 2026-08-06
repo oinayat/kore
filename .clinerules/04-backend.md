@@ -1,274 +1,94 @@
+---
+description: "Backend logic, API design, Payload CMS"
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "app/api/**"
+  - "app/**/route.ts"
+  - "cms/**"
+  - "lib/**"
+  - "payload.config.ts"
+  - "payload-types.ts"
+  - "!node_modules/**"
+---
+
 # Backend Engineering Guidelines
 
-## Backend Philosophy
+## Philosophy
 
-The backend is responsible for:
+- **Core Responsibilities:** Business logic, data integrity, security, auth, integrations, reliability.
+- **Rule:** **No** important business logic in frontend code.
+- **Goal:** Predictable, testable, maintainable systems.
 
-- business logic
-- data integrity
-- security
-- authentication
-- authorization
-- integrations
-- reliable application behavior
+## Architecture Layers
 
-Keep backend systems predictable, testable, and maintainable.
+Enforce strict separation:
+`Presentation` → `Application Logic` → `Business Rules` → `Data Access` → `External Services`
 
-Do not place important business rules inside frontend code.
+- **Boundary:** Do not couple business logic to UI, CMS config, DB queries, or third-party APIs.
+- **Requirement:** Each layer must have a single, clear responsibility.
 
----
+## Business Logic
 
-# Backend Architecture
+- **Location:** Dedicated logic layers only.
+- **Forbidden:** React components, route handlers, DB hooks, UI event handlers.
+- **Quality:** Must be reusable and testable.
 
-Separate responsibilities clearly.
+## Server Actions
 
-Prefer:
+- **Role:** Orchestration only.
+- **Mandatory:** Validate input, authenticate, authorize, call business logic, return predictable results.
+- **Avoid:** Embedding complex business logic directly inside actions.
 
-Presentation Layer
-|
-Application Logic
-|
-Business Rules
-|
-Data Access
-|
-External Services
+## API Design
 
-Each layer should have a clear responsibility.
+- **Mandatory:** Authentication, Authorization, Validation, Error Handling, Security.
+- **Rule:** **Never trust client input.**
+- **Consistency:** Standardized error responses and security headers.
 
-Avoid tightly coupling business logic to:
+## Payload CMS Integration
 
-- UI components
-- CMS configuration
-- database queries
-- third-party APIs
+- **Role:** CMS is a backend tool (content, auth, admin), not the architect.
+- **Principles:**
+  - Clear collections, reusable fields, strong validation.
+  - Explicit access control.
+  - Maintainable hooks.
+- **Avoid:** Duplicated logic, excessive hooks, business rules hidden in CMS config.
+- **Modeling:** Design around business concepts, not DB structure. Editors must manage content without dev help.
 
----
+## Security & Access Control
 
-# Business Logic
+- **Authorization:** Explicit rules for view/modify/ownership/admin. **Server-side only.** Never rely on frontend checks.
+- **Authentication:** Secure sessions, identity, permissions, lifecycle. No sensitive data exposure.
+- **File Uploads:** Validate type/size, enforce storage strategy, strict access control. **Never trust uploaded files.**
 
-Business rules should have a dedicated location.
+## External Services
 
-Examples:
+- **Isolation:** Dedicated integration layers for Stripe, email, storage, analytics.
+- **Rule:** No random API calls. Centralize logic.
 
-- purchasing access
-- permissions
-- subscriptions
-- user workflows
-- content access rules
+## Payments & Transactions
 
-Do not hide important business logic inside:
+- **Mandatory:** Server-side event verification, webhook signature validation, idempotency (handle duplicates), safe failure handling.
+- **Rule:** **Never trust client-side payment confirmation.**
 
-- React components
-- route handlers
-- database hooks
-- UI event handlers
+## Database Access
 
-Business logic should be reusable and testable.
+- **Quality:** Consistent, validated, optimized.
+- **Checks:** Relationships, indexes, migrations, data integrity.
+- **Avoid:** N+1 queries, unnecessary round trips.
 
----
+## Error Handling
 
-# Server Actions
+- **Logging:** Appropriate levels, no sensitive data leakage.
+- **Response:** Useful for debugging, safe for users.
+- **Grace:** Handle expected failures gracefully.
 
-Use server actions where they improve the architecture.
+## Documentation
 
-Server actions should:
-
-- validate input
-- authenticate users
-- authorize actions
-- call business logic
-- return predictable results
-
-Avoid placing large amounts of business logic directly inside server actions.
-
----
-
-# API Design
-
-APIs should be designed intentionally.
-
-Every API boundary should consider:
-
-- authentication
-- authorization
-- validation
-- error handling
-- response consistency
-- security
-
-Never trust client input.
-
----
-
-# Payload CMS Guidelines
-
-Payload should be treated as part of the backend architecture.
-
-Use Payload to provide:
-
-- content management
-- admin experience
-- authentication
-- structured content
-- backend capabilities
-
-Do not allow CMS structure to dictate poor application architecture.
-
----
-
-# Payload Development Principles
-
-When creating Payload features:
-
-Prefer:
-
-- clear collections
-- reusable field structures
-- strong validation
-- meaningful access control
-- maintainable hooks
-
-Avoid:
-
-- duplicated collection logic
-- excessive hooks
-- business rules hidden inside CMS configuration
-
----
-
-# CMS Design
-
-Design CMS structures around real business concepts.
-
-Content models should be:
-
-- understandable for administrators
-- flexible for future growth
-- reusable across the application
-
-Editors should be able to manage content without developer involvement.
-
----
-
-# Access Control
-
-Authorization must be explicit.
-
-Always consider:
-
-- who can view data
-- who can modify data
-- ownership rules
-- administrative permissions
-
-Never rely only on frontend restrictions.
-
-Security decisions belong on the server.
-
----
-
-# Authentication
-
-Authentication systems must handle:
-
-- secure sessions
-- user identity
-- permissions
-- protected resources
-- account lifecycle
-
-Never expose sensitive user information.
-
----
-
-# File Uploads and Media
-
-All uploads require consideration for:
-
-- validation
-- file types
-- size limits
-- storage strategy
-- access control
-
-Never trust uploaded files.
-
----
-
-# External Services
-
-Integrations should have clear boundaries.
-
-Examples:
-
-- Stripe
-- email providers
-- storage providers
-- analytics
-
-Do not call external services randomly throughout the application.
-
-Create reusable integration logic.
-
----
-
-# Payments and Transactions
-
-Payment-related backend logic must:
-
-- verify events server-side
-- validate webhook signatures
-- handle duplicate events
-- handle failures safely
-- protect user access
-
-Never trust client-side payment confirmation.
-
----
-
-# Database Access
-
-Database access should be:
-
-- consistent
-- validated
-- optimized
-
-Avoid unnecessary queries.
-
-Consider:
-
-- relationships
-- indexes
-- migrations
-- data integrity
-
----
-
-# Error Handling
-
-Backend errors should:
-
-- be logged appropriately
-- avoid leaking sensitive information
-- return useful responses
-- support debugging
-
-Handle expected failures gracefully.
-
----
-
-# Backend Changes
-
-When changing:
-
-- data structures
-- authentication
-- permissions
-- integrations
-- backend architecture
-
-Update the Memory Bank.
-
-Document important decisions and trade-offs.
+- **Trigger:** Update Memory Bank when changing:
+  - Data structures
+  - Auth/Permissions
+  - Integrations
+  - Backend architecture
+- **Requirement:** Document decisions and trade-offs.

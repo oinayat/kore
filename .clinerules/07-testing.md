@@ -1,218 +1,85 @@
+---
+description: "Testing strategy, quality gates"
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+  - "**/*.spec.ts"
+  - "**/*.spec.tsx"
+  - "app/**"
+  - "lib/**"
+  - "cms/**"
+  - "features/**"
+  - "!node_modules/**"
+---
+
 # Testing Guidelines
 
-## Testing Philosophy
+## Philosophy
 
-Testing exists to increase confidence in the software.
+- **Goal:** Increase confidence and prevent regressions.
+- **Rule:** **No** tests for coverage numbers only.
+- **Focus:** Protect critical workflows, business rules, security, data integrity, and integrations.
 
-Do not write tests only to increase coverage numbers.
+## Testing Strategy & Priorities
 
-Prioritize tests that protect:
+Prioritize tests in this order:
 
-- important user workflows
-- business rules
-- security boundaries
-- data integrity
-- critical integrations
+1. **Critical Business Logic** (Unit/Integration)
+2. **Auth & Authorization** (Integration/E2E)
+3. **Payments & Transactions** (Integration/E2E)
+4. **Data Mutations** (Integration)
+5. **User Workflows** (E2E)
+6. **Complex UI Behavior** (E2E)
 
-Tests should provide value and prevent regressions.
+**Avoid:** Testing trivial implementation details, private methods, or framework behavior.
 
----
+## Test Types
 
-# Testing Priorities
+- **Unit:** Isolated logic (utilities, validation, business rules, calculations). Must be fast.
+- **Integration:** Multi-component interactions (DB, API, Auth, External Services). Verify real system behavior.
+- **End-to-End (E2E):** Critical user journeys (Registration, Login, Purchase, Protected Access).
+  - **Rule:** Do not create E2E tests for every small feature.
 
-Prioritize testing in this order:
+## Mandatory Coverage
 
-1. Critical business logic
-2. Authentication and authorization
-3. Payments and transactions
-4. Data mutations
-5. User workflows
-6. Complex UI behavior
+All features must include tests for:
 
-Do not spend excessive effort testing simple implementation details.
+- **Valid Input:** Accepts correct data.
+- **Invalid Input:** Rejects bad data with useful errors.
+- **Failure Scenarios:** Network errors, unauthorized access, service failures.
+- **Auth/Permissions:** Protected routes, session behavior, role checks.
+- **Payments:** Success, failure, duplicates, webhooks, access provisioning.
 
----
+## Quality Standards
 
-# Test Quality
+- **Clear:** Explain expected behavior.
+- **Reliable:** No flaky tests.
+- **Maintainable:** Easy to update and understand.
+- **Behavior-First:** Test outcomes, not internal structure.
 
-Good tests should be:
+## Quality Gate (Before Completion)
 
-- clear
-- reliable
-- maintainable
-- focused
-- easy to understand
+**Do not mark work complete** until:
 
-A test should explain the expected behavior of the system.
+- ✅ App builds successfully.
+- ✅ Types pass.
+- ✅ Lint passes.
+- ✅ Critical tests pass.
+- ✅ Affected workflows work correctly.
 
-Avoid tests that only verify implementation details.
+## Maintenance
 
----
+- **Update:** Related tests immediately when changing functionality.
+- **Remove:** Outdated tests that no longer reflect valid behavior.
+- **Never:** Keep dead tests just for coverage.
 
-# What To Test
+## Workflow
 
-Test behavior, not internal code structure.
-
-Prefer testing:
-
-- user actions
-- expected outcomes
-- business rules
-- edge cases
-- failure scenarios
-
-Avoid testing:
-
-- private implementation details
-- framework behavior
-- trivial getters/setters
-
----
-
-# Unit Tests
-
-Use unit tests for isolated logic.
-
-Good candidates:
-
-- utility functions
-- validation logic
-- business rules
-- calculations
-- data transformations
-
-Keep unit tests fast and focused.
-
----
-
-# Integration Tests
-
-Use integration tests when multiple parts work together.
-
-Good candidates:
-
-- database interactions
-- API behavior
-- authentication flows
-- permissions
-- external service integrations
-
-Integration tests should verify real system behavior.
-
----
-
-# End-to-End Tests
-
-Use end-to-end tests for important user journeys.
-
-Examples:
-
-- user registration
-- login
-- purchasing content
-- accessing protected resources
-- important application workflows
-
-Do not create unnecessary end-to-end tests for every small feature.
-
----
-
-# Forms and Validation Testing
-
-Test that forms:
-
-- accept valid input
-- reject invalid input
-- display useful errors
-- handle submission states
-- complete expected actions
-
-Validation should be tested at the appropriate boundary.
-
----
-
-# Authentication Testing
-
-Authentication-related features should verify:
-
-- users can sign in correctly
-- protected areas are protected
-- unauthorized users are rejected
-- permissions work correctly
-- sessions behave correctly
-
----
-
-# Payment Testing
-
-Payment-related flows require careful testing.
-
-Consider:
-
-- successful payments
-- failed payments
-- duplicate events
-- webhook handling
-- access provisioning
-
-Never assume payment flows work without verification.
-
----
-
-# Error Scenarios
-
-Test failure conditions.
-
-Examples:
-
-- invalid input
-- missing data
-- network failure
-- unauthorized access
-- service failure
-
-Applications should fail gracefully.
-
----
-
-# Before Completing Features
-
-Before considering work complete:
-
-Verify:
-
-- application builds successfully
-- types pass
-- lint passes
-- important tests pass
-- affected workflows work correctly
-
-Do not mark incomplete features as finished.
-
----
-
-# Test Maintenance
-
-Keep tests healthy.
-
-When changing functionality:
-
-Update related tests.
-
-Remove tests that no longer represent valid behavior.
-
-Avoid keeping outdated tests just for coverage.
-
----
-
-# Development Workflow
-
-During implementation:
-
-1. Build the feature
-2. Verify behavior manually
-3. Add appropriate tests
-4. Run checks
-5. Update documentation when necessary
-
-Testing is part of development, not a final step.
+1. Build feature.
+2. Verify manually.
+3. Add appropriate tests.
+4. Run checks (Build, Lint, Test).
+5. Update docs if needed.
+   _Testing is part of development, not a final step._

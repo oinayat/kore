@@ -1,291 +1,116 @@
+---
+description: "React, Next.js, TypeScript, and UI patterns"
+paths:
+  - "**/*.tsx"
+  - "**/*.jsx"
+  - "app/**"
+  - "components/**"
+  - "features/**"
+  - "lib/**"
+  - "!app/api/**"
+  - "!cms/**"
+  - "!node_modules/**"
+---
+
 # Frontend Engineering Guidelines
 
-## Frontend Philosophy
+## Philosophy
 
-Build frontend experiences that are:
+- **Polished Product:** Fast, accessible, responsive, visually consistent.
+- **Clean Engineering:** Maintainable, easy to extend, no technical debt.
+- **UX First:** Prioritize user experience without sacrificing code quality.
 
-- fast
-- accessible
-- maintainable
-- responsive
-- visually consistent
-- easy to extend
+## React Principles
 
-The frontend should feel like a polished product, not a collection of pages.
+- **Composition > Inheritance.**
+- **SRP:** Components do one thing well.
+- **Data Flow:** Predictable, explicit inputs/outputs.
+- **Avoid:** Unnecessary state, duplicated UI logic, deep coupling, giant components.
 
-Prioritize user experience while maintaining clean engineering practices.
+## TypeScript
 
----
+- **Strict Mode:** No `any`, no unsafe assertions.
+- **Architecture:** Types are part of the design.
+- **Prefer:** Explicit interfaces, shared domain types, inferred types where clear.
+- **Mindset:** Type errors are design problems.
 
-# React Principles
+## Next.js Patterns
 
-Use modern React patterns.
+- **Server-Default:** Server Components and Server Actions by default.
+- **Client-Only:** Use `'use client'` **only** for:
+  - Browser APIs
+  - Interactive state
+  - Client-side libraries
+- **API Boundaries:** Route Handlers for external APIs.
+- **Reference:** Follow `@AGENTS.md` for implementation details.
 
-Prefer:
+## Rendering Strategy
 
-- composition over inheritance
-- reusable components
-- clear component responsibilities
-- predictable data flow
+- **Public Content:** Server Components, SSR, Static Generation, SEO-focused.
+- **App Experiences:** Patterns ensuring responsiveness and state predictability.
+- **No One-Size:** Do not force all features into a single rendering strategy.
 
-Avoid:
+## Data Fetching
 
-- unnecessary state
-- duplicated UI logic
-- large components
-- deeply coupled components
+- **Public Content:** Server-side fetching, direct DB/CMS access, framework rendering.
+- **App State (Authenticated):**
+  - **Tool:** TanStack Query (caching, mutations, optimistic updates, invalidation).
+  - **Avoid:** Client-side fetching for server state, duplicating server state in local state.
 
-Components should do one thing well.
+## State Management
 
----
+- **Hierarchy:**
+  1. React State (local component)
+  2. URL State (shareable state)
+  3. TanStack Query (server state)
+- **Global:** Avoid global state libraries unless a critical requirement exists.
 
-# TypeScript
+## Forms
 
-Use strict TypeScript.
+- **Requirements:** Client & Server validation, clear errors, loading/disabled states, accessibility, success feedback.
+- **Tooling:** React Hook Form + Zod schemas.
+- **Reusability:** Keep validation logic reusable.
 
-Types are part of the architecture.
+## Routing
 
-Prefer:
+- **Concept:** Routes represent clear product concepts.
+- **Avoid:** Deep nesting, unclear naming, duplicate pages.
+- **Structure:** Keep logic clean and readable.
 
-- explicit interfaces
-- shared types for domain concepts
-- inferred types where they remain clear
+## Component Organization
 
-Avoid:
+- **Structure:**
+  - `components/` (Shared)
+  - `features/` (Feature-specific)
+  - `layouts/`
+  - `ui/`
+- **Reuse:** Only abstract components for real reuse. No abstractions for single-use.
 
-- any
-- unsafe type assertions
-- duplicated type definitions
+## Performance
 
-Type errors should be treated as design problems, not obstacles.
+- **Focus:** Bundle size, unnecessary renders, image optimization, loading, network.
+- **Techniques:** Server rendering, lazy loading, optimized assets.
+- **Rule:** Do not optimize through complexity without measuring impact.
 
----
+## Accessibility (a11y)
 
-# Next.js Guidelines
+- **Requirement:** WCAG compliance is mandatory.
+- **Checklist:** Semantic HTML, keyboard nav, focus handling, accessible forms, labels, contrast.
 
-@AGENTS.md
+## Error & Loading Experience
 
-Use modern Next.js patterns.
+- **Mandatory:** Every feature must handle:
+  - Loading states
+  - Empty states
+  - Error states
+  - Offline/failure scenarios
+- **Rule:** Never leave users with blank screens.
 
-Prefer:
+## Dependencies
 
-- Server Components by default
-- Server Actions where appropriate
-- Route Handlers for API boundaries
-- framework features when they simplify the architecture
-
-Use Client Components only when the feature requires:
-
-- browser APIs
-- user interaction
-- local interactive state
-- client-side libraries
-
-Do not add `"use client"` without a clear reason.
-
----
-
-# Rendering Strategy
-
-Choose rendering based on the purpose of the page.
-
-For public-facing content:
-
-Prefer:
-
-- Server Components
-- server-side data access
-- SEO-friendly rendering
-- static generation where appropriate
-
-For application experiences:
-
-Prefer patterns that provide a responsive user experience and predictable state management.
-
-Do not force every feature into one rendering strategy.
-
----
-
-# Data Fetching
-
-Use the right tool for the right problem.
-
-## Public Content
-
-For content-driven pages:
-
-Prefer:
-
-- server-side fetching
-- direct server data access
-- CMS queries
-- framework rendering capabilities
-
-Examples:
-
-- marketing pages
-- articles
-- public resources
-
----
-
-## Application State
-
-For authenticated application experiences:
-
-Prefer:
-
-- TanStack Query
-- query caching
-- mutations
-- optimistic updates
-- invalidation
-- background synchronization
-
-Examples:
-
-- dashboards
-- account data
-- user activity
-- orders
-- member features
-
-Do not use unnecessary client-side fetching.
-
-Do not duplicate server state in local state.
-
----
-
-# State Management
-
-Use the simplest solution that fits the problem.
-
-Prefer:
-
-- React state for local component state
-- URL state for shareable state
-- TanStack Query for server state
-
-Avoid introducing global state libraries unless a real requirement exists.
-
----
-
-# Forms
-
-All forms should provide a complete user experience.
-
-Requirements:
-
-- client validation
-- server validation
-- clear error messages
-- loading states
-- disabled states during submission
-- accessibility support
-- success feedback
-
-Prefer:
-
-- React Hook Form
-- Zod schemas
-
-Keep validation logic reusable.
-
----
-
-# Routing
-
-Routes should represent clear product concepts.
-
-Avoid:
-
-- deeply nested unnecessary routes
-- unclear naming
-- duplicated pages
-
-Keep route logic clean and easy to understand.
-
----
-
-# Component Organization
-
-Organize components based on responsibility.
-
-Prefer:
-
-components/
-features/
-layouts/
-ui/
-
-Shared components should only be created when reuse is real.
-
-Do not create abstractions for single-use components without a strong reason.
-
----
-
-# Performance
-
-Always consider:
-
-- bundle size
-- unnecessary renders
-- image optimization
-- loading experience
-- network requests
-
-Prefer:
-
-- server rendering where appropriate
-- lazy loading when useful
-- optimized assets
-- efficient data fetching
-
-Do not optimize through complexity without measuring impact.
-
----
-
-# Accessibility
-
-Accessibility is a requirement.
-
-Frontend implementations should include:
-
-- semantic HTML
-- keyboard navigation
-- proper focus handling
-- accessible forms
-- meaningful labels
-- sufficient color contrast
-
-Follow WCAG principles.
-
----
-
-# Error and Loading Experience
-
-Every user-facing feature should consider:
-
-- loading states
-- empty states
-- error states
-- offline/failure scenarios where relevant
-
-Never leave users with confusing blank screens.
-
----
-
-# Frontend Dependencies
-
-Before adding a frontend dependency:
-
-Consider:
-
-- Is it solving a real problem?
-- Does the existing stack already provide this?
-- Is it maintained?
-- Does it increase complexity?
-
-Prefer a smaller dependency footprint.
-
-Use official documentation for implementation.
+- **Criteria:**
+  - Solves a real problem?
+  - Not already in stack?
+  - Maintained?
+  - Does it increase complexity?
+- **Goal:** Minimal footprint. Follow official documentation.

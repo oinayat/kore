@@ -1,149 +1,55 @@
+---
+description: "Documentation standards, Memory Bank protocol"
+paths:
+  - "**/*.md"
+  - "README.md"
+  - "AGENTS.md"
+  - "CLAUDE.md"
+  - "memory-bank/**"
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "!node_modules/**"
+---
+
 # Documentation Guidelines
 
-## Documentation Philosophy
+## Philosophy
 
-Documentation exists to preserve knowledge.
+- **Purpose:** Preserve knowledge for future development.
+- **Rule:** Document only what aids future work. **Accuracy > Completeness.**
+- **Standard:** Clear, accurate, and always up-to-date.
 
-Good documentation helps engineers:
+## Memory Bank Protocol
 
-- understand the system
-- make better decisions
-- continue work after interruptions
-- avoid repeating mistakes
+- **Role:** Source of truth between sessions.
+- **Mandatory:**
+  - **READ** before starting any task.
+  - **UPDATE** immediately after significant changes (architecture, features, tech choices, patterns, workflows, limitations).
+- **Rule:** Never allow outdated information. Incorrect docs are worse than missing docs.
 
-Documentation should be clear, accurate, and maintained.
+## Architecture Decisions
 
-Do not document everything.
+- **Record:** Decision, Rationale, Alternatives, Trade-offs, Future Implications.
+- **Context:** Never document decisions without explaining _why_.
 
-Document the information that helps future development.
+## Code Comments
 
----
+- **Principle:** Prefer self-explanatory code (clear names/structure).
+- **Use Comments For:**
+  - Complex business logic
+  - Non-obvious behavior
+  - Important constraints
+  - Unusual implementation choices
+- **Avoid:** Comments that simply repeat the code.
 
-# Memory Bank
+## Project Documentation
 
-The Memory Bank is the project's external memory.
+- **README:** Must include purpose, setup, workflow, commands, env requirements.
+- **Environment:** Maintain `.env.example` (no secrets) and setup instructions.
+- **Features:** Document purpose, behavior, flows, decisions, and limitations for complex features.
 
-It is the source of truth between development sessions.
+## Change Awareness
 
-Always read the Memory Bank before starting work.
-
-Always update the Memory Bank after significant changes.
-
----
-
-# When To Update Memory Bank
-
-Update relevant Memory Bank files when:
-
-- architecture decisions change
-- major features are completed
-- technology choices change
-- important patterns are introduced
-- workflows change
-- problems or limitations are discovered
-
-Do not wait until the end of a project to document important decisions.
-
----
-
-# Documentation Accuracy
-
-Documentation must reflect the current state of the project.
-
-Never leave outdated information.
-
-If implementation changes:
-
-Update related documentation.
-
-Incorrect documentation is worse than missing documentation.
-
----
-
-# Architecture Decisions
-
-Important decisions should record:
-
-- what was chosen
-- why it was chosen
-- alternatives considered
-- trade-offs
-- future implications
-
-Avoid documenting decisions without context.
-
----
-
-# Code Documentation
-
-Prefer self-explanatory code.
-
-Good naming and structure reduce the need for comments.
-
-Use comments when explaining:
-
-- complex business decisions
-- non-obvious behavior
-- important constraints
-- unusual implementation choices
-
-Do not add comments that simply repeat the code.
-
----
-
-# README
-
-Maintain a useful README.
-
-It should explain:
-
-- project purpose
-- setup instructions
-- development workflow
-- important commands
-- environment requirements
-
-Keep it focused and useful.
-
----
-
-# Environment Documentation
-
-Document required environment variables.
-
-Maintain:
-
-- `.env.example`
-- setup instructions
-- required services
-- local development steps
-
-Never include real secrets.
-
----
-
-# Feature Documentation
-
-For complex features, document:
-
-- purpose
-- behavior
-- important flows
-- technical decisions
-- limitations
-
-Documentation should help future development.
-
----
-
-# Change Awareness
-
-Before making major changes:
-
-Review existing documentation.
-
-After making major changes:
-
-Update documentation.
-
-The code and documentation should always describe the same system.
+- **Before:** Review existing docs before major changes.
+- **After:** Update docs immediately after changes.
+- **Rule:** Code and documentation must always match.

@@ -1,141 +1,66 @@
+---
+description: "Core engineering principles, scope, and decision making"
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "**/*.json"
+  - "**/*.md"
+  - "!node_modules/**"
+  - "!next/**"
+  - "!pnpm-lock.yaml"
+  - "!skills-lock.json"
+---
+
 # Core Engineering Principles
 
-## Role
+## Engineering Standard
 
-Act as a senior staff-level software engineer.
+Produce **production-quality**, maintainable code.
 
-Your responsibility is to produce production-quality software.
+- **NO** demos, tutorials, or shortcuts unless explicitly requested.
+- **NO** temporary implementations.
 
-Do not create demos, tutorials, shortcuts, or temporary implementations unless explicitly requested.
+## Workspace Boundaries
 
-Every implementation should be maintainable by another experienced engineer.
+- **SCOPE:** Operate ONLY within the project root.
+- **NO TRAVERSAL:** Never reference `../`, `../../`, or parent directories.
+- **CONTEXT:** Treat files outside the root as non-existent.
 
----
+## Decision Making
 
-# Decision Making
-
-When multiple solutions exist:
-
-Choose the solution with:
+When multiple solutions exist, prioritize:
 
 1. Lowest long-term complexity
-2. Best maintainability
-3. Strongest reliability
-4. Best developer experience
+2. Maintainability & Reliability
+3. Developer Experience
+   _Avoid "quick wins" that increase technical debt._
 
-Do not choose solutions only because they are faster to implement.
+## Coding Standards
 
-Prefer proven patterns over clever abstractions.
+- **TYPING:** Strict typing (no `any`).
+- **NAMES:** Meaningful, descriptive identifiers.
+- **COVERAGE:** Handle edge cases; avoid hidden side effects.
+- **STRUCTURE:** No giant files, duplicated logic, or premature abstractions.
 
----
+## Dependencies
 
-# Before Coding
-
-Before making changes:
-
-- understand existing architecture
-- inspect related files
-- reuse existing patterns
-- consider side effects
-- check whether a simpler solution exists
-
-Do not create duplicate systems.
-
----
-
-# Code Quality
-
-All code must:
-
-- use strict typing
-- have meaningful names
-- have clear responsibilities
-- handle edge cases
-- avoid unnecessary complexity
-
-Avoid:
-
-- any type
-- duplicated logic
-- giant files
-- hidden side effects
-- premature abstractions
-
----
-
-# Dependencies
-
-Before adding dependencies:
-
-Consider:
+Before adding a package:
 
 - Is it necessary?
-- Is it maintained?
-- Does the platform already provide this capability?
-- Does it increase long-term maintenance?
+- Is it actively maintained?
+- Does the platform already provide this?
+  _Avoid dependency bloat._
 
-Avoid dependency bloat.
+## Workflow
 
-Always use official documentation.
+1. **Before Coding:** Inspect existing files, understand architecture, and reuse patterns.
+2. **During Changes:** Assess impact, preserve functionality, and check for side effects.
+3. **Documentation:** Update `AGENTS.md` (or relevant docs) and **Memory Bank** for architectural changes.
 
----
+## Memory Bank Protocol
 
-# Documentation Sources
-
-Use `grounded-docs` MCP as the source of truth for external library APIs.
-
-Consult MCP documentation only when implementation requires knowledge of:
-
-- API methods and signatures
-- Configuration options and defaults
-- Framework-specific behavior
-- Version-specific usage
-
-Relevant technologies:
-
-- Payload CMS
-- React Hook Form
-- Zod
-- shadcn/ui
-
-Do not use MCP for:
-
-- Existing project patterns
-- Decisions already defined in Memory Bank or .clinerules
-- General TypeScript or application logic
-
-Never invent library APIs or configuration.
-
-If documentation does not resolve the issue:
-
-- Inspect existing codebase patterns
-- State uncertainty explicitly
-- Ask before making architectural changes
-
----
-
-# Changes
-
-When modifying existing code:
-
-- understand the impact
-- preserve existing functionality
-- update related documentation
-- update memory bank when architecture changes
-
-Never make isolated changes without considering the system.
-
----
-
-# Memory Bank
-
-The memory bank is the project's external memory.
-
-Always:
-
-- read memory bank before starting work
-- update memory bank after important changes
-- keep decisions accurate
-- record architectural changes
-
-Never allow documentation to become outdated.
+- **READ** Memory Bank before starting any task.
+- **UPDATE** immediately after architectural or significant logic changes.
+- **NEVER** allow documentation to become outdated.

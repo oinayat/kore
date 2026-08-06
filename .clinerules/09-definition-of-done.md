@@ -1,173 +1,91 @@
-# Definition of Done Guidelines
-
-## Completion Philosophy
-
-A task is not complete when code is written.
-
-A task is complete when the feature is:
-
-- implemented
-- verified
-- maintainable
-- documented
-- ready for future development
-
-Do not mark work as finished without verification.
-
+---
+description: "Definition of Done, completion criteria"
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "app/**"
+  - "cms/**"
+  - "components/**"
+  - "lib/**"
+  - "features/**"
+  - "memory-bank/**"
+  - "!node_modules/**"
 ---
 
-# Implementation Checklist
+# Definition of Done (DoD)
 
-Before considering a feature complete:
+## Philosophy
 
-Confirm that:
+A task is **NOT** complete until:
 
-- requirements are understood
-- implementation matches the intended behavior
-- existing functionality is not broken
-- code follows project architecture
-- reusable patterns are used where appropriate
+1. Implemented
+2. Verified (Tests + Manual)
+3. Maintainable (Clean code + Docs)
+4. Secure
+5. Ready for future development
 
----
+**Never** mark work as finished without verification.
 
-# Code Quality Checks
+## Mandatory Pre-Completion Checklist
 
-Before completion:
+Before declaring a task done, confirm:
 
-Verify:
+### 1. Implementation & Quality
 
-- TypeScript has no errors
-- lint passes
-- formatting is consistent
-- imports are clean
-- unused code is removed
-- naming is clear
+- [ ] Requirements understood and met.
+- [ ] Matches project architecture (`01-architecture.md`).
+- [ ] Reusable patterns used (`02-frontend.md`, `04-backend.md`).
+- [ ] **Code Quality:**
+  - TypeScript errors: 0
+  - Lint: Pass
+  - Formatting: Consistent
+  - Imports: Clean
+  - Naming: Clear
+  - No temp code or unused imports.
 
-Avoid leaving temporary code behind.
+### 2. Functional Verification
 
----
+- [ ] Happy path works.
+- [ ] Edge cases handled.
+- [ ] Error/Loading/Empty states implemented (`05-ui-system.md`).
+- [ ] Permission/Auth checks work (`06-security.md`).
+- [ ] Mobile/Responsive behavior verified.
 
-# Functional Verification
+### 3. Security & Performance
 
-Verify the feature works correctly.
+- [ ] Auth/Authorization enforced server-side.
+- [ ] Input validated.
+- [ ] No sensitive data exposed.
+- [ ] Performance optimized (no unnecessary renders/requests).
 
-Check:
+### 4. Testing
 
-- expected user flow
-- edge cases
-- error states
-- loading states
-- empty states
-- permission behavior
+- [ ] Relevant tests added/updated (`07-testing.md`).
+- [ ] Build process passes.
+- [ ] Type checking passes.
 
-Do not only verify the happy path.
+### 5. Documentation
 
----
+- [ ] README updated (if needed).
+- [ ] `.env.example` updated (if needed).
+- [ ] **Memory Bank updated** (Architecture, decisions, progress, issues).
+- [ ] Docs match current implementation.
 
-# User Experience Checklist
+## Final Review Questions
 
-Every user-facing feature should consider:
+If any answer is **NO**, improve the code before finishing:
 
-- clear feedback
-- responsive behavior
-- accessibility
-- intuitive interactions
-- mobile experience
+- **Maintainable:** Can another engineer understand/modify this easily?
+- **Reliable:** Does it handle failures gracefully?
+- **Secure:** Could it be misused?
+- **UX:** Does it feel complete and intuitive?
+- **Scalable:** Will this create future limitations?
 
-Users should always understand:
+## Memory Bank Protocol
 
-- what happened
-- what is happening
-- what they can do next
+**After every significant change:**
 
----
-
-# Security Verification
-
-Before completion, consider:
-
-- authentication requirements
-- authorization rules
-- input validation
-- sensitive data exposure
-- permission boundaries
-
-Never assume frontend restrictions are enough.
-
----
-
-# Testing Verification
-
-Before completion:
-
-Run appropriate checks:
-
-- relevant tests
-- build process
-- type checking
-- linting
-
-Add tests when the feature contains important behavior.
-
----
-
-# Documentation Verification
-
-Before completion:
-
-Update documentation when needed.
-
-Consider:
-
-- README updates
-- environment changes
-- architecture decisions
-- Memory Bank updates
-
-Documentation should match the current implementation.
-
----
-
-# Memory Bank Update
-
-After significant work:
-
-Update relevant Memory Bank files.
-
-Record:
-
-- what changed
-- important decisions
-- current progress
-- remaining work
-- known issues
-
-The next development session should be able to continue without relying on previous conversation history.
-
----
-
-# Final Review
-
-Before declaring completion, ask:
-
-## Maintainability
-
-Can another engineer understand and modify this easily?
-
-## Reliability
-
-Does it handle expected failures?
-
-## Security
-
-Could this be misused?
-
-## User Experience
-
-Does this feel complete?
-
-## Future Growth
-
-Will this decision create unnecessary limitations?
-
-If the answer is no, improve the implementation before finishing.
+- Record: What changed, decisions made, current progress, remaining work, known issues.
+- **Goal:** The next session must continue without relying on chat history.

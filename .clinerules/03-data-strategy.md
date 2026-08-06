@@ -1,287 +1,94 @@
+---
+description: "Data flow, state management, and caching"
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "app/**"
+  - "cms/**"
+  - "lib/**"
+  - "features/**"
+  - "memory-bank/**"
+  - "!node_modules/**"
+---
+
 # Data Strategy Guidelines
 
-## Data Philosophy
+## Philosophy
 
-Treat data architecture as a core part of the product.
+- **Core Product:** Data architecture is critical.
+- **Flow:** Predictable, secure, maintainable, debuggable, extensible.
+- **Simplicity:** No patterns without a clear problem. Avoid unnecessary complexity.
 
-Data flow should be:
+## Data Categories
 
-- predictable
-- secure
-- maintainable
-- easy to debug
-- easy to extend
+- **Server Data:** External sources (DB, CMS, APIs, Auth, Payments). Must have clear ownership. **No duplication.**
+- **Local UI State:** Transient interface state (modals, form inputs, temporary selections). Keep close to the owning component.
+- **URL State:** Shareable, bookmarkable, navigable state (filters, search, pagination, tabs).
 
-Avoid unnecessary complexity.
+## Server Data Management
 
-Do not introduce data patterns without a clear problem they solve.
+- **Public Content:** Server-side access only. SSR, direct DB/CMS access, SEO-focused. **No client fetching.**
+- **Application Data (Authenticated):** Use **TanStack Query** (caching, mutations, invalidation, optimistic updates, background sync).
+- **Rule:** Do not duplicate server state in local client state.
 
----
+## TanStack Query Rules
 
-# Data Categories
+- **Server State Only:** Never use for local React state.
+- **Consistency:** Query keys must be consistent.
+- **Invalidation:** Mutations must invalidate affected queries.
+- **Safety:** Optimistic updates only when safe.
+- **Handling:** Always handle loading and error states.
+- **Avoid:** Unnecessary refetching.
 
-Separate data into clear categories.
+## Data Access Layer
 
-## Server Data
+- **Boundary:** Strict separation. Never scatter DB/API calls in UI components.
+- **Flow:**
+  `UI` → `Actions / Services` → `Data Access` → `External Systems`
+- **Goal:** Testable, maintainable features.
 
-Data that comes from external sources:
+## API Design
 
-Examples:
+- **Mandatory:** Predictable, validated, secure, documented.
+- **Checks:** Input validation, AuthZ/AuthN, error responses, rate limits.
+- **Rule:** **Never trust client-provided data.**
 
-- database records
-- CMS content
-- user information
-- orders
-- payments
-- API responses
+## Validation
 
-Server data should have a clear ownership source.
+- **Boundaries:** User input, API requests, forms, external services, DB writes.
+- **Strategy:** Client (UX) + Server (Security).
+- **Tooling:** Use shared schemas (e.g., Zod) wherever possible.
 
-Do not duplicate server data unnecessarily.
+## Data Mutations
 
----
+- **Requirements:** Clear action name, input validation, failure handling, useful results, state updates.
+- **Rule:** **No hidden side effects.** Business actions must be traceable.
 
-## Local UI State
+## Caching
 
-Data that only exists for the current interface.
+- **Prerequisite:** Understand data ownership, freshness, and invalidation rules.
+- **Rule:** Avoid multiple competing caching layers unless necessary.
 
-Examples:
+## Database & CMS
 
-- modal visibility
-- form inputs before submission
-- dropdown state
-- temporary selections
+- **Abstraction:** Treat DB/CMS as implementation details.
+- **Rule:** No tight coupling between UI and database structure.
 
-Keep local state close to the component that owns it.
+## External Integrations
 
----
+- **Isolation:** Isolate payments, email, storage, analytics, third-party APIs.
+- **Rule:** Do not spread logic throughout the app. Use dedicated integration layers.
 
-## URL State
+## Error Handling
 
-Use the URL for state that should be:
+- **Coverage:** Network, validation, permission, missing data, unexpected responses.
+- **Output:** Useful information only. Never expose sensitive details.
 
-- shareable
-- bookmarkable
-- navigable
+## Documentation
 
-Examples:
-
-- filters
-- search queries
-- pagination
-- tabs
-
----
-
-# Server Data Management
-
-Use the appropriate strategy based on the user experience.
-
-## Public Content
-
-Prefer server-side access for public content.
-
-Prioritize:
-
-- SEO
-- performance
-- simple data flow
-
-Use:
-
-- Server Components
-- server-side data fetching
-- CMS queries
-
-Avoid unnecessary client fetching for static or content-focused pages.
-
----
-
-## Application Data
-
-For interactive authenticated experiences, prefer:
-
-- TanStack Query
-- query caching
-- mutations
-- invalidation
-- optimistic updates
-- background synchronization
-
-Use this for experiences where users expect application-like behavior.
-
-Examples:
-
-- dashboards
-- account management
-- user-specific data
-- order information
-- interactive features
-
----
-
-# TanStack Query Guidelines
-
-Use TanStack Query for server state management when appropriate.
-
-Follow these principles:
-
-- query keys must be consistent
-- mutations must invalidate affected queries
-- optimistic updates should only be used when safe
-- loading and error states must be handled
-- avoid unnecessary refetching
-
-Do not use TanStack Query as a replacement for local React state.
-
-Do not store server data in global client state.
-
----
-
-# Data Access Layer
-
-Keep data access organized.
-
-Do not scatter database or API calls throughout UI components.
-
-Prefer clear boundaries:
-
-UI
-↓
-Actions / Services
-↓
-Data Access
-↓
-External Systems
-
-This makes features easier to test and maintain.
-
----
-
-# API Design
-
-APIs should be:
-
-- predictable
-- validated
-- secure
-- documented
-
-Consider:
-
-- input validation
-- authentication
-- authorization
-- error responses
-- rate limits
-
-Never trust client-provided data.
-
----
-
-# Validation
-
-Validate data at system boundaries.
-
-Important boundaries:
-
-- user input
-- API requests
-- forms
-- external services
-- database writes
-
-Use shared schemas where possible.
-
-Validation should happen on both:
-
-- client side for user experience
-- server side for security
-
----
-
-# Data Mutations
-
-Mutations should:
-
-- clearly describe the action
-- validate input
-- handle failures
-- return useful results
-- update affected state
-
-Avoid hidden side effects.
-
-Important business actions should be easy to trace.
-
----
-
-# Caching Strategy
-
-Caching should improve performance without creating confusion.
-
-Before adding caching:
-
-Understand:
-
-- who owns the data
-- how often it changes
-- who needs fresh data
-- what invalidates it
-
-Avoid multiple competing caching layers unless necessary.
-
----
-
-# Database and CMS Relationship
-
-The database and CMS are implementation details.
-
-The application should interact with clear business concepts.
-
-Do not tightly couple UI components directly to database structure.
-
----
-
-# External Integrations
-
-External services should have isolated integration layers.
-
-Examples:
-
-- payments
-- email
-- storage
-- analytics
-- third-party APIs
-
-Do not spread external service logic throughout the application.
-
----
-
-# Error Handling
-
-Data operations must handle:
-
-- network failures
-- validation errors
-- permission failures
-- missing data
-- unexpected responses
-
-Errors should provide useful information without exposing sensitive details.
-
----
-
-# Data Changes and Documentation
-
-When changing:
-
-- data models
-- API contracts
-- CMS structures
-- important workflows
-
-Update the Memory Bank.
-
-Document architectural decisions and reasons behind them.
+- **Trigger:** Update Memory Bank when changing:
+  - Data models
+  - API contracts
+  - CMS structures
+  - Critical workflows
+- **Requirement:** Document architectural decisions and rationale.
