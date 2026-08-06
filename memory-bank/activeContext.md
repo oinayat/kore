@@ -4,7 +4,7 @@
 
 Phase 2 is complete: authentication (login/signup/logout), protected member dashboard, and public content pages (programmes listing/detail, about) are all built.
 
-Phase 3 (payments & access control) is underway. The server-side Stripe SDK singleton, the Checkout flow, and the signed webhook that records `Purchases` are implemented in `features/billing/` and building successfully. Purchase-based access control (checking whether a user may view a workout) is still pending (separate task).
+Phase 3 (payments & access control) is complete: the Stripe SDK singleton, Checkout flow, signed webhook (records `Purchases`), purchase-to-access checks, purchased-programmes dashboard, and the member workout viewer are all implemented in `features/billing/` and building successfully.
 
 Project status: working tree has an uncommitted `productContext.md` edit (UX rules + no-messaging/no-live-chat constraints) and an untracked `media/` image. `.env.example` remains committed as a safe template.
 
@@ -12,7 +12,7 @@ Project status: working tree has an uncommitted `productContext.md` edit (UX rul
 
 ## Current Phase
 
-Phase 3: Payments & Access Control — **In progress (purchase flow done)**
+Phase 3: Payments & Access Control — **Complete**
 
 Phase 2: Authentication & Member Experience — **Complete**
 
@@ -68,6 +68,16 @@ Phase 2: Authentication & Member Experience — **Complete**
 - `app/(app)/checkout/success/page.tsx` — success confirmation page
 - Removed the empty `app/(app)/checkout/cancel` dir
 - Verified: `pnpm lint` ✓, `pnpm build` ✓ (routes `/api/stripe/webhook`, `/checkout/success`)
+
+#### Completed in Phase 3: Member Content (access + dashboard + viewer)
+
+- `features/billing/access.ts` — purchase-to-access: `getPurchasedProgrammes(userId)` and `hasProgrammeAccess(userId, programmeId)` query `purchases` (status `completed`) scoped to the authenticated user with `overrideAccess: true`
+- `features/programmes/components/programme-content.tsx` — shared phases → days → workouts renderer (with `populated<T>()` filter) used by both the public page and the member viewer
+- `app/(app)/dashboard/programmes/[slug]/page.tsx` — member workout viewer: auth via `getCurrentUser`, published programme lookup, `hasProgrammeAccess` gate (`notFound()` if not purchased), renders `ProgrammeContent`
+- `app/(app)/dashboard/page.tsx` — replaced placeholder with "Your Programmes" list (purchased programmes cards + empty state linking to `/programmes`)
+- Refactored `app/(app)/programmes/[slug]/page.tsx` to render `<ProgrammeContent>` (no behaviour change)
+- Member access is server-side only (never client-trusted): access = a completed `Purchases` record for the authenticated user
+- Verified: `pnpm lint` ✓, `pnpm exec tsc --noEmit` ✓, `pnpm build` ✓ (new route `/dashboard/programmes/[slug]`)
 
 ### Phase 1 (previously completed)
 
@@ -190,10 +200,12 @@ move-over/
 
 1. [x] Build Stripe Checkout flow using the initialized SDK singleton (`lib/stripe/client.ts`, server-side, isolated layer)
 2. [x] Build webhook handler for purchase confirmation (verify signature, create Purchases record)
-3. Implement purchase-to-access flow (grant member access on completed purchase)
-4. Build purchased programmes list (member area, uses Purchases relation)
-5. Build workout viewer (member area, behind purchase access control)
-6. Replace dashboard placeholder welcome content with real member data
+3. [x] Implement purchase-to-access flow (grant member access on completed purchase)
+4. [x] Build purchased programmes list (member area, uses Purchases relation)
+5. [x] Build workout viewer (member area, behind purchase access control)
+6. [x] Replace dashboard placeholder welcome content with real member data
+
+Phase 3 complete.
 
 ### Phase 4: Infrastructure & Polish
 
@@ -218,7 +230,7 @@ move-over/
 - No Sentry integration in code yet (only env vars)
 - Stripe SDK singleton + Checkout flow + signed webhook (records `Purchases`) implemented in `features/billing/`; purchase-based access control (workout gating) is still pending
 - `stripe-best-practices` agent skill added to guide Stripe integration decisions
-- Dashboard is a placeholder — purchased programmes list and workout viewer come in Phase 3
+- Dashboard shows the user's purchased programmes (server-rendered via `features/billing/access`); the member workout viewer is at `/dashboard/programmes/[slug]`
 - Auth is fully working: login/signup/logout, HTTP-only cookie session, protected dashboard, public content pages (programmes, about)
 - README.md is still the default Next.js boilerplate — needs updating
 - `app/my-route/route.ts` is a commented-out example route

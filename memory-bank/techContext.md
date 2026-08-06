@@ -495,7 +495,7 @@ Examples:
 - **Forms**: React Hook Form + `@hookform/resolvers` + Zod v4, `useActionState` server actions (implemented)
 - **Admin access**: Payload `/admin` panel restricted to admin/coach roles via `access.admin: isAdminOrCoachAdmin` (implemented)
 - **server-only**: resolves via Next.js compiled dependency — no explicit install required
-- **Payments**: Stripe (`stripe` ^22.4.0) — SDK singleton (`lib/stripe/client.ts`), Checkout flow + signed webhook (records `Purchases`) implemented in `features/billing/`; purchase-based access control pending. Guided by the `stripe-best-practices` skill.
+- **Payments & access**: Stripe (`stripe` ^22.4.0) — SDK singleton (`lib/stripe/client.ts`), Checkout flow, signed webhook (records `Purchases`), and purchase-to-access checks in `features/billing/`. Member access is server-side only (`getCurrentUser` + completed `Purchases` record). Guided by the `stripe-best-practices` skill.
 - **Storage**: Cloudflare R2 (not yet integrated in code)
 - **Email**: Resend (not yet integrated in code)
 - **Monitoring**: Sentry (not yet integrated in code)

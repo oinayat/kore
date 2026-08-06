@@ -364,7 +364,7 @@ Payments are isolated behind a dedicated integration layer in `lib/stripe/`.
 - Fails fast (throws) if `STRIPE_SECRET_KEY` is missing.
 - Pins the Stripe API version (`2026-07-29.dahlia`) with `typescript: true` to avoid silent breaking changes.
 
-Rule: **never trust client-side payment confirmation** — access is granted only from verified server-side events. Follow the `stripe-best-practices` skill (restricted API keys, webhook signature verification, idempotency).
+Rule: **never trust client-side payment confirmation** — access is granted only from verified server-side events. Member access (`features/billing/access.ts`) is derived server-side from completed `Purchases` records, scoped to the authenticated user via `getCurrentUser()`. Follow the `stripe-best-practices` skill (restricted API keys, webhook signature verification, idempotency).
 
 ---
 
