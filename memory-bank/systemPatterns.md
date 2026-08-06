@@ -346,11 +346,25 @@ Integrations should not be scattered throughout the application.
 
 ### Planned Integrations
 
-- **Stripe** — Checkout sessions, webhook handling, purchase records
+- **Stripe** — SDK singleton initialized (`lib/stripe/client.ts`, `server-only`, pinned API `2026-07-29.dahlia`); Checkout Sessions, webhooks, purchase records still pending. Guided by the `stripe-best-practices` agent skill.
 - **Cloudflare R2** — Media storage (configured in .env.example, not yet in payload.config.ts)
 - **Resend** — Transactional emails
 - **Sentry** — Error monitoring (configured in .env.example, not yet in code)
 - **PostHog** — Product analytics (planned)
+
+---
+
+# Payments (Stripe) Pattern
+
+Payments are isolated behind a dedicated integration layer in `lib/stripe/`.
+
+`lib/stripe/client.ts` exports a single shared `stripe` instance:
+
+- Guarded by `server-only` (never imported from client code).
+- Fails fast (throws) if `STRIPE_SECRET_KEY` is missing.
+- Pins the Stripe API version (`2026-07-29.dahlia`) with `typescript: true` to avoid silent breaking changes.
+
+Rule: **never trust client-side payment confirmation** — access is granted only from verified server-side events. Follow the `stripe-best-practices` skill (restricted API keys, webhook signature verification, idempotency).
 
 ---
 

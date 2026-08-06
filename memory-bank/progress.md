@@ -2,11 +2,11 @@
 
 ## Project Status
 
-Status: **Phase 2 — Authentication & Member Experience Complete**
+Status: **Phase 3 — Payments & Access Control In Progress (kickoff)**
 
-The project has a solid foundation (Phase 1) plus a fully working authentication system and public content pages (Phase 2). Ready to proceed with Phase 3 (payments and purchase-based access control).
+Phase 1 (foundation) and Phase 2 (authentication & member experience) are complete. Phase 3 has begun: the server-side Stripe SDK singleton and a Stripe integration guide skill are in place; checkout, webhooks, and purchase-based access control are the remaining work.
 
-Verified at commit `c15164c` (2026-08-05): working tree clean.
+Latest reference commit: `4748c6e` (2026-08-06). Working tree contains an uncommitted `productContext.md` edit and an untracked `media/` image.
 
 ---
 
@@ -83,11 +83,20 @@ Verified at commit `c15164c` (2026-08-05): working tree clean.
 
 - `payload-types.ts` generated (730 lines) — up-to-date with current collections
 
+### Phase 3 Kickoff (2026-08-06)
+
+- `lib/stripe/client.ts` — server-side Stripe SDK singleton (`server-only`, fails fast if `STRIPE_SECRET_KEY` missing, pins API `2026-07-29.dahlia`, `typescript: true`)
+- Added dependency `stripe` ^22.4.0
+- `stripe-best-practices` agent skill (`.agents/skills/stripe-best-practices/`) with payments/billing/connect/tax/treasury/security references + `skills-lock.json`
+- `AGENTS.md` updated with "read the docs first" rule blocks (Next.js, React, Payload, shadcn/ui, React Hook Form, Zod)
+- `.clinerules/` refined and condensed (00-core-engineering → 09-definition-of-done)
+- `productContext.md` updated with UX rules (≤3 primary dashboard actions, plain language, immediate feedback) and explicit no-messaging / no-live-chat constraints (uncommitted)
+
 ---
 
 ## In Progress
 
-- None (Phases 1 and 2 fully complete)
+- Phase 3: Payments & Access Control — Stripe SDK singleton done; checkout, webhooks, purchase access pending
 
 ---
 
@@ -95,6 +104,7 @@ Verified at commit `c15164c` (2026-08-05): working tree clean.
 
 ### Phase 3: Payments & Access Control
 
+- [x] Stripe SDK singleton (`lib/stripe/client.ts`)
 - [ ] Stripe checkout integration (server-side, isolated layer)
 - [ ] Webhook handler (verify signature, create Purchases record)
 - [ ] Purchase-to-access flow
@@ -125,7 +135,8 @@ Verified at commit `c15164c` (2026-08-05): working tree clean.
 - `app/my-route/route.ts` is a commented-out example route — can be removed or used as a template
 - Cloudflare R2 is configured in `.env.example` but not yet implemented in `payload.config.ts`
 - Sentry is configured in `.env.example` but not yet integrated in code
-- Stripe is configured in `.env.example` but not yet integrated in code
+- Stripe is configured in `.env.example`, and the SDK singleton (`lib/stripe/client.ts`) is initialized — checkout and webhook handler are not yet implemented
+- `media/` at repo root contains an untracked downloaded image (hero placeholder) — decide whether to use it in the homepage or remove/ignore it before committing
 - Dashboard is still a placeholder welcome page — real purchased programmes list comes in Phase 3
 - `server-only` resolves via Next.js compiled dependency — no explicit install required (confirmed working)
 

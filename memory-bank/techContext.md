@@ -252,6 +252,17 @@ Auth schemas live in `lib/auth/schemas.ts` and are shared by client forms (RHF z
 
 Stripe is used for payment functionality.
 
+Dependency: `stripe` ^22.4.0.
+
+A single server-side Stripe client singleton is defined in `lib/stripe/client.ts`:
+
+- Guarded by `server-only` so it is never imported from client code.
+- Throws at import time if `STRIPE_SECRET_KEY` is missing (fails fast).
+- Pins the Stripe API version to `2026-07-29.dahlia` with `typescript: true`.
+- Exports the shared `stripe` instance used by all payment operations.
+
+A `stripe-best-practices` agent skill (`.agents/skills/stripe-best-practices/`) provides integration guidance for payments, billing, connect, tax, treasury, and security.
+
 Environment variables:
 
 - `STRIPE_SECRET_KEY`
@@ -484,7 +495,7 @@ Examples:
 - **Forms**: React Hook Form + `@hookform/resolvers` + Zod v4, `useActionState` server actions (implemented)
 - **Admin access**: Payload `/admin` panel restricted to admin/coach roles via `access.admin: isAdminOrCoachAdmin` (implemented)
 - **server-only**: resolves via Next.js compiled dependency — no explicit install required
-- **Payments**: Stripe (not yet integrated in code)
+- **Payments**: Stripe (`stripe` ^22.4.0) — server-side SDK singleton initialized in `lib/stripe/client.ts` (pinned API `2026-07-29.dahlia`); checkout & webhooks pending. Guided by the `stripe-best-practices` agent skill.
 - **Storage**: Cloudflare R2 (not yet integrated in code)
 - **Email**: Resend (not yet integrated in code)
 - **Monitoring**: Sentry (not yet integrated in code)

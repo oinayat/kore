@@ -59,11 +59,11 @@ The platform creates a feeling of:
 - simplicity
 - progress
 
-Users do not feel overwhelmed by technology.
+**User Experience Rules:**
 
-The coach feels confident managing their business.
-
-Customers feel they are using a premium fitness service.
+- **Avoid Clutter:** Do not show more than 3 primary actions on the dashboard.
+- **No Technical Jargon:** Use plain language (e.g., "Upload Workout" instead of "Upload Asset").
+- **Immediate Feedback:** Users should see confirmation messages after every action (e.g., "Programme Published").
 
 ---
 
@@ -130,8 +130,7 @@ A coach can:
 - upload resources
 - manage customers
 - control their business information
-
-without needing technical knowledge.
+- **NO direct messaging tools:** Communication is handled via email or external tools only.
 
 ---
 
@@ -144,6 +143,7 @@ Customers can:
 - access purchased content immediately
 - manage their account
 - interact with a polished platform
+- **NO live chat:** Support is via email or FAQ only.
 
 ---
 

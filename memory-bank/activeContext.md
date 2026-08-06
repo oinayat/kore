@@ -2,13 +2,17 @@
 
 ## Current Focus
 
-Phase 2 is complete: authentication (login/signup/logout), protected member dashboard, and public content pages (programmes listing/detail, about) are all built. The project is ready to move into Phase 3 (payments and purchase-based access control).
+Phase 2 is complete: authentication (login/signup/logout), protected member dashboard, and public content pages (programmes listing/detail, about) are all built.
 
-Project status: working tree clean, `.env.example` committed as a safe template.
+Phase 3 (payments & access control) is now underway. The server-side Stripe SDK singleton has been initialized (`lib/stripe/client.ts`) and a `stripe-best-practices` agent skill was added to guide the integration. Checkout, the webhook handler, and purchase-based access control are still pending.
+
+Project status: working tree has an uncommitted `productContext.md` edit (UX rules + no-messaging/no-live-chat constraints) and an untracked `media/` image. `.env.example` remains committed as a safe template.
 
 ---
 
 ## Current Phase
+
+Phase 3: Payments & Access Control — **In progress (kickoff)**
 
 Phase 2: Authentication & Member Experience — **Complete**
 
@@ -39,6 +43,19 @@ Phase 2: Authentication & Member Experience — **Complete**
 
 - `react-hook-form` ^7.84.0, `@hookform/resolvers` ^5.7.1, `zod` ^4.4.3
 - New shadcn components: `field.tsx`, `input.tsx`, `label.tsx`, `separator.tsx`
+
+### Completed in Phase 3 kickoff (commits `1dd3b13` → `4748c6e`, 2026-08-06)
+
+#### Stripe SDK Singleton
+
+- `lib/stripe/client.ts` — server-side Stripe client singleton. Guarded by `server-only`, throws if `STRIPE_SECRET_KEY` is missing, and pins the Stripe API version to `2026-07-29.dahlia` (with `typescript: true`) to prevent breaking changes. Exports the shared `stripe` instance for all payment operations.
+- Added dependency `stripe` ^22.4.0.
+
+#### Agent Tooling & Rules
+
+- `stripe-best-practices` agent skill added at `.agents/skills/stripe-best-practices/` (`SKILL.md` + references for payments, billing, connect, tax, treasury, security). Registered in `skills-lock.json`.
+- `AGENTS.md` updated with "read the docs first" rule blocks for Next.js, React, Payload, shadcn/ui, React Hook Form, and Zod.
+- `.clinerules/` (00-core-engineering → 09-definition-of-done) refined and condensed to concise, actionable rules.
 
 ### Phase 1 (previously completed)
 
@@ -139,6 +156,7 @@ move-over/
 │   └── ui/                 # shadcn/ui: button, field, input, label, separator
 ├── lib/
 │   ├── auth/               # session (getCurrentUser), schemas (Zod), actions (server)
+│   ├── stripe/             # Stripe client singleton (lib/stripe/client.ts)
 │   └── utils.ts            # cn() utility
 ├── memory-bank/            # Project memory
 ├── payload.config.ts       # Payload configuration
@@ -158,7 +176,7 @@ move-over/
 
 ### Phase 3: Payments & Access Control
 
-1. Integrate Stripe checkout (server-side, isolated integration layer)
+1. Build Stripe Checkout flow using the initialized SDK singleton (`lib/stripe/client.ts`, server-side, isolated layer)
 2. Build webhook handler for purchase confirmation (verify signature, create Purchases record)
 3. Implement purchase-to-access flow (grant member access on completed purchase)
 4. Build purchased programmes list (member area, uses Purchases relation)
@@ -186,7 +204,8 @@ move-over/
 - Database hosting to be decided during deployment phase
 - Media storage strategy: Cloudflare R2 configured in .env.example but not yet implemented in payload.config.ts
 - No Sentry integration in code yet (only env vars)
-- No Stripe integration in code yet (only env vars and Purchases collection)
+- Stripe SDK singleton is initialized (`lib/stripe/client.ts`, pinned API `2026-07-29.dahlia`) — checkout, webhook handler, and purchase-based access control are still pending (Phase 3)
+- `stripe-best-practices` agent skill added to guide Stripe integration decisions
 - Dashboard is a placeholder — purchased programmes list and workout viewer come in Phase 3
 - Auth is fully working: login/signup/logout, HTTP-only cookie session, protected dashboard, public content pages (programmes, about)
 - README.md is still the default Next.js boilerplate — needs updating
