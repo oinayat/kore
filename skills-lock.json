@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "stripe-best-practices": {
+      "source": "docs.stripe.com",
+      "sourceType": "well-known",
+      "computedHash": "a451d254337620a077b44bf3fc7bdf77f99a61a62af6d9ea232fa116068158b3"
+    }
+  }
+}
