@@ -1,10 +1,49 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# Next.js: ALWAYS read docs before coding
+# This is NOT the Next.js you know
 
-Before Next.js framework work, read relevant Next.js docs from node_modules/next/dist/docs/ when available.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-This instruction applies only to Next.js documentation.
-Do not generalize this pattern to other dependencies.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:react-agent-rules -->
+
+# This is NOT the React you know
+
+React APIs, patterns, and conventions may differ from your training data. Before writing React code, query the official React documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
+
+<!-- END:react-agent-rules -->
+
+<!-- BEGIN:payload-agent-rules -->
+
+# This is NOT the Payload you know
+
+Payload APIs and conventions may differ from your training data. Before writing Payload code, query the official Payload documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
+
+<!-- END:payload-agent-rules -->
+
+<!-- BEGIN:shadcn-agent-rules -->
+
+# This is NOT the shadcn/ui you know
+
+shadcn/ui components and conventions may differ from your training data. Before writing shadcn/ui code, query the official shadcn/ui documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
+
+<!-- END:shadcn-agent-rules -->
+
+<!-- BEGIN:react-hook-form-agent-rules -->
+
+# This is NOT the React Hook Form you know
+
+React Hook Form APIs and patterns may differ from your training data. Before writing React Hook Form code, query the official React Hook Form documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
+
+<!-- END:react-hook-form-agent-rules -->
+
+<!-- BEGIN:zod-agent-rules -->
+
+# This is NOT the Zod you know
+
+Zod APIs and validation patterns may differ from your training data. Before writing Zod code, query the official Zod documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
+
+<!-- END:zod-agent-rules -->
