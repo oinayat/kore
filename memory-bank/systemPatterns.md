@@ -52,7 +52,12 @@ The application avoids unnecessary client-side complexity.
 
 The application uses Next.js route groups to separate concerns:
 
-- `app/(app)/` — Public-facing marketing and content routes
+- `app/(app)/` — Public-facing and authenticated customer routes
+  - `/` — homepage
+  - `/login`, `/signup` — authentication pages (redirect authed users to `/dashboard`)
+  - `/dashboard` — protected member area (redirects unauthenticated users to `/login`)
+  - `/programmes`, `/programmes/[slug]` — public programme listing/detail
+  - `/about` — public page from Pages CMS collection
 - `app/(payload)/` — Auto-generated Payload CMS admin (do not modify)
 - `app/my-route/` — Example custom route (currently commented out)
 
@@ -238,10 +243,20 @@ Avoid premature abstraction.
 ### Current Components
 
 - `components/ui/button.tsx` — Button primitive using @base-ui/react, with cva variants
+- `components/ui/field.tsx` — Field wrapper with `Field`, `FieldLabel`, `FieldError` (form field layout + error display)
+- `components/ui/input.tsx` — Input primitive
+- `components/ui/label.tsx` — Label primitive
+- `components/ui/separator.tsx` — Separator primitive
+- `components/auth/login-form.tsx` — Login form (client): React Hook Form + zodResolver + `useActionState(loginAction)`
+- `components/auth/signup-form.tsx` — Signup form (client): React Hook Form + zodResolver + `useActionState(signupAction)`
 
 ### Utilities
 
 - `lib/utils.ts` — `cn()` function combining clsx and tailwind-merge
+
+### Form Pattern
+
+Forms combine React Hook Form (client validation via `zodResolver`) with Next.js server actions via `useActionState`. A shared Zod schema (`lib/auth/schemas.ts`) is used on both client (RHF resolver) and server (server action `safeParse`). Server actions return an `ActionState` shape (`errors` fieldErrors + `message`) that resets per submission. Loaders use `noValidate={true}` and render `role="alert"` server messages, `aria-invalid`, and pending/disabled button states.
 
 ---
 
@@ -293,15 +308,25 @@ Actual permissions must always be enforced server-side.
 
 ### User Roles
 
-- **admin** — Full system access
-- **coach** — Full content management access
-- **customer** — Own data only, scoped by `isSelf` access
+- **admin** — Full system access, including the Payload `/admin` panel and role assignment
+- **coach** — Full content management access, can enter the Payload `/admin` panel
+- **customer** — Own data only, scoped by `isSelf` access; blocked from the Payload admin panel
 
 ### Auth Collection
 
 Users collection uses Payload's built-in `auth: true` with email/password authentication.
 
 The `role` field has create/update access restricted to admin only.
+
+### Session Architecture
+
+- `lib/auth/session.ts` — `getCurrentUser()` is the server-side source of truth for the current user. It calls `payload.auth({ headers })` (reads the HTTP-only cookie via `next/headers`), is memoized per render with `React.cache`, and returns a typed `CurrentUser` (`id`, `email`, `name`, `role`). Guarded by `server-only`.
+- `lib/auth/actions.ts` — server actions call Payload's `login`/`logout` helpers from `@payloadcms/next/auth` and set/clear the session cookie.
+- Protected routes (e.g. `/dashboard` layout) call `getCurrentUser()` and `redirect()` unauthenticated users to `/login`.
+
+### Admin Panel Access
+
+The Users collection sets `access.admin: isAdminOrCoachAdmin` (from `cms/access/index.ts`) so only admin and coach roles can enter the Payload `/admin` panel — customers are blocked from the CMS admin UI while still able to use the public member experience.
 
 ---
 

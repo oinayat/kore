@@ -125,7 +125,7 @@ Payload supports business workflows without forcing poor architecture decisions.
 
 ### Generated Types
 
-`payload-types.ts` is auto-generated (731 lines) and reflects the current collection structure.
+`payload-types.ts` is auto-generated (730 lines) and reflects the current collection structure.
 
 Regenerate with: `pnpm generate:types`
 
@@ -229,15 +229,20 @@ The Button component uses `@base-ui/react` (version 1.6.0) as the underlying pri
 
 Preferred tools:
 
-- React Hook Form
-- Zod
+- React Hook Form (`react-hook-form` ^7.84.0)
+- `@hookform/resolvers` ^5.7.1 (zodResolver)
+- Zod v4 (`zod` ^4.4.3)
 
 Use shared validation schemas where appropriate.
+
+Zod v4 is used with its current API: top-level `z.email()`, `z.string()`, and the `{ error }` option (rather than the deprecated `message`).
 
 Validation should exist at both:
 
 - user interaction level
 - server boundary level
+
+Auth schemas live in `lib/auth/schemas.ts` and are shared by client forms (RHF zodResolver) and server actions (`safeParse`).
 
 ---
 
@@ -475,7 +480,10 @@ Examples:
 - **Package Manager**: pnpm
 - **Fonts**: Geist Sans, Geist Mono, JetBrains Mono
 - **Color System**: OKLCH with semantic tokens and dark mode
-- **Auth**: Payload built-in auth with email/password
+- **Auth**: Payload built-in auth with email/password (implemented) — `getCurrentUser()` server session resolver, `@payloadcms/next/auth` login/logout helpers
+- **Forms**: React Hook Form + `@hookform/resolvers` + Zod v4, `useActionState` server actions (implemented)
+- **Admin access**: Payload `/admin` panel restricted to admin/coach roles via `access.admin: isAdminOrCoachAdmin` (implemented)
+- **server-only**: resolves via Next.js compiled dependency — no explicit install required
 - **Payments**: Stripe (not yet integrated in code)
 - **Storage**: Cloudflare R2 (not yet integrated in code)
 - **Email**: Resend (not yet integrated in code)

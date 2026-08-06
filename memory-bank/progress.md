@@ -2,9 +2,11 @@
 
 ## Project Status
 
-Status: **Phase 1 — Project Foundation Complete**
+Status: **Phase 2 — Authentication & Member Experience Complete**
 
-The project has a solid foundation with CMS collections, public frontend, and all configuration in place. Ready to proceed with Phase 2 (authentication and member experience).
+The project has a solid foundation (Phase 1) plus a fully working authentication system and public content pages (Phase 2). Ready to proceed with Phase 3 (payments and purchase-based access control).
+
+Verified at commit `c15164c` (2026-08-05): working tree clean.
 
 ---
 
@@ -15,6 +17,7 @@ The project has a solid foundation with CMS collections, public frontend, and al
 - `.clinerules` structure created with all guidelines (00-core-engineering through 09-definition-of-done)
 - Engineering standards, architecture, frontend, backend, UI, security, testing, documentation rules defined
 - Memory Bank structure created (projectbrief, productContext, activeContext, systemPatterns, techContext, progress)
+- Grounded-docs MCP usage guidelines added to AGENTS.md (commit 2441926)
 
 ### Product Documentation
 
@@ -42,10 +45,30 @@ The project has a solid foundation with CMS collections, public frontend, and al
 ### Access Control
 
 - `cms/access/index.ts` — admin, coach, customer role checks
-- `isAdminOrCoach`, `isAdmin`, `isSelf`, `isAdminOrCoachField`, `publicRead` functions
+- `isAdminOrCoachAdmin`, `isAdminOrCoach`, `isAdmin`, `isSelf`, `isAdminOrCoachField`, `publicRead` functions, shared `isStaff()` helper
 - Public read access for content, admin/coach write
 - Purchases: read is admin/coach only, create disabled (Stripe webhook)
 - Draft/publish workflow for Programmes and Pages
+- Users collection `access.admin: isAdminOrCoachAdmin` — `/admin` panel restricted to admin & coach roles (customers blocked)
+
+### Authentication & Member Experience
+
+- `lib/auth/session.ts` — `getCurrentUser()` server-side session resolver (HTTP-only cookie via Payload `auth({ headers })`, memoized with `React.cache`)
+- `lib/auth/schemas.ts` — Zod v4 `loginSchema`, `signupSchema` (password policy: min 8 chars, ≥1 letter, ≥1 number, confirmPassword)
+- `lib/auth/actions.ts` — server actions `loginAction`, `signupAction`, `logoutAction` via `@payloadcms/next/auth`; `ActionState` type for `useActionState`
+- `components/auth/login-form.tsx`, `components/auth/signup-form.tsx` — React Hook Form + zodResolver + useActionState
+- `/login`, `/signup` pages (redirect authed users to `/dashboard`)
+- `/dashboard` protected layout (redirects unauthenticated to `/login`) + welcome page
+- Signup hardcodes `role: "customer"` server-side with `overrideAccess: true`
+- Success redirect to `/dashboard`; logout redirects to `/`
+- New shadcn components: `field`, `input`, `label`, `separator`
+- New deps: `react-hook-form` ^7.84.0, `@hookform/resolvers` ^5.7.1, `zod` ^4.4.3
+
+### Public Content Pages
+
+- `/programmes` — server-side `payload.find` (published only, sorted by title, depth 1), grid + empty state
+- `/programmes/[slug]` — depth 3 (phases → days → workouts), `populated<T>()` type guard, `notFound()`, empty states
+- `/about` — Pages collection by slug `about`, renders Lexical `RichText`, `notFound()` fallback
 
 ### Public Frontend
 
@@ -58,34 +81,26 @@ The project has a solid foundation with CMS collections, public frontend, and al
 
 ### Generated Types
 
-- `payload-types.ts` generated (731 lines) — up-to-date with current collections
+- `payload-types.ts` generated (730 lines) — up-to-date with current collections
 
 ---
 
 ## In Progress
 
-- None (Phase 1 fully complete)
+- None (Phases 1 and 2 fully complete)
 
 ---
 
 ## Remaining
 
-### Phase 2: Authentication & Member Experience
-
-- [ ] Login page
-- [ ] Signup page
-- [ ] Session management
-- [ ] Programme listing page (public, server-side data)
-- [ ] Programme detail page (public, server-side data)
-- [ ] About page (using Pages CMS collection)
-
 ### Phase 3: Payments & Access Control
 
-- [ ] Stripe checkout integration
-- [ ] Webhook handler
+- [ ] Stripe checkout integration (server-side, isolated layer)
+- [ ] Webhook handler (verify signature, create Purchases record)
 - [ ] Purchase-to-access flow
 - [ ] Purchased programmes list (member area)
-- [ ] Workout viewer (member area)
+- [ ] Workout viewer (member area, behind access control)
+- [ ] Replace dashboard placeholder with real member data
 
 ### Phase 4: Infrastructure & Polish
 
@@ -111,9 +126,8 @@ The project has a solid foundation with CMS collections, public frontend, and al
 - Cloudflare R2 is configured in `.env.example` but not yet implemented in `payload.config.ts`
 - Sentry is configured in `.env.example` but not yet integrated in code
 - Stripe is configured in `.env.example` but not yet integrated in code
-- No auth routes exist yet (login/signup pages referenced in layout but not created)
-- No programme listing/detail pages exist yet (links in layout/page point to /programmes and /about)
-- No member dashboard exists yet
+- Dashboard is still a placeholder welcome page — real purchased programmes list comes in Phase 3
+- `server-only` resolves via Next.js compiled dependency — no explicit install required (confirmed working)
 
 ---
 
@@ -124,5 +138,7 @@ The project has a solid foundation with CMS collections, public frontend, and al
 - Follow `.clinerules` and Memory Bank documentation
 - `payload-types.ts` is auto-generated — regenerate with `pnpm generate:types` after collection changes
 - The `role` field on Users has create/update access restricted to admin only
+- Signup uses `overrideAccess: true` to provision standard customer accounts, but role is always `customer` server-side (never from client input)
 - Purchases collection create access is disabled — purchases are created via Stripe webhook
+- Auth state is resolved server-side via `getCurrentUser()` — client state is never trusted for authorization
 - Use `pnpm` as the package manager (not npm or yarn)

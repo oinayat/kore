@@ -2,17 +2,45 @@
 
 ## Current Focus
 
-Phase 1 is complete: CMS collections created, public layout built, and project foundation established. The project is ready to move into Phase 2 (authentication and member experience).
+Phase 2 is complete: authentication (login/signup/logout), protected member dashboard, and public content pages (programmes listing/detail, about) are all built. The project is ready to move into Phase 3 (payments and purchase-based access control).
 
-Project status verified at commit `d50e63d` (2026-07-28): working tree clean, husky pre-commit hook installed and verified, `.env.example` committed as a safe template.
+Project status: working tree clean, `.env.example` committed as a safe template.
 
 ---
 
 ## Current Phase
 
-Phase 1: Project Foundation — **Complete**
+Phase 2: Authentication & Member Experience — **Complete**
 
-### Completed
+### Completed in Phase 2 (commits `3936df7` → `c15164c`, 2026-08-05)
+
+#### Authentication Foundation
+
+- `lib/auth/session.ts` — `getCurrentUser()`: server-side source of truth for auth. Calls `payload.auth({ headers })` (reads HTTP-only cookie via `next/headers`), memoized per render with `React.cache`, returns typed `CurrentUser` (`id`, `email`, `name`, `role`). Guarded by `server-only` (resolved via Next.js compiled dependency — no explicit install needed).
+- `lib/auth/schemas.ts` — Zod v4 schemas shared client/server: `loginSchema`, `signupSchema` (password policy: min 8 chars, ≥1 letter, ≥1 number, confirmPassword refine). Uses Zod v4 API: top-level `z.email()` and `{ error }` param instead of `message`.
+- `lib/auth/actions.ts` — server actions `loginAction`, `signupAction`, `logoutAction` using `@payloadcms/next/auth` `login`/`logout` helpers. `ActionState` type (`errors` fieldErrors + `message`) for `useActionState`. Signup hardcodes `role: "customer"` server-side with `overrideAccess: true` (never accepted from client input). Success redirects to `/dashboard`; logout redirects to `/`.
+- `components/auth/login-form.tsx`, `components/auth/signup-form.tsx` — client components combining React Hook Form + `zodResolver` (client validation) with `useActionState` (server action state). Uses shadcn `Field`, `FieldLabel`, `FieldError`, `Input`, `Button`. Pending states, `role="alert"` server errors, `aria-invalid`, `noValidate` (RHF owns validation).
+- `app/(app)/login/page.tsx`, `app/(app)/signup/page.tsx` — server components; redirect already-authenticated users to `/dashboard`.
+- `app/(app)/dashboard/layout.tsx` — protected member shell: `getCurrentUser()` check on every request, redirects unauthenticated users to `/login`. Shows user name/email, dashboard link, sign-out form.
+- `app/(app)/dashboard/page.tsx` — placeholder welcome page (purchased programmes come in Phase 3).
+
+#### Public Content Pages
+
+- `app/(app)/programmes/page.tsx` — server-side `payload.find` on `programmes` with `draft: false`, `sort: "title"`, `depth: 1`. Grid of cards linking to detail pages, price display (`$X.XX` or "Free"), empty state.
+- `app/(app)/programmes/[slug]/page.tsx` — programme detail with `depth: 3` to populate phases → days → workouts. Local `populated<T>()` type guard filters unpopulated numeric relationship IDs. `notFound()` for unknown slugs, empty states for phases/days/workouts.
+- `app/(app)/about/page.tsx` — fetches `pages` collection by slug `about` (published only), renders Lexical content via `RichText` from `@payloadcms/richtext-lexical/react`. `notFound()` if the CMS page doesn't exist.
+
+#### Admin Panel Hardening
+
+- `cms/access/index.ts` — new `isAdminOrCoachAdmin` (admin-panel access shape, not a collection `Access`), shared `isStaff()` helper extracted.
+- `cms/collections/Users.ts` — `access.admin: isAdminOrCoachAdmin` restricts the `/admin` panel to admin and coach roles; customers can no longer enter the Payload admin UI.
+
+#### Dependencies Added
+
+- `react-hook-form` ^7.84.0, `@hookform/resolvers` ^5.7.1, `zod` ^4.4.3
+- New shadcn components: `field.tsx`, `input.tsx`, `label.tsx`, `separator.tsx`
+
+### Phase 1 (previously completed)
 
 - `.clinerules` and Memory Bank structure created
 - Next.js 16.2.12 + Payload CMS 3.86.0 initialized
@@ -52,15 +80,18 @@ Phase 1: Project Foundation — **Complete**
 ### Access Control
 
 - `cms/access/index.ts` created with role-based access functions:
+  - `isAdminOrCoachAdmin` — admin-panel access (restricts `/admin` to admin/coach)
   - `isAdminOrCoach` — admin and coach roles have full content access
   - `isAdmin` — admin-only access
   - `isSelf` — customers scoped to their own data
   - `isAdminOrCoachField` — field-level access for admin/coach
   - `publicRead` — public read for published content, admin/coach full access
+  - Shared `isStaff()` helper (admin or coach)
 - Fitness Content, Commerce, and Content collections use `isAdminOrCoach` for write operations
 - Purchases collection: read is admin/coach only, create is disabled (handled by Stripe webhook)
 - Media collection: public read access
 - Programmes and Pages have draft/publish workflow via `versions.drafts: true`
+- Users collection `access.admin: isAdminOrCoachAdmin` — admin & coach roles can enter `/admin`; customers are blocked from the Payload admin UI
 
 ### Public Frontend
 
@@ -89,8 +120,13 @@ Phase 1: Project Foundation — **Complete**
 move-over/
 ├── app/
 │   ├── (app)/              # Public frontend
-│   │   ├── layout.tsx      # Root layout with header/footer
+│   │   ├── layout.tsx      # Root layout with header/footer, sign in link
 │   │   ├── page.tsx        # Homepage
+│   │   ├── login/          # Sign in page (redirects authed users to /dashboard)
+│   │   ├── signup/         # Create account page
+│   │   ├── dashboard/      # Protected member area (layout + welcome page)
+│   │   ├── programmes/     # Public programme listing page (+ [slug] detail)
+│   │   ├── about/          # Public about page (from Pages CMS collection)
 │   │   └── globals.css     # Tailwind + design tokens
 │   ├── (payload)/          # Auto-generated CMS admin (do not modify)
 │   └── my-route/           # Example route (commented out)
@@ -99,12 +135,14 @@ move-over/
 │   ├── collections/        # 11 CMS collections
 │   └── hooks/              # (empty)
 ├── components/
-│   └── ui/                 # shadcn/ui components
+│   ├── auth/               # login-form, signup-form (client, RHF + useActionState)
+│   └── ui/                 # shadcn/ui: button, field, input, label, separator
 ├── lib/
+│   ├── auth/               # session (getCurrentUser), schemas (Zod), actions (server)
 │   └── utils.ts            # cn() utility
 ├── memory-bank/            # Project memory
 ├── payload.config.ts       # Payload configuration
-├── payload-types.ts        # Generated types (731 lines)
+├── payload-types.ts        # Generated types (730 lines)
 ├── next.config.ts          # Next.js config with Payload
 ├── tsconfig.json           # TypeScript strict mode
 ├── components.json         # shadcn/ui config (base-lyra, taupe, hugeicons)
@@ -118,43 +156,39 @@ move-over/
 
 ## Next Steps
 
-### Phase 2: Authentication & Member Experience
-
-1. Build auth routes (login, signup) using Payload auth
-2. Build member dashboard layout
-3. Build programme listing page (public, server-side data)
-4. Build programme detail page (public, server-side data)
-5. Build about page (using Pages CMS collection)
-
 ### Phase 3: Payments & Access Control
 
-1. Integrate Stripe checkout
-2. Build webhook handler for purchase confirmation
-3. Implement purchase-to-access flow
-4. Build purchased programmes list (member area)
-5. Build workout viewer (member area)
+1. Integrate Stripe checkout (server-side, isolated integration layer)
+2. Build webhook handler for purchase confirmation (verify signature, create Purchases record)
+3. Implement purchase-to-access flow (grant member access on completed purchase)
+4. Build purchased programmes list (member area, uses Purchases relation)
+5. Build workout viewer (member area, behind purchase access control)
+6. Replace dashboard placeholder welcome content with real member data
 
 ### Phase 4: Infrastructure & Polish
 
 1. Set up GitHub Actions CI/CD
-2. Add Sentry monitoring
-3. Configure testing infrastructure
-4. Add loading, error, and empty states
-5. Responsive polish
+2. Add Sentry monitoring integration
+3. Configure Cloudflare R2 storage in payload.config.ts
+4. Add Resend email integration
+5. Configure testing infrastructure
+6. Add loading, error, and empty states
+7. Responsive polish
+8. Update README.md (still default Next.js boilerplate)
 
 ---
 
 ## Active Considerations
 
-- `payload-types.ts` is generated and up-to-date (731 lines, matches current collections)
+- `payload-types.ts` is generated and up-to-date (730 lines, matches current collections)
+- `server-only` used in `lib/auth/session.ts` resolves via Next.js compiled dependency — no explicit install needed (confirmed)
 - Deployment platform still flexible (Vercel recommended for Next.js + Payload)
 - Database hosting to be decided during deployment phase
 - Media storage strategy: Cloudflare R2 configured in .env.example but not yet implemented in payload.config.ts
 - No Sentry integration in code yet (only env vars)
 - No Stripe integration in code yet (only env vars and Purchases collection)
-- No auth routes built yet (login/signup pages referenced in layout but not created)
-- No programme listing/detail pages built yet (links in layout/page point to /programmes and /about)
-- No member dashboard built yet
+- Dashboard is a placeholder — purchased programmes list and workout viewer come in Phase 3
+- Auth is fully working: login/signup/logout, HTTP-only cookie session, protected dashboard, public content pages (programmes, about)
 - README.md is still the default Next.js boilerplate — needs updating
 - `app/my-route/route.ts` is a commented-out example route
 - Husky pre-commit hook is installed (`pnpm exec lint-staged`) and verified working
