@@ -2,9 +2,9 @@
 
 ## Project Status
 
-Status: **Phase 3 — Payments & Access Control In Progress (kickoff)**
+Status: **Phase 3 — Payments & Access Control In Progress (purchase flow done)**
 
-Phase 1 (foundation) and Phase 2 (authentication & member experience) are complete. Phase 3 has begun: the server-side Stripe SDK singleton and a Stripe integration guide skill are in place; checkout, webhooks, and purchase-based access control are the remaining work.
+Phase 1 (foundation) and Phase 2 (authentication & member experience) are complete. Phase 3 is underway: the server-side Stripe SDK singleton, the Checkout flow, and the signed webhook that records `Purchases` are implemented and building successfully. Remaining: purchase-based access control, purchased programmes list, workout viewer, and real dashboard data.
 
 Latest reference commit: `4748c6e` (2026-08-06). Working tree contains an uncommitted `productContext.md` edit and an untracked `media/` image.
 
@@ -105,8 +105,8 @@ Latest reference commit: `4748c6e` (2026-08-06). Working tree contains an uncomm
 ### Phase 3: Payments & Access Control
 
 - [x] Stripe SDK singleton (`lib/stripe/client.ts`)
-- [ ] Stripe checkout integration (server-side, isolated layer)
-- [ ] Webhook handler (verify signature, create Purchases record)
+- [x] Stripe checkout integration (server-side, isolated layer)
+- [x] Webhook handler (verify signature, create Purchases record)
 - [ ] Purchase-to-access flow
 - [ ] Purchased programmes list (member area)
 - [ ] Workout viewer (member area, behind access control)
@@ -135,7 +135,7 @@ Latest reference commit: `4748c6e` (2026-08-06). Working tree contains an uncomm
 - `app/my-route/route.ts` is a commented-out example route — can be removed or used as a template
 - Cloudflare R2 is configured in `.env.example` but not yet implemented in `payload.config.ts`
 - Sentry is configured in `.env.example` but not yet integrated in code
-- Stripe is configured in `.env.example`, and the SDK singleton (`lib/stripe/client.ts`) is initialized — checkout and webhook handler are not yet implemented
+- Stripe is configured in `.env.example`; the SDK singleton, Checkout flow, and webhook handler are implemented — purchase-based access control is not yet implemented
 - `media/` at repo root contains an untracked downloaded image (hero placeholder) — decide whether to use it in the homepage or remove/ignore it before committing
 - Dashboard is still a placeholder welcome page — real purchased programmes list comes in Phase 3
 - `server-only` resolves via Next.js compiled dependency — no explicit install required (confirmed working)

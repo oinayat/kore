@@ -346,7 +346,7 @@ Integrations should not be scattered throughout the application.
 
 ### Planned Integrations
 
-- **Stripe** — SDK singleton initialized (`lib/stripe/client.ts`, `server-only`, pinned API `2026-07-29.dahlia`); Checkout Sessions, webhooks, purchase records still pending. Guided by the `stripe-best-practices` agent skill.
+- **Stripe** — SDK singleton + Checkout Sessions + signed webhook (records `Purchases`) implemented in `features/billing/`; purchase-based access control pending. Guided by the `stripe-best-practices` agent skill.
 - **Cloudflare R2** — Media storage (configured in .env.example, not yet in payload.config.ts)
 - **Resend** — Transactional emails
 - **Sentry** — Error monitoring (configured in .env.example, not yet in code)

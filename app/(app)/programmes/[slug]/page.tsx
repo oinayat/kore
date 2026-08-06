@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPayload } from "payload";
 
 import config from "@payload-config";
+import CheckoutForm from "@/features/billing/components/checkout-form";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -53,6 +54,10 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
       <p className="mt-2 text-muted-foreground">
         {programme.price > 0 ? `$${programme.price.toFixed(2)}` : "Free"}
       </p>
+
+      <div className="mt-6">
+        <CheckoutForm programmeId={programme.id} price={programme.price} />
+      </div>
 
       {phases.length === 0 ? (
         <p className="mt-12 text-muted-foreground">
