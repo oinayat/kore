@@ -26,7 +26,7 @@ export const Workouts: CollectionConfig = {
     {
       name: "video",
       type: "upload",
-      relationTo: "media",
+      relationTo: "private-media", // moved to private bucket — purchase-gated
     },
     {
       name: "videoUrl",
