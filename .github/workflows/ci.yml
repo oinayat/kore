@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 # Cancel in-progress runs for the same branch to save resources
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -19,6 +22,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
+        with:
+          # Prevent GitHub token credentials from being persisted
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -45,6 +51,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -66,9 +74,9 @@ jobs:
 
   # Job 3: Build & Migrate (Heavy, requires DB)
   build:
-    name: Production Build
+    name: Migration Validation & Build
     runs-on: ubuntu-latest
-    needs: [lint, type-check] # Only run if lint and type-check pass
+    needs: [lint, type-check]
 
     services:
       postgres:
@@ -86,41 +94,40 @@ jobs:
           --health-retries 5
 
     env:
+      # Database
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kore_ci
+
+      # Payload CMS
       PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET || 'ci-dummy-secret' }}
       PAYLOAD_PUBLIC_SERVER_URL: "http://localhost:3000"
       NEXT_PUBLIC_SITE_URL: "http://localhost:3000"
-      # Stripe Keys (Dummy for CI)
+
+      # Stripe (Dummy for CI)
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY || 'sk_test_dummy' }}
       STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET || 'whsec_dummy' }}
       NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || 'pk_test_dummy' }}
-      # S3/R2 Keys (Dummy for CI)
+
+      # S3/R2 (Dummy for CI)
       PRIVATE_S3_BUCKET: ${{ secrets.PRIVATE_S3_BUCKET || 'ci-private-dummy' }}
       PRIVATE_S3_ACCESS_KEY_ID: ${{ secrets.PRIVATE_S3_ACCESS_KEY_ID || 'ci-dummy-key' }}
       PRIVATE_S3_SECRET_ACCESS_KEY: ${{ secrets.PRIVATE_S3_SECRET_ACCESS_KEY || 'ci-dummy-secret' }}
       PRIVATE_S3_ENDPOINT: "http://localhost"
       PRIVATE_S3_REGION: "auto"
       PRIVATE_S3_FORCE_PATH_STYLE: "true"
+
       S3_BUCKET: ${{ secrets.S3_BUCKET || 'ci-dummy-public' }}
       S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID || 'ci-dummy-key' }}
       S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY || 'ci-dummy-secret' }}
       S3_ENDPOINT: "http://localhost"
       S3_REGION: "auto"
       S3_FORCE_PATH_STYLE: "true"
-      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID || 'r2-dummy-key' }}
-      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY || 'r2-dummy-secret' }}
-      R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME || 'r2-dummy' }}
-      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT || 'https://dummy.r2.cloudflarestorage.com' }}
-      R2_PUBLIC_URL: "https://r2-dummy.example.com"
-      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 're_dummy' }}
-      SENTRY_DSN: ""
-      SENTRY_ENABLED: "false"
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -138,6 +145,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Apply Migrations
+        # Ensure we run in the project root where package.json and migrations are
         run: pnpm payload migrate
 
       - name: Build Application
