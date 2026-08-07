@@ -1,154 +1,29 @@
-# Product Context
+# Product Context: Move Over
 
-## Product Purpose
+**Purpose**: Fitness coaching platform enabling professionals to build/manage online businesses independently (present services, sell programmes, deliver content, manage customers).
 
-Move Over is a fitness coaching platform that helps fitness professionals build and operate a modern online coaching business.
+**Problems Solved**:
 
-Many coaches have expertise but lack a professional digital system for:
+- **Coaches**: Eliminates disconnected tools (websites, payments, video, CRM) by unifying capabilities.
+- **Customers**: Provides simple, professional experience for browsing, purchasing, accessing content, and tracking resources.
 
-- presenting their services
-- selling programmes
-- delivering content
-- managing customers
-- growing their business
+**UX Goals**:
 
-This product provides the foundation needed to run an online fitness business independently.
+- **Feelings**: Professionalism, trust, motivation, simplicity, progress.
+- **Rules**: Max 3 primary dashboard actions; plain language (no jargon); immediate feedback on all actions.
 
----
+**Business Goals**: Increase revenue, reduce manual processes, efficient delivery, stronger customer relationships, scalable presence.
 
-## Problems Being Solved
+**Experience Principles**:
 
-### For Fitness Coaches
+- **Simplicity**: Complex systems feel simple (straightforward admin tasks).
+- **Trust**: Quality communicated via design, performance, reliability, security.
+- **Independence**: Non-technical users manage operations without developer help.
+- **Growth**: Supports expansion (programmes, customers, content, new models).
 
-Fitness coaches often depend on disconnected tools for:
+**User Expectations**:
 
-- websites
-- payments
-- video hosting
-- customer management
-- programme delivery
-- content updates
+- **Coaches**: Update content, manage programmes/resources/customers, control business info. **Constraint**: No direct messaging (email/external only).
+- **Customers**: Browse confidently, purchase easily, access content immediately, manage account, polished interaction. **Constraint**: No live chat (email/FAQ support only).
 
-This creates unnecessary complexity and makes growth difficult.
-
-The platform brings these capabilities together into one manageable system.
-
----
-
-### For Customers
-
-Customers need a simple and professional experience to:
-
-- understand available programmes
-- purchase fitness products
-- access their content
-- track their resources
-- interact with the coaching platform
-
-The experience feels trustworthy, modern, and easy to use.
-
----
-
-## User Experience Goals
-
-The platform creates a feeling of:
-
-- professionalism
-- trust
-- motivation
-- simplicity
-- progress
-
-**User Experience Rules:**
-
-- **Avoid Clutter:** Do not show more than 3 primary actions on the dashboard.
-- **No Technical Jargon:** Use plain language (e.g., "Upload Workout" instead of "Upload Asset").
-- **Immediate Feedback:** Users should see confirmation messages after every action (e.g., "Programme Published").
-
----
-
-## Business Goals
-
-The platform helps fitness professionals:
-
-- increase online revenue opportunities
-- reduce dependence on manual processes
-- deliver content efficiently
-- build stronger relationships with customers
-- create a scalable online presence
-
----
-
-## Product Experience Principles
-
-### Simplicity
-
-Complex systems feel simple to use.
-
-Administrative tasks are straightforward.
-
----
-
-### Trust
-
-The platform communicates quality through:
-
-- design
-- performance
-- reliability
-- security
-
----
-
-### Independence
-
-The coach can manage everyday operations without developer involvement.
-
-The system empowers non-technical users.
-
----
-
-### Growth
-
-The platform supports future expansion:
-
-- additional programmes
-- more customers
-- more content
-- new business models
-
----
-
-## User Expectations
-
-### Coach Expectations
-
-A coach can:
-
-- update website content
-- manage programmes
-- upload resources
-- manage customers
-- control their business information
-- **NO direct messaging tools:** Communication is handled via email or external tools only.
-
----
-
-### Customer Expectations
-
-Customers can:
-
-- browse confidently
-- purchase easily
-- access purchased content immediately
-- manage their account
-- interact with a polished platform
-- **NO live chat:** Support is via email or FAQ only.
-
----
-
-## Long-Term Vision
-
-The platform becomes a reusable foundation for online fitness businesses.
-
-It is not only a solution for one coach's needs but a scalable product architecture that can support different coaching businesses in the future.
+**Long-Term Vision**: Reusable, scalable foundation for multiple fitness businesses, not limited to single coach.
