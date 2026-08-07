@@ -31,18 +31,18 @@
 
 - **Pattern**: Isolated layers (e.g., `features/billing/`, `lib/stripe/`).
 - **Stripe**: Singleton (`lib/stripe/client.ts`, pinned API v2026-07-29), Checkout + Webhook (`checkout.session.completed` → `Purchases`). Access granted via server-side verified `Purchases` records only.
-- **Storage**: Supabase Storage (development/demo media), Cloudflare R2 (client production delivery).
+- **Storage**: `@payloadcms/storage-s3` plugin — same adapter for Supabase (dev/demo) and Cloudflare R2 (client production); provider swap is env-var only, no custom code layer.
 - **Planned Integrations**: Resend (email), Sentry (monitoring), PostHog (analytics).
 
-**Media**: Payload upload collection (`Media`) with `alt` field; storage provider changes should not require changes throughout the application.
+**Media**: Two Payload upload collections — `media` (public: programme covers, testimonial/exercise images) and `private-media` (planned: purchase-gated exercise/workout videos). Both use `@payloadcms/storage-s3`, a single S3-compatible plugin, not a custom abstraction — Supabase and Cloudflare R2 both expose S3-compatible endpoints, so provider swap is env-config only.
 
-- Development/Demo: Supabase Storage is used for local development, testing, and demonstrations.
-- Client Production Delivery: Cloudflare R2 is the planned storage provider when delivering the application as a production project.
+- `media`: includes `imageSizes` (thumbnail/card/hero) + webp conversion for responsive delivery.
+- Development/Demo: Supabase Storage. Client Production: Cloudflare R2. Same plugin/config shape.
 
 Media access rules:
 
-- Public media can use public storage access.
-- Paid customer media requires private storage access enforced by application permissions and purchase access checks.
+- `media`: public read (`read: () => true`), served via Payload's default upload URLs.
+- `private-media` (planned): Payload-level read restricted (placeholder: `isAdminOrCoach`) until purchase-gated delivery is implemented. Customer access will be served through a dedicated API route issuing short-lived signed URLs after verifying a `Purchases` record — never through Payload's public REST endpoint. Deferred decision, not yet implemented.
 
 **Principles**: Reduce complexity, improve maintainability, support growth, fit existing patterns. Avoid premature abstraction.
 

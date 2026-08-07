@@ -29,7 +29,8 @@
 
 1. GitHub Actions CI/CD.
 2. Sentry integration.
-3. Supabase Storage integration for development/demo media.
+3. Media storage: install `@payloadcms/storage-s3`, configure against Supabase (dev/demo). Split `media` (public)
+   -new `private-media` collection (purchase-gated: `Exercises.video`, `Workouts.video`). Add `imageSizes` (thumbnail/card/hero) + webp to `media`. Cloudflare R2 reserved for client production (same plugin, different env values). Signed-URL delivery for `private-media` deferred to a later video-playback feature.
 4. Resend email.
 5. Testing setup.
 6. Loading/error/empty states.
@@ -40,7 +41,8 @@
 
 - `payload-types.ts` up-to-date (730 lines).
 - Deployment platform flexible (Vercel recommended).
-- Media storage: Supabase Storage for dev/demo; Cloudflare R2 reserved for client production delivery.
+- Media storage: currently on Payload's default local-disk adapter — broken on Vercel (ephemeral fs), must fix before deploy. Migrating to `@payloadcms/storage-s3` (Supabase dev/demo, Cloudflare R2 prod — same plugin, env-only swap). No custom storage abstraction layer needed.
+- Media collection split planned: `media` (public) + `private-media` (new, purchase-gated video). `private-media` read access is a placeholder (`isAdminOrCoach`) until signed-URL delivery via dedicated API route is built — deferred decision, tracked here so it isn't silently dropped later.
 - Sentry: env vars only, no code integration.
 - `stripe-best-practices` agent skill active.
 - Auth fully functional; dashboard shows purchased programmes.

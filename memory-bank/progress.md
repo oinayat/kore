@@ -18,8 +18,7 @@
 
 - [ ] GitHub Actions CI/CD.
 - [ ] Sentry integration.
-- [ ] Media storage implementation using isolated storage provider pattern.
-- [ ] Supabase Storage integration for development/demo media.
+- [ ] Media storage: `@payloadcms/storage-s3` (Supabase dev/demo, Cloudflare R2 prod); split `media`/`private-media` collections; add `imageSizes`.
 - [ ] Resend email.
 - [ ] Testing setup & tests.
 - [ ] Loading/Error/Empty states.
@@ -28,17 +27,17 @@
 
 **Storage Plan**:
 
-- Dev/Demo: Supabase Storage.
-- Client Production: Cloudflare R2.
-- Media layer remains storage-provider independent.
+- Dev/Demo: Supabase Storage (S3-compatible endpoint).
+- Client Production: Cloudflare R2 (S3-compatible endpoint).
+- Provider independence achieved via `@payloadcms/storage-s3` plugin (single adapter, env-driven config) — not a custom-built abstraction layer.
+- Media split: `media` (public, images) + `private-media` (planned, purchase-gated videos).
 
 **Known Issues**:
 
 - README is default boilerplate.
 - `app/my-route` commented out (remove or use).
-- Supabase Storage, Sentry, Resend: not yet integrated.
-- Cloudflare R2 configuration exists but is reserved for future client production delivery.
-- `media/` image untracked (decide usage).
+- Storage (Supabase/R2), Sentry, Resend: not yet integrated.
+- Media collection currently uses Payload's default local-disk adapter — will break on Vercel deploy (ephemeral fs). Must be fixed before deployment, not just polish.
 - `server-only` works via Next.js (no install needed).
 
 **Notes**:
