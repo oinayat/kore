@@ -18,18 +18,26 @@
 
 - [ ] GitHub Actions CI/CD.
 - [ ] Sentry integration.
-- [ ] Cloudflare R2 storage.
+- [ ] Media storage implementation using isolated storage provider pattern.
+- [ ] Supabase Storage integration for development/demo media.
 - [ ] Resend email.
 - [ ] Testing setup & tests.
 - [ ] Loading/Error/Empty states.
 - [ ] Responsive polish.
 - [ ] Update README.md.
 
+**Storage Plan**:
+
+- Dev/Demo: Supabase Storage.
+- Client Production: Cloudflare R2.
+- Media layer remains storage-provider independent.
+
 **Known Issues**:
 
 - README is default boilerplate.
 - `app/my-route` commented out (remove or use).
-- R2, Sentry, Resend: env vars set, not integrated.
+- Supabase Storage, Sentry, Resend: not yet integrated.
+- Cloudflare R2 configuration exists but is reserved for future client production delivery.
 - `media/` image untracked (decide usage).
 - `server-only` works via Next.js (no install needed).
 

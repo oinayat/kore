@@ -29,7 +29,7 @@
 
 1. GitHub Actions CI/CD.
 2. Sentry integration.
-3. Cloudflare R2 storage (payload.config).
+3. Supabase Storage integration for development/demo media.
 4. Resend email.
 5. Testing setup.
 6. Loading/error/empty states.
@@ -40,7 +40,7 @@
 
 - `payload-types.ts` up-to-date (730 lines).
 - Deployment platform flexible (Vercel recommended).
-- Media storage: R2 env vars set, not yet implemented.
+- Media storage: Supabase Storage for dev/demo; Cloudflare R2 reserved for client production delivery.
 - Sentry: env vars only, no code integration.
 - `stripe-best-practices` agent skill active.
 - Auth fully functional; dashboard shows purchased programmes.

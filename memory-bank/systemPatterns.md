@@ -31,9 +31,18 @@
 
 - **Pattern**: Isolated layers (e.g., `features/billing/`, `lib/stripe/`).
 - **Stripe**: Singleton (`lib/stripe/client.ts`, pinned API v2026-07-29), Checkout + Webhook (`checkout.session.completed` → `Purchases`). Access granted via server-side verified `Purchases` records only.
-- **Planned**: Cloudflare R2 (media), Resend (email), Sentry (monitoring), PostHog (analytics).
+- **Storage**: Supabase Storage (development/demo media), Cloudflare R2 (client production delivery).
+- **Planned Integrations**: Resend (email), Sentry (monitoring), PostHog (analytics).
 
-**Media**: Payload upload collection (`Media`) with `alt` field; public read access; R2 integration pending.
+**Media**: Payload upload collection (`Media`) with `alt` field; storage provider changes should not require changes throughout the application.
+
+- Development/Demo: Supabase Storage is used for local development, testing, and demonstrations.
+- Client Production Delivery: Cloudflare R2 is the planned storage provider when delivering the application as a production project.
+
+Media access rules:
+
+- Public media can use public storage access.
+- Paid customer media requires private storage access enforced by application permissions and purchase access checks.
 
 **Principles**: Reduce complexity, improve maintainability, support growth, fit existing patterns. Avoid premature abstraction.
 

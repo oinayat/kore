@@ -14,12 +14,16 @@
 
 - **Auth**: Payload built-in (email/password), `getCurrentUser()` (server-side, `React.cache`), HTTP-only cookies. Roles: `admin`, `coach` (full access), `customer` (own data).
 - **Payments**: Stripe singleton (`lib/stripe/client.ts`, pinned API v2026-07-29), Checkout + Webhook (`checkout.session.completed` → `Purchases`). Access granted via server-side verified records only.
-- **Storage**: Cloudflare R2 (env vars set, not integrated).
+- **Storage**: Supabase Storage (development/demo media), Cloudflare R2 (client production delivery).
 - **Email**: Resend (env vars set, not integrated).
 - **Monitoring**: Sentry (env vars set, not integrated).
 - **Analytics**: PostHog (planned).
 
 **Environment**: `.env.example` defines all secrets (DB, Payload, Stripe, R2, Resend, Sentry, URLs). Never commit secrets.
+Storage configuration:
+
+- Supabase Storage credentials/configuration are used for development and demonstrations.
+- Cloudflare R2 configuration remains reserved for client production delivery.
 
 **Scripts**:
 
@@ -32,7 +36,9 @@
 - PostgreSQL for data integrity.
 - Tailwind + shadcn for UI consistency.
 - Server-side auth & payments enforcement.
-- R2/Resend/Sentry pending integration.
+- Supabase Storage used for development/demo media.
+- Cloudflare R2 reserved for client production delivery.
+- Resend/Sentry pending integration.
 - Vercel recommended for deployment.
 
 **Workflow**: Understand patterns → Implement → Validate locally → Lint/Build → Update docs → Update Memory Bank.
