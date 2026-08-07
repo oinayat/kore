@@ -49,3 +49,4 @@
 - README still boilerplate.
 - `app/my-route` commented out.
 - Husky pre-commit hook verified.
+- CI/CD: GitHub Actions pipeline configured for isolated testing (migrations run on ephemeral service container, never touches production DB). Production deployment strategy and migration execution plan deferred until after local validation is complete.
