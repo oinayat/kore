@@ -11,7 +11,7 @@
 
 **CMS (Payload)**:
 
-- **Collections**: Fitness Content (Programmes, Phases, Days, Workouts, Exercises), Commerce (Purchases), Content (Testimonials, FAQs, Pages), System (Users, Media).
+- **Collections**: Fitness Content (Programmes, Phases, Days, Workouts, Exercises), Commerce (Purchases), Content (Testimonials, FAQs, Pages), System (Users, Media, PrivateMedia).
 - **Workflow**: Draft/Publish for Programmes/Pages (`_status: "published"` filter for public).
 - **Access Control**: Centralized in `cms/access/index.ts` (`isAdminOrCoach`, `isSelf`, `publicRead`, `isAdminOrCoachField`).
 
@@ -31,19 +31,16 @@
 
 - **Pattern**: Isolated layers (e.g., `features/billing/`, `lib/stripe/`).
 - **Stripe**: Singleton (`lib/stripe/client.ts`, pinned API v2026-07-29), Checkout + Webhook (`checkout.session.completed` → `Purchases`). Access granted via server-side verified `Purchases` records only.
-- **Storage**: `@payloadcms/storage-s3` plugin — same adapter for Supabase (dev/demo) and Cloudflare R2 (client production); provider swap is env-var only, no custom code layer.
+- **Storage**: `@payloadcms/storage-s3` plugin — same adapter for Supabase (dev/demo) and Cloudflare R2 (client production); provider swap is env-var only, no custom code layer. Two configs: public `media` (S3__) + private `private-media` (PRIVATE_S3__).
 - **Planned Integrations**: Resend (email), Sentry (monitoring), PostHog (analytics).
 
-**Media**: Two Payload upload collections — `media` (public: programme covers, testimonial/exercise images) and `private-media` (planned: purchase-gated exercise/workout videos). Both use `@payloadcms/storage-s3`, a single S3-compatible plugin, not a custom abstraction — Supabase and Cloudflare R2 both expose S3-compatible endpoints, so provider swap is env-config only.
+**Media**: Two Payload upload collections, both via the single S3-compatible `@payloadcms/storage-s3` plugin (not a custom abstraction — Supabase Storage and Cloudflare R2 both expose S3-compatible endpoints, so provider swap is env-config only):
 
-- `media`: includes `imageSizes` (thumbnail/card/hero) + webp conversion for responsive delivery.
+- `media` (public: programme covers, testimonial/exercise images) — `imageSizes` (thumbnail/card/hero) + webp for responsive delivery; public read, served via Payload upload URLs + S3.
+- `private-media` (purchase-gated exercise/workout videos) — Payload read restricted to admin/coach (`isAdminOrCoach`); customer delivery planned via a dedicated API route issuing short-lived signed URLs after verifying a `Purchases` record — never through Payload's public REST endpoint. Deferred until video-playback feature.
+
 - Development/Demo: Supabase Storage. Client Production: Cloudflare R2. Same plugin/config shape.
-
-Media access rules:
-
-- `media`: public read (`read: () => true`), served via Payload's default upload URLs.
-- `private-media` (planned): Payload-level read restricted (placeholder: `isAdminOrCoach`) until purchase-gated delivery is implemented. Customer access will be served through a dedicated API route issuing short-lived signed URLs after verifying a `Purchases` record — never through Payload's public REST endpoint. Deferred decision, not yet implemented.
 
 **Principles**: Reduce complexity, improve maintainability, support growth, fit existing patterns. Avoid premature abstraction.
 
-**Workflow**: Understand architecture → Implement → Validate locally → Lint/Type-check → Update docs → Update Memory Bank.
+**Workflow**: Understand architecture → Implement → Validate locally → Lint/Type-check → Update docs → Update Memory Bank. CI (GitHub Actions) runs lint, type-check, and build with migrations against an ephemeral Postgres service.
