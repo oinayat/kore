@@ -13,6 +13,7 @@
 - **Billing**: Stripe singleton (`lib/stripe/client.ts`, API v2026-07-29), Checkout, signed webhook (`Purchases` record), server-side access gating, purchased programmes list, workout viewer.
 - **Storage**: `@payloadcms/storage-s3` for public `media` (S3__) + new `private-media` (PRIVATE_S3__); `media` imageSizes (thumbnail/card/hero) + webp; `Exercises.video`/`Workouts.video` now gated via `private-media`. First migration baseline `20260807_104411`; ESLint excludes `migrations/**`.
 - **CI/CD**: GitHub Actions `ci.yml` — lint, type-check, and build; build runs migrations against ephemeral Postgres 16 service container (never touches prod DB).
+- **Testing**: Vitest 4 (node env) + 29 unit tests — auth validation (`lib/auth/schemas`), billing (`client`, `access`, `webhook`); wired into CI as its own job.
 - **Types**: `payload-types.ts` regenerated (incl. `private-media` + image sizes).
 - **Docs**: All Memory Bank files updated.
 
@@ -20,7 +21,6 @@
 
 - [ ] Sentry integration.
 - [ ] Resend email.
-- [ ] Testing setup & tests.
 - [ ] Loading/Error/Empty states.
 - [ ] Responsive polish.
 - [ ] Update README.md.

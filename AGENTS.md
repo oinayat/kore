@@ -16,6 +16,14 @@ React APIs, patterns, and conventions may differ from your training data. Before
 
 <!-- END:react-agent-rules -->
 
+<!-- BEGIN:vitest-agent-rules -->
+
+# This is NOT the Vitest you know
+
+Vitest APIs, configuration, and testing patterns may differ from your training data. Before writing Vitest code, query the official Vitest documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
+
+<!-- END:vitest-agent-rules -->
+
 <!-- BEGIN:payload-agent-rules -->
 
 # This is NOT the Payload you know

@@ -41,6 +41,13 @@
 
 - Development/Demo: Supabase Storage. Client Production: Cloudflare R2. Same plugin/config shape.
 
+**Testing**:
+
+- **Tooling**: Vitest (node env); `vitest.config.ts` maps `@`/`@payload-config` aliases and no-ops `server-only` so server-bound modules are testable.
+- **Focus**: business-critical logic — auth validation (Zod schemas), billing/access rules, payment handling (Checkout payload, webhook verification + idempotent recording).
+- **Mocks**: external modules (`@/lib/stripe/client`, Payload `getPayload`) via `vi.mock`, with granular mock access through `vi.hoisted`.
+- **Placement**: colocated `*.test.ts` beside modules, asserting query shapes and request payloads (behavior, not internals).
+
 **Principles**: Reduce complexity, improve maintainability, support growth, fit existing patterns. Avoid premature abstraction.
 
 **Workflow**: Understand architecture → Implement → Validate locally → Lint/Type-check → Update docs → Update Memory Bank. CI (GitHub Actions) runs lint, type-check, and build with migrations against an ephemeral Postgres service.

@@ -1,6 +1,6 @@
 # Tech Context: Move Over
 
-**Stack**: Next.js 16.2.12, Payload CMS 3.86.0, React 19.2.4, TypeScript 5 (strict), pnpm, PostgreSQL, Tailwind CSS v4, shadcn/ui (base-lyra, taupe, hugeicons), Zod v4, React Hook Form, TanStack Query, Stripe ^22.4.0, `@payloadcms/storage-s3` 3.86.0.
+**Stack**: Next.js 16.2.12, Payload CMS 3.86.0, React 19.2.4, TypeScript 5 (strict), pnpm, PostgreSQL, Tailwind CSS v4, shadcn/ui (base-lyra, taupe, hugeicons), Zod v4, React Hook Form, TanStack Query, Stripe ^22.4.0, `@payloadcms/storage-s3` 3.86.0, Vitest 4.1.10 (dev).
 
 **Configuration**:
 
@@ -9,6 +9,7 @@
 - **Payload**: Lexical rich text, PostgreSQL adapter, Sharp image processing, 12 collections (incl. `private-media`), types regenerated to `payload-types.ts`.
 - **Styling**: Tailwind v4, OKLCH colors, dark mode, Geist/JetBrains fonts.
 - **Forms**: RHF + Zod v4 (shared schemas), `useActionState` for server actions.
+- **Testing**: Vitest (node env) — `vitest.config.ts` maps `@`/`@payload-config` aliases and no-ops `server-only` so server-bound modules are testable; tests co-locate as `*.test.ts`.
 
 **Key Integrations**:
 
@@ -31,9 +32,9 @@
 
 **Scripts**:
 
-- `pnpm dev` (dev server), `pnpm build` (prod), `pnpm start` (prod), `pnpm lint`, `pnpm lint:fix`, `pnpm generate:types`, `pnpm prepare` (Husky).
+- `pnpm dev` (dev server), `pnpm build` (prod), `pnpm start` (prod), `pnpm lint`, `pnpm lint:fix`, `pnpm test` (`vitest run`), `pnpm test:watch` (`vitest`), `pnpm generate:types`, `pnpm prepare` (Husky).
 - **Pre-commit**: Husky + lint-staged (ESLint + Prettier).
-- **CI**: GitHub Actions (`ci.yml`) — lint, type-check, and build; build runs `pnpm payload migrate` + `pnpm build` against an ephemeral Postgres 16 service container.
+- **CI**: GitHub Actions (`ci.yml`) — lint, type-check, unit tests, and build; build runs `pnpm payload migrate` + `pnpm build` against an ephemeral Postgres 16 service container.
 
 **Decisions**:
 
@@ -47,5 +48,6 @@
 - Resend/Sentry pending integration.
 - Vercel recommended for deployment.
 - CI/CD via GitHub Actions; migrations validated against an ephemeral Postgres service in CI (never runs against production DB).
+- Unit testing via Vitest, focused on business-critical logic (auth validation, billing/access rules, payments); server-only modules mocked at the config level.
 
 **Workflow**: Understand patterns → Implement → Validate locally → Lint/Build → Update docs → Update Memory Bank.
