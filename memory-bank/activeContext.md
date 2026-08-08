@@ -1,10 +1,10 @@
 # Active Context: Move Over
 
-**Current Status**: Phase 4 (Infrastructure & Polish) **PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) is next — PLANNED, not yet started.** Inserted after gap analysis found the app was infra-ready but not functionally complete against the original job spec: no page builder, no manageable navigation/footer, no booking/enquiry form, no nutrition guides section, and no demo content to show any of it.
+**Current Status**: Phase 4 (Infrastructure & Polish) **PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) IN PROGRESS — Item 1 (Site Globals) COMPLETE & VERIFIED (`193e15d`)**; Items 2–7 pending. Inserted after gap analysis found the app was infra-ready but not functionally complete against the original job spec: no page builder, no manageable navigation/footer, no booking/enquiry form, no nutrition guides section, and no demo content to show any of it.
 
 **Phase 5: Content Architecture & Site Management** (planned — this is the core capability of the app; do not skip ahead to Phase 4B before this is done):
 
-1. Globals: `SiteSettings` (identity/contact/social links), `Header` (primary nav), `Footer` (footer nav + copyright).
+1. ✅ Globals: `SiteSettings` (identity/contact/social links), `Header` (primary nav), `Footer` (footer nav + copyright) — **DONE** (commit `193e15d`, migration `20260808_015949_add_site_globals` applied).
 2. `Pages.layout` Blocks field, replacing fixed fields: Hero, RichText, ImageWithText, ProgrammeGrid, NutritionGuideGrid, TestimonialGrid, FaqAccordion, CTABanner, ContactForm.
 3. `NutritionGuides` collection (public content, not purchase-gated — deliberate simplification).
 4. `Enquiries` collection (public create, admin/coach read) + `ContactForm` block + server action — closes the missing booking/enquiry job-spec requirement.

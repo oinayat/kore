@@ -1,8 +1,8 @@
 # Progress: Move Over
 
-**Status**: **Phase 4 (Infrastructure & Polish) PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) IN PROGRESS — Item 1 (Site Globals) implemented, verification/commit pending.** Phases 1–3 complete.
-**Latest Commit**: `0128964` (2026-08-07).
-**Working Tree**: New Globals (`cms/globals/*`) + `payload.config.ts` edited. NOT yet committed; type-gen/migration/lint/build not yet run.
+**Status**: **Phase 4 (Infrastructure & Polish) PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) IN PROGRESS — Item 1 (Site Globals) COMPLETE & VERIFIED.** Phases 1–3 complete.
+**Latest Commit**: `193e15d` (2026-08-08).
+**Working Tree**: Clean.
 
 **Completed**:
 
@@ -16,14 +16,13 @@
 - **Testing**: Vitest 4 (node env) + 29 unit tests — auth validation (`lib/auth/schemas`), billing (`client`, `access`, `webhook`); wired into CI as its own job.
 - **Types**: `payload-types.ts` regenerated (incl. `private-media` + image sizes).
 - **Docs**: All Memory Bank files updated with Phase 5 plan.
-- **Phase 5 Item 1 — Site Globals (implemented, NOT yet verified/committed)**: `cms/globals/SiteSettings.ts`, `cms/globals/Header.ts`, `cms/globals/Footer.ts` created; registered in `payload.config.ts` `globals` array. Access: `read` public, `update` `isAdminOrCoach` (Payload Globals support only `read`/`update`, not `create`/`delete` — singletons). Nav items support internal `pages` relation or external `url` (conditional via `type` select + `admin.condition`/`validate`).
+- **Phase 5 Item 1 — Site Globals (COMPLETE & VERIFIED, commit `193e15d`)**: `cms/globals/SiteSettings.ts`, `cms/globals/Header.ts`, `cms/globals/Footer.ts` created; registered in `payload.config.ts` `globals` array. Access: `read` public, `update` `isAdminOrCoach` (Payload Globals support only `read`/`update`, not `create`/`delete` — singletons). Nav items support internal `pages` relation or external `url` (conditional via `type` select + `admin.condition`/`validate`, params explicitly typed `value: unknown` / `options.siblingData` because Payload's field validate gives no contextual typing under noImplicitAny). Verified: `payload generate:types` OK; migration `20260808_015949_add_site_globals` created + applied to Neon; `pnpm lint` OK; `pnpm build` OK (types pass). `payload-types.ts` regenerated with `globals: { 'site-settings', header, footer }`.
 
-**Next — Phase 5: Content Architecture & Site Management (core capability, not started)**:
+**Next — Phase 5: Content Architecture & Site Management (core capability — Item 1 done, rest pending)**:
 
 - [x] `SiteSettings` Global (identity, contact, social links).
 - [x] `Header` Global (nav items: internal page ref or external URL).
 - [x] `Footer` Global (footer nav items + copyright).
-- [ ] **Item 1 verification (PENDING)**: run `pnpm generate:types`, `pnpm payload migrate:create`, `pnpm payload migrate`, `pnpm lint`, `pnpm build`, then commit (`feat(phase 5): add SiteSettings, Header, Footer globals`) and update `Latest Commit` above. Commands could not be executed in the implementing session (shell access denied) — verify before treating Item 1 as fully COMPLETE.
 - [ ] `Pages.layout` Blocks field: Hero, RichText, ImageWithText, ProgrammeGrid, NutritionGuideGrid, TestimonialGrid, FaqAccordion, CTABanner, ContactForm.
 - [ ] `NutritionGuides` collection (public content).
 - [ ] `Enquiries` collection + `ContactForm` block + server action (booking/enquiry — job-spec requirement, currently missing).
