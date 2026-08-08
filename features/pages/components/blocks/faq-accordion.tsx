@@ -42,7 +42,11 @@ export default async function FaqAccordion({ block }: FaqAccordionProps) {
             >
               <AccordionTrigger>{faq.question}</AccordionTrigger>
               <AccordionContent>
-                <RichText data={faq.answer} />
+                {faq.answer ? (
+                  <RichText data={faq.answer} />
+                ) : (
+                  <p className="text-muted-foreground">Answer coming soon.</p>
+                )}
               </AccordionContent>
             </AccordionItem>
           ))}

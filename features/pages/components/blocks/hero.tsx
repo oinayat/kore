@@ -4,7 +4,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { HeroBlock } from "@/payload-types";
 
-import Image from "next/image";
 import { resolveHref } from "../../lib/pages";
 
 type HeroProps = {
@@ -22,7 +21,8 @@ export default async function Hero({ block }: HeroProps) {
   return (
     <section className="relative overflow-hidden">
       {media?.url && (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
           src={media.url}
           alt={media.alt}
           className="absolute inset-0 h-full w-full object-cover"

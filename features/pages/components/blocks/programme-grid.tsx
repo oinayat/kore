@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 
 import {
   Card,
@@ -42,7 +41,8 @@ export default async function ProgrammeGrid({ block }: ProgrammeGridProps) {
             >
               <Card className="h-full">
                 {cover?.url && (
-                  <Image
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
                     src={cover.url}
                     alt={cover.alt}
                     className="h-48 w-full rounded-md object-cover"

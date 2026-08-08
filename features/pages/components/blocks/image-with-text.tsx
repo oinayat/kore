@@ -2,7 +2,6 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 
 import { cn } from "@/lib/utils";
 import type { ImageWithTextBlock } from "@/payload-types";
-import Image from "next/image";
 
 type ImageWithTextProps = {
   block: ImageWithTextBlock;
@@ -33,7 +32,8 @@ export default function ImageWithText({ block }: ImageWithTextProps) {
         </div>
         {media?.url && (
           <div className={cn(!imageOnRight && "md:order-first")}>
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={media.url}
               alt={media.alt}
               className="h-72 w-full rounded-lg object-cover"

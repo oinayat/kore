@@ -533,7 +533,7 @@ export interface Faq {
   /**
    * Clear, plain-language answer. Avoid jargon.
    */
-  answer?: {
+  answer: {
     root: {
       type: string;
       children: {
@@ -547,7 +547,7 @@ export interface Faq {
       version: number;
     };
     [k: string]: unknown;
-  } | null;
+  };
   /**
    * Display order — lower numbers appear first. Use 10, 20, 30 etc. to leave room for reordering.
    */

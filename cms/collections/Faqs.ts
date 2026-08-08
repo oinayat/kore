@@ -27,6 +27,7 @@ export const Faqs: CollectionConfig = {
     {
       name: "answer",
       type: "richText",
+      required: true,
       admin: {
         description: "Clear, plain-language answer. Avoid jargon.",
       },
