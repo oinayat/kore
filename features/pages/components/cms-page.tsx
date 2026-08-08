@@ -13,10 +13,10 @@ import RenderBlocks from "@/features/pages/components/render-blocks";
 export default async function CmsPage({ slug }: { slug: string }) {
   const payload = await getPayload({ config });
 
+  // Read the latest draft for Live Preview; public access is restricted to published content.
   const { docs } = await payload.find({
     collection: "pages",
-    // Only published content is shown on the public site.
-    draft: false,
+    draft: true,
     limit: 1,
     depth: 1,
     where: {

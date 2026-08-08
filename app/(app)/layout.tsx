@@ -1,9 +1,10 @@
+import RefreshRouteOnSave from "@/features/pages/components/refresh-route-on-save";
+import SiteFooter from "@/features/pages/components/site-footer";
+import SiteHeader from "@/features/pages/components/site-header";
+import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import SiteHeader from "@/features/pages/components/site-header";
-import SiteFooter from "@/features/pages/components/site-footer";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -48,6 +49,7 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col">
+        <RefreshRouteOnSave />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

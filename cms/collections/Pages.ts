@@ -11,13 +11,27 @@ export const Pages: CollectionConfig = {
       "Site pages built from reusable content blocks. Use drafts to prepare changes before publishing.",
   },
   access: {
-    read: () => true,
+    read: ({ req }) => {
+      if (req.user) {
+        return true;
+      }
+
+      return {
+        _status: {
+          equals: "published",
+        },
+      };
+    },
     create: isAdminOrCoach,
     update: isAdminOrCoach,
     delete: isAdminOrCoach,
   },
   versions: {
-    drafts: true,
+    drafts: {
+      autosave: {
+        interval: 375,
+      },
+    },
   },
   fields: [
     {

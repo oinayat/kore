@@ -31,6 +31,17 @@ const dirname = path.dirname(filename);
 export default buildConfig({
   admin: {
     user: Users.slug,
+    livePreview: {
+      url: ({ data }) => {
+        const baseURL =
+          process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+        return data?.slug === "home"
+          ? baseURL
+          : `${baseURL}/${data?.slug ?? ""}`;
+      },
+      collections: ["pages"],
+    },
     meta: {
       titleSuffix: "— Kore Admin",
       icons: [{ url: "/favicon.ico" }],
