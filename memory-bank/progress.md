@@ -1,7 +1,7 @@
 # Progress: Move Over
 
-**Status**: **Phase 4 (Infrastructure & Polish) PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) IN PROGRESS — Item 1 (Site Globals) COMPLETE & VERIFIED.** Phases 1–3 complete.
-**Latest Commit**: `193e15d` (2026-08-08).
+**Status**: **Phase 4 (Infrastructure & Polish) PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) IN PROGRESS — Item 1 (Site Globals) COMPLETE; Item 2 (Page Builder) NEXT.** Phases 1–3 complete.
+
 **Working Tree**: Clean.
 
 **Completed**:
@@ -16,7 +16,7 @@
 - **Testing**: Vitest 4 (node env) + 29 unit tests — auth validation (`lib/auth/schemas`), billing (`client`, `access`, `webhook`); wired into CI as its own job.
 - **Types**: `payload-types.ts` regenerated (incl. `private-media` + image sizes).
 - **Docs**: All Memory Bank files updated with Phase 5 plan.
-- **Phase 5 Item 1 — Site Globals (COMPLETE & VERIFIED, commit `193e15d`)**: `cms/globals/SiteSettings.ts`, `cms/globals/Header.ts`, `cms/globals/Footer.ts` created; registered in `payload.config.ts` `globals` array. Access: `read` public, `update` `isAdminOrCoach` (Payload Globals support only `read`/`update`, not `create`/`delete` — singletons). Nav items support internal `pages` relation or external `url` (conditional via `type` select + `admin.condition`/`validate`, params explicitly typed `value: unknown` / `options.siblingData` because Payload's field validate gives no contextual typing under noImplicitAny). Verified: `payload generate:types` OK; migration `20260808_015949_add_site_globals` created + applied to Neon; `pnpm lint` OK; `pnpm build` OK (types pass). `payload-types.ts` regenerated with `globals: { 'site-settings', header, footer }`.
+- **Phase 5 Item 1 — Site Globals (COMPLETE)**: `cms/globals/SiteSettings.ts`, `cms/globals/Header.ts`, `cms/globals/Footer.ts` created; registered in `payload.config.ts` `globals` array. Access: `read` public, `update` `isAdminOrCoach` (Payload Globals support only `read`/`update`, not `create`/`delete` — singletons). Nav items support internal `pages` relation or external `url` (conditional via `type` select + `admin.condition`/`validate`; `validate` params explicitly typed because Payload's field validate gives no contextual typing under noImplicitAny). Migrations generated & applied; `payload-types.ts` regenerated with the three globals; lint/build pass.
 
 **Next — Phase 5: Content Architecture & Site Management (core capability — Item 1 done, rest pending)**:
 
@@ -55,7 +55,7 @@
 - Sentry, Resend: not yet integrated.
 - `private-media` customer delivery not built — Payload read is admin/coach only (placeholder); signed-URL API route deferred to video-playback feature.
 - Payload admin panel dark-mode display broken on some pages (Tailwind theme bleeding into admin CSS, suspected root layout issue) — fix planned in Phase 5.
-- App is infra-ready but not yet functionally complete against original job spec: no page builder, no nav/footer management, no booking form, no nutrition section, no demo content. Phase 5 closes these gaps before Phase 4B polish resumes.
+- App is infra-ready but not yet functionally complete against original job spec: no live page builder, no booking form, no nutrition section, no demo content. Phase 5 closes these gaps before Phase 4B polish resumes. Nav/footer Globals are now defined in the CMS (Item 1) but frontend rendering of them is not yet wired.
 - `server-only` works via Next.js (no install needed).
 
 **Notes**:
