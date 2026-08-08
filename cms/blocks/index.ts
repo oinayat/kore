@@ -3,24 +3,25 @@ import { Hero } from "./Hero";
 import { RichTextBlock } from "./RichText";
 import { ImageWithText } from "./ImageWithText";
 import { ProgrammeGrid } from "./ProgrammeGrid";
+import { NutritionGuideGrid } from "./NutritionGuideGrid";
 import { TestimonialGrid } from "./TestimonialGrid";
 import { FaqAccordion } from "./FaqAccordion";
 import { CTABanner } from "./CTABanner";
+import { ContactForm } from "./ContactForm";
 
 /**
  * The complete set of blocks available to the `Pages.layout` page builder.
- *
- * NOTE: `NutritionGuideGrid` and `ContactForm` are intentionally added in the
- * later Phase 5 items that create their backing collections (`NutritionGuides`
- * and `Enquiries` respectively), so the config always references only
- * collections that exist.
+ * NutritionGuideGrid and ContactForm are now included — their backing
+ * collections (nutrition-guides, enquiries) exist as of Phase 5 Items 3 & 4.
  */
 export const blocks: Block[] = [
   Hero,
   RichTextBlock,
   ImageWithText,
   ProgrammeGrid,
+  NutritionGuideGrid,
   TestimonialGrid,
   FaqAccordion,
   CTABanner,
+  ContactForm,
 ];

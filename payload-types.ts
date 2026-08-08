@@ -78,6 +78,8 @@ export interface Config {
     purchases: Purchase;
     testimonials: Testimonial;
     faqs: Faq;
+    "nutrition-guides": NutritionGuide;
+    enquiries: Enquiry;
     pages: Page;
     "payload-kv": PayloadKv;
     "payload-locked-documents": PayloadLockedDocument;
@@ -98,6 +100,9 @@ export interface Config {
     purchases: PurchasesSelect<false> | PurchasesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
+    "nutrition-guides":
+      NutritionGuidesSelect<false> | NutritionGuidesSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
     "payload-locked-documents":
@@ -432,6 +437,82 @@ export interface Faq {
   createdAt: string;
 }
 /**
+ * Nutrition articles and guides visible to all site visitors. Not purchase-gated.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nutrition-guides".
+ */
+export interface NutritionGuide {
+  id: number;
+  title: string;
+  /**
+   * URL-safe identifier, e.g. high-protein-meal-prep
+   */
+  slug: string;
+  /**
+   * Short description shown on guide cards (1–2 sentences).
+   */
+  summary: string;
+  /**
+   * Full guide content.
+   */
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Cover image shown on guide cards and the guide page.
+   */
+  coverImage?: (number | null) | Media;
+  /**
+   * Pin this guide to the top of the nutrition grid.
+   */
+  featured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ("draft" | "published") | null;
+}
+/**
+ * Booking and contact enquiries submitted from the public website. Follow up via email.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: number;
+  name: string;
+  email: string;
+  /**
+   * Optional contact phone number.
+   */
+  phone?: string | null;
+  /**
+   * The enquiry message from the visitor.
+   */
+  message: string;
+  /**
+   * Programme the visitor expressed interest in, if any.
+   */
+  interestedIn?: (number | null) | Programme;
+  /**
+   * Track follow-up progress.
+   */
+  status: "new" | "contacted" | "closed";
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -448,9 +529,11 @@ export interface Page {
         | RichTextBox
         | ImageWithTextBlock
         | ProgrammeGridBlock
+        | NutritionGuideGridBlock
         | TestimonialGridBlock
         | FaqAccordionBlock
         | CTABannerBlock
+        | ContactFormBlock
       )[]
     | null;
   updatedAt: string;
@@ -557,6 +640,24 @@ export interface ProgrammeGridBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NutritionGuideGridBlock".
+ */
+export interface NutritionGuideGridBlock {
+  heading?: string | null;
+  /**
+   * Maximum number of guides to show (blank = default 10). Enable featured-only to show pinned guides.
+   */
+  limit?: number | null;
+  /**
+   * Only show guides marked as featured.
+   */
+  featuredOnly?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "nutritionGuideGrid";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TestimonialGridBlock".
  */
 export interface TestimonialGridBlock {
@@ -608,6 +709,35 @@ export interface CTABannerBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: "ctaBanner";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactFormBlock".
+ */
+export interface ContactFormBlock {
+  /**
+   * Form heading, e.g. "Book a free consultation".
+   */
+  heading?: string | null;
+  /**
+   * Short paragraph shown above the form fields.
+   */
+  subtext?: string | null;
+  /**
+   * Show an optional "Interested in a programme?" dropdown on the form.
+   */
+  showProgrammeField?: boolean | null;
+  /**
+   * Submit button label. Defaults to "Send message".
+   */
+  submitLabel?: string | null;
+  /**
+   * Message shown after successful submission. Defaults to "Thank you — we'll be in touch soon."
+   */
+  successMessage?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "contactForm";
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -676,6 +806,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: "faqs";
         value: number | Faq;
+      } | null)
+    | ({
+        relationTo: "nutrition-guides";
+        value: number | NutritionGuide;
+      } | null)
+    | ({
+        relationTo: "enquiries";
+        value: number | Enquiry;
       } | null)
     | ({
         relationTo: "pages";
@@ -923,6 +1061,35 @@ export interface FaqsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nutrition-guides_select".
+ */
+export interface NutritionGuidesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  summary?: T;
+  content?: T;
+  coverImage?: T;
+  featured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  message?: T;
+  interestedIn?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
@@ -935,9 +1102,11 @@ export interface PagesSelect<T extends boolean = true> {
         richText?: T | RichTextBoxSelect<T>;
         imageWithText?: T | ImageWithTextBlockSelect<T>;
         programmeGrid?: T | ProgrammeGridBlockSelect<T>;
+        nutritionGuideGrid?: T | NutritionGuideGridBlockSelect<T>;
         testimonialGrid?: T | TestimonialGridBlockSelect<T>;
         faqAccordion?: T | FaqAccordionBlockSelect<T>;
         ctaBanner?: T | CTABannerBlockSelect<T>;
+        contactForm?: T | ContactFormBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -995,6 +1164,17 @@ export interface ProgrammeGridBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NutritionGuideGridBlock_select".
+ */
+export interface NutritionGuideGridBlockSelect<T extends boolean = true> {
+  heading?: T;
+  limit?: T;
+  featuredOnly?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TestimonialGridBlock_select".
  */
 export interface TestimonialGridBlockSelect<T extends boolean = true> {
@@ -1028,6 +1208,19 @@ export interface CTABannerBlockSelect<T extends boolean = true> {
         page?: T;
         url?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactFormBlock_select".
+ */
+export interface ContactFormBlockSelect<T extends boolean = true> {
+  heading?: T;
+  subtext?: T;
+  showProgrammeField?: T;
+  submitLabel?: T;
+  successMessage?: T;
   id?: T;
   blockName?: T;
 }

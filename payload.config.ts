@@ -18,6 +18,9 @@ import { Purchases } from "./cms/collections/Purchases";
 import { Testimonials } from "./cms/collections/Testimonials";
 import { Faqs } from "./cms/collections/Faqs";
 import { Pages } from "./cms/collections/Pages";
+import { NutritionGuides } from "./cms/collections/NutritionGuides";
+import { Enquiries } from "./cms/collections/Enquiries";
+
 import { SiteSettings } from "./cms/globals/SiteSettings";
 import { Header } from "./cms/globals/Header";
 import { Footer } from "./cms/globals/Footer";
@@ -44,6 +47,8 @@ export default buildConfig({
     Purchases,
     Testimonials,
     Faqs,
+    NutritionGuides,
+    Enquiries,
     Pages,
   ],
   globals: [SiteSettings, Header, Footer],
@@ -59,11 +64,8 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
-    // Public bucket — programme covers, testimonial/exercise images
     s3Storage({
-      collections: {
-        media: true,
-      },
+      collections: { media: true },
       bucket: process.env.S3_BUCKET!,
       config: {
         endpoint: process.env.S3_ENDPOINT,
@@ -75,11 +77,8 @@ export default buildConfig({
         },
       },
     }),
-    // Private bucket — purchase-gated exercise/workout videos
     s3Storage({
-      collections: {
-        "private-media": true,
-      },
+      collections: { "private-media": true },
       bucket: process.env.PRIVATE_S3_BUCKET!,
       config: {
         endpoint: process.env.PRIVATE_S3_ENDPOINT,

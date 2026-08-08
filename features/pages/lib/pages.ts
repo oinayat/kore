@@ -1,19 +1,20 @@
-import { getPayload } from "payload";
 import config from "@payload-config";
+import { getPayload } from "payload";
 
-import type { Faq, Page, Programme, Testimonial } from "@/payload-types";
+import type {
+  Faq,
+  NutritionGuide,
+  Page,
+  Programme,
+  Testimonial,
+} from "@/payload-types";
 
-/**
- * Default page size for the paginated find calls below. Kept consistent so
- * grids render a predictable number of items unless a block overrides it.
- */
 const DEFAULT_LIMIT = 10;
 
 async function getPayloadClient() {
   return getPayload({ config });
 }
 
-/** Published programmes ordered by title with media populated for covers. */
 export async function getPublishedProgrammes(
   limit?: number,
 ): Promise<Programme[]> {
@@ -28,7 +29,6 @@ export async function getPublishedProgrammes(
   return docs;
 }
 
-/** Public testimonials, optionally restricted to featured ones. */
 export async function getPublishedTestimonials(options?: {
   limit?: number;
   featuredOnly?: boolean;
@@ -44,7 +44,6 @@ export async function getPublishedTestimonials(options?: {
   return docs;
 }
 
-/** Public FAQs ordered by their configured display order. */
 export async function getPublishedFaqs(): Promise<Faq[]> {
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
@@ -55,10 +54,23 @@ export async function getPublishedFaqs(): Promise<Faq[]> {
   return docs;
 }
 
-/**
- * Shape of a block `link` group (label + internal page or external URL).
- * The generated block types are structurally assignable to this.
- */
+/** Published nutrition guides, optionally restricted to featured ones. */
+export async function getPublishedNutritionGuides(options?: {
+  limit?: number;
+  featuredOnly?: boolean;
+}): Promise<NutritionGuide[]> {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "nutrition-guides",
+    draft: false,
+    sort: "-featured",
+    depth: 1,
+    limit: options?.limit ?? DEFAULT_LIMIT,
+    ...(options?.featuredOnly ? { where: { featured: { equals: true } } } : {}),
+  });
+  return docs;
+}
+
 export type BlockLink = {
   type?: ("internal" | "external") | null;
   page?: (number | Page) | null;
@@ -66,12 +78,6 @@ export type BlockLink = {
   label?: string | null;
 };
 
-/**
- * Resolves a block link into an `href` string (or null when not configured).
- * External links are returned directly; internal links are resolved to the
- * `/slug` of the linked page (fetching the slug when the relation was not
- * populated at depth).
- */
 export async function resolveHref(
   link?: BlockLink | null,
 ): Promise<string | null> {

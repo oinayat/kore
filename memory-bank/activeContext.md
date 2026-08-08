@@ -1,69 +1,63 @@
-# Active Context: Move Over
+# Active Context
 
-**Current Status**: Phase 4 (Infrastructure & Polish) **PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) IN PROGRESS — Item 1 (Site Globals) COMPLETE; Item 2 (Page Builder) COMPLETE.** Inserted after gap analysis found the app was infra-ready but not functionally complete against the original job spec: no page builder, no manageable navigation/footer, no booking/enquiry form, no nutrition guides section, and no demo content to show any of it.
+## Current Focus
 
-**Phase 5: Content Architecture & Site Management** (planned — this is the core capability of the app; do not skip ahead to Phase 4B before this is done):
+**Phase 5 — Content Architecture & Site Management**
 
-1. ✅ Globals: `SiteSettings` (identity/contact/social links), `Header` (primary nav), `Footer` (footer nav + copyright).
-2. � ✅ `Pages.layout` Blocks field, replacing fixed fields: Hero, RichText, ImageWithText, ProgrammeGrid, TestimonialGrid, FaqAccordion, CTABanner (with reusable Link field inside blocks).
-3. `NutritionGuides` collection (public content, not purchase-gated — deliberate simplification).
-4. `Enquiries` collection (public create, admin/coach read) + `ContactForm` block + server action — closes the missing booking/enquiry job-spec requirement.
-5. Admin UX pass: branding (logo/favicon/panel title), fix dark-mode CSS bleed into admin panel (root layout separation — see Active Considerations), field descriptions/grouping for non-technical use, optional custom dashboard welcome view.
-6. Seed data script (`scripts/seed.ts`, `pnpm seed`) — populates Globals, demo coach + demo customer, full programme hierarchies, nutrition guides, testimonials, FAQs, built pages, sample enquiries, one directly-inserted `Purchases` record (explicit seed-only exception to webhook-only invariant).
-7. Validation: lint/typecheck/build pass, manual admin walkthrough proving a non-technical user could plausibly self-serve.
+Phase 5 items 1–4 are complete. The immediate focus is the remaining admin UX, seed data, and validation work.
 
-**Recent Work (Phase 4 — paused after these 3 items)**:
+### Next
 
-- **Media Storage**: `@payloadcms/storage-s3` added; two S3 plugin configs → public `media` (S3__) + `private-media` (PRIVATE_S3__). `Media` gained imageSizes (thumbnail/card/hero) + webp; `Exercises.video`/`Workouts.video` now upload to `private-media`. First migration baseline `20260807_104411`; `payload-types.ts` regenerated.
-- **CI/CD**: GitHub Actions `ci.yml` — lint, type-check, and build jobs; build runs migrations + `pnpm build` on an ephemeral Postgres 16 service container. Migrations excluded from ESLint.
-- **Testing**: Vitest 4 + 29 unit tests covering auth schema validation, Checkout session construction, webhook signature verification, purchase-gated access, and idempotent webhook recording; runs as its own CI job.
+1. Admin UX
 
-**Recent Work (Phase 3)**:
+   - Add Payload admin branding.
+   - Fix application dark-mode CSS bleeding into the Payload admin.
+   - Improve field descriptions/grouping for non-technical coaches.
+   - Optionally add a custom dashboard welcome view.
 
-- **Stripe Integration**: `lib/stripe/client.ts` (singleton, pinned API v2026-07-29), Checkout flow, signed webhook (`checkout.session.completed` → `Purchases` record).
-- **Access Control**: `features/billing/access.ts` (`hasProgrammeAccess`, `getPurchasedProgrammes`); server-side gating only.
-- **Member UI**: Dashboard shows purchased programmes; workout viewer at `/dashboard/programmes/[slug]` (gated).
-- **Validation**: `pnpm lint`, `tsc`, `build` pass.
+2. Seed data
 
-**Recent Work (Phase 2)**:
+   - Add `scripts/seed.ts` and `pnpm seed`.
+   - Populate representative Globals, users, programme content, nutrition guides, testimonials, FAQs, pages, and enquiries.
+   - Allow one direct `Purchases` record only inside the guarded seed script.
 
-- **Auth**: `lib/auth` (session, schemas, actions); React Hook Form + Zod v4; HTTP-only cookies; `getCurrentUser()` (server-side, `React.cache`).
-- **Public Pages**: Programmes listing/detail, About (CMS-driven), Login/Signup.
-- **Admin Hardening**: `isAdminOrCoachAdmin` access; customers blocked from `/admin`.
+3. Validation
 
-**Completed Phases**:
+   - Regenerate Payload types.
+   - Run lint, type-check, tests, and build.
+   - Complete a manual admin walkthrough.
 
-- **Phase 1**: Project setup (Next.js 16, Payload 3.86, shadcn, Tailwind v4, ESLint, Husky, `.env.example`).
-- **Phase 2**: Auth + Public Content.
-- **Phase 3**: Payments + Access Control.
+## Important Decisions
 
-**CMS Collections (12, current)**: Programmes, Phases, Days, Workouts, Exercises, Purchases, Testimonials, FAQs, Pages, Media, PrivateMedia, Users. **Phase 5 adds**: NutritionGuides, Enquiries (collections) + SiteSettings, Header, Footer (Globals).
+- Phase 5 must be completed before returning to Phase 4B infrastructure work.
+- `NutritionGuides` is public content and is not purchase-gated.
+- `Enquiries` supports public submission; admin/coach users manage enquiries.
+- `Pages` uses a block-based layout for flexible CMS-managed pages.
+- Public `media` and private `private-media` remain separate collections.
+- Authentication and programme access remain server-side only.
+- Runtime `Purchases` are created by the Stripe webhook. Direct creation is a seed-only exception.
 
-**Access Control**: Role-based (`admin`, `coach`, `customer`); public read for published content; purchases scoped to user; webhook creates records.
+## Active Issues
 
-**Next Steps**: Phase 5 (above) first — this is the core capability the app exists to demonstrate. **Phase 4B (Infrastructure & Polish, resumes after Phase 5)**:
+### Payload Admin Dark Mode
 
-1. Sentry integration.
-2. Resend email.
-3. Loading/error/empty states.
-4. Responsive polish.
-5. Update README.md.
+Application Tailwind/dark-mode styles are bleeding into the Payload admin UI.
 
-**Deferred**: `private-media` signed-URL delivery via dedicated API route (purchase-gated video playback — Payload read stays admin/coach-only placeholder until built).
+Investigate the root/layout structure and isolate application styles from `app/(payload)/`. A scoped change to the Payload root layout is allowed for this specific fix.
 
-**Active Considerations**:
+### Private Video Delivery
 
-- `payload-types.ts` regenerated with `private-media` + image sizes; will need another regeneration once Phase 5 collections/Globals land.
-- Deployment platform flexible (Vercel recommended).
-- Media storage integrated (`@payloadcms/storage-s3`): public `media` (S3__) + `private-media` (PRIVATE_S3__) buckets — same plugin, provider swap (Supabase dev/demo ↔ Cloudflare R2 client prod) is env-var only. No custom abstraction layer.
-- `private-media` read is placeholder (`isAdminOrCoach`); purchase-gated signed-URL delivery via dedicated API route deferred to video-playback feature — tracked so it isn't silently dropped.
-- Admin panel dark-mode display bug suspected: Tailwind `globals.css` (OKLCH/dark-mode variables) likely imported at a layout level that also wraps `app/(payload)/`, bleeding into Payload's own admin theme. Needs separate root layouts per route group — investigate `app/layout.tsx`, `app/(app)/layout.tsx`, `app/(payload)/layout.tsx` as part of Phase 5's admin UX pass.
-- `progress.md` notes "do not modify `app/(payload)/`" — the Phase 5 dark-mode fix may require a scoped exception there; flag explicitly when it happens, don't edit silently.
-- CI/CD: Vercel preview deployments and production currently share one Neon database (no branch-per-preview isolation yet). Known simplification for solo-dev demo phase — correct long-term fix is Neon's native Vercel-preview-branching integration. Revisit once real multi-environment risk exists.
-- Sentry: env vars only, no code integration.
-- `stripe-best-practices` agent skill active.
-- Auth fully functional; dashboard shows purchased programmes.
-- README still boilerplate.
-- `app/my-route` commented out.
-- Husky pre-commit hook verified.
-- CI/CD: GitHub Actions live (`lint` / `type-check` / `build`). Migrations run on ephemeral Postgres 16 service container (never touches prod DB).
+`private-media` uploads exist, but customer delivery is not implemented. Purchase-gated signed-URL delivery remains deferred until the video playback feature.
+
+### Environment
+
+Preview and production currently share the same Neon database. This is acceptable for the current solo-development/demo stage but should be revisited before real multi-environment usage.
+
+## Constraints
+
+- Do not modify `app/(payload)/` except when implementing the explicitly planned dark-mode fix.
+- Use `pnpm` exclusively.
+- Run `pnpm generate:types` after Payload schema changes.
+- Never trust client-side authentication state.
+- Signup must force the `customer` role.
+- Keep direct Purchase creation restricted to the guarded seed script.
