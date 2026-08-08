@@ -12,6 +12,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "generate:types": "payload generate:types",
+    "migrate:create": "payload migrate:create",
+    "migrate": "payload migrate",
+    "seed": "tsx --env-file=.env.local scripts/seed.ts",
     "prepare": "husky"
   },
   "lint-staged": {
