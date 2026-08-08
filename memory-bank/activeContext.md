@@ -4,9 +4,15 @@
 
 **Phase 5 — Content Architecture & Site Management:** COMPLETE
 
-Phase 5 core work and the CMS routing consolidation are done, and the full validation pass (lint, type-check, tests, build) is green. Focus moves to Phase 4B.
+Phase 5 core work and the CMS routing consolidation are done, and the full validation pass (lint, type-check, tests, build) is green. Focus moves to the newly queued admin/seed tasks first, then Phase 4B.
 
-### Next — Phase 4B (Infrastructure & Polish)
+### Next — Queued Admin, Seed & Branding Tasks (before Phase 4B)
+
+1. Enable Payload CMS **Preview** in the admin dashboard.
+2. Unsplash/Pexels images for seed data — decide how remote image URLs are stored (prefer remote URLs instead of local file uploads; exact approach settled when the task is picked up).
+3. Minimalistic admin dashboard branding — add a proper logo and other branding while keeping Payload CMS changes minimal.
+
+### After — Phase 4B (Infrastructure & Polish)
 
 1. Signed-URL delivery for private videos (the recurring Active Issue) — purchase-gated streaming for `private-media`.
 2. Sentry integration.

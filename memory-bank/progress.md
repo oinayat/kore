@@ -3,9 +3,10 @@
 ## Current Status
 
 **Phase 5 — Content Architecture & Site Management:** Complete
-**Phase 4 — Infrastructure & Polish (Phase 4B):** Next
+**Admin, Seed & Branding queue:** Next (before Phase 4B)
+**Phase 4 — Infrastructure & Polish (Phase 4B):** After admin/seed queue
 
-Phases 1–3 are complete. Phase 5 is complete, including the CMS routing consolidation and full validation (lint, type-check, tests, build all passing).
+Phases 1–3 are complete. Phase 5 is complete, including the CMS routing consolidation and full validation (lint, type-check, tests, build all passing). Three user-requested tasks were queued ahead of Phase 4B.
 
 ### Completed
 
@@ -29,7 +30,13 @@ Phases 1–3 are complete. Phase 5 is complete, including the CMS routing consol
 - Made `Faqs.answer` required + NOT NULL migration (fixed build-time RichText type error).
 - Consolidated CMS page routing: single shared `CmsPage` component (`features/pages/components/cms-page.tsx`); root `/` renders the CMS "home" page; `/home` redirects to `/`; deleted redundant `about/page.tsx`; `pageHref` maps the "home" slug to `/`.
 
-## Phase 4B — Next (after Phase 5)
+## Queued — Admin, Seed & Branding Tasks (before Phase 4B)
+
+- [ ] Enable Payload CMS Preview in the admin dashboard.
+- [ ] Unsplash/Pexels images for seed data — remote URL strategy (no local uploads; exact approach TBD when picked up).
+- [ ] Minimalistic admin dashboard branding — proper logo + branding, keep Payload CMS changes minimal.
+
+## Phase 4B — Next (after admin/seed queue)
 
 - [ ] Sentry integration.
 - [ ] Resend email integration.
