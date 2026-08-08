@@ -78,6 +78,11 @@ export type BlockLink = {
   label?: string | null;
 };
 
+/** Resolves a Page slug to its public URL — "home" is served at the root. */
+export function pageHref(slug: string): string {
+  return slug === "home" ? "/" : `/${slug}`;
+}
+
 export async function resolveHref(
   link?: BlockLink | null,
 ): Promise<string | null> {
@@ -91,7 +96,7 @@ export async function resolveHref(
   if (!page) return null;
 
   if (typeof page !== "number") {
-    return `/${page.slug}`;
+    return pageHref(page.slug);
   }
 
   const payload = await getPayloadClient();
@@ -102,7 +107,7 @@ export async function resolveHref(
       draft: false,
       depth: 0,
     });
-    return resolved ? `/${resolved.slug}` : null;
+    return resolved ? pageHref(resolved.slug) : null;
   } catch {
     return null;
   }

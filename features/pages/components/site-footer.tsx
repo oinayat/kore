@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { getFooter } from "@/features/pages/lib/globals";
+import { pageHref } from "@/features/pages/lib/pages";
 
 const SOCIAL_LABELS: Record<string, string> = {
   instagram: "Instagram",
@@ -31,7 +32,7 @@ export default async function SiteFooter() {
                 item.type === "external"
                   ? (item.url ?? "#")
                   : typeof item.page === "object" && item.page
-                    ? `/${item.page.slug}`
+                    ? pageHref(item.page.slug)
                     : "#";
 
               return (

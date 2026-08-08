@@ -2,25 +2,20 @@
 
 ## Current Focus
 
-**Phase 5 — Content Architecture & Site Management**
+**Phase 5 — Content Architecture & Site Management:** COMPLETE
 
-Phase 5 core work is substantially complete: Globals, Page Builder blocks, NutritionGuides, Enquiries/ContactForm, admin branding, theme isolation, coach-facing field descriptions, seed data, and Header/Footer wired into the frontend. Remaining Phase 5 work is validation and the manual walkthrough.
+Phase 5 core work and the CMS routing consolidation are done, and the full validation pass (lint, type-check, tests, build) is green. Focus moves to Phase 4B.
 
-### Next
+### Next — Phase 4B (Infrastructure & Polish)
 
-1. Validation
+1. Signed-URL delivery for private videos (the recurring Active Issue) — purchase-gated streaming for `private-media`.
+2. Sentry integration.
+3. Resend email integration.
+4. Loading, error, and empty states.
+5. Responsive polish.
+6. Update README.md (remove boilerplate).
 
-   - Run lint, type-check, tests, and build to re-validate the full Phase 5 surface.
-   - Confirm `pnpm seed` runs against a clean DB (already exercised once — reset in `9a42fb2`).
-   - Complete a manual admin walkthrough (Globals, Pages builder, collections, branding).
-
-2. Optional custom admin dashboard welcome view
-
-   - Declined for now: Payload's default admin list/actions are sufficient for a single coach, and a dashboard view adds surface area without clear value. Revisit only if coach onboarding/testing needs it.
-
-3. Phase 4B (after Phase 5 closes)
-
-   - Sentry, Resend, loading/error/empty states, responsive polish, README, private video signed-URL delivery.
+Optional Phase 5 follow-up: a manual admin walkthrough to eyeball Globals, Pages builder, collections, and branding.
 
 ## Important Decisions
 
@@ -35,16 +30,13 @@ Phase 5 core work is substantially complete: Globals, Page Builder blocks, Nutri
 - Admin branding uses a custom `Logo` component (headless + wordmark) and `— Kore Admin` title suffix; favicon is the app favicon.
 - Deliberately **not** building a custom admin dashboard welcome view (see Next above).
 - `Faqs.answer` is required (NOT NULL) so RichText renderers can assume a non-null value.
+- **CMS routing is single-canonical**: the site root `/` renders the CMS "home" page (slug `home`) through one shared `CmsPage` component; the `[slug]` catch-all serves every other published `Pages` doc and redirects `/home` → `/`; all internal page links resolve via `pageHref` (maps `home` → `/`). The redundant `about/page.tsx` static wrapper was removed.
 
 ## Active Issues
 
 ### Private Video Delivery
 
 `private-media` uploads exist, but customer delivery is not implemented. Purchase-gated signed-URL delivery remains deferred until the video playback feature. No client-facing video playback route exists yet.
-
-### Validation Not Yet Re-Run
-
-Lint/type-check/tests/build have not been re-run across the entire Phase 5 surface since the Header/Footer wiring and FAQ type fix. Run before declaring Phase 5 complete.
 
 ### Environment
 

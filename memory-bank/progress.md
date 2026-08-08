@@ -2,10 +2,10 @@
 
 ## Current Status
 
-**Phase 5 — Content Architecture & Site Management:** In progress (items 1–4 + 5/6/7 substantially complete)
-**Phase 4 — Infrastructure & Polish:** Paused
+**Phase 5 — Content Architecture & Site Management:** Complete
+**Phase 4 — Infrastructure & Polish (Phase 4B):** Next
 
-Phases 1–3 are complete.
+Phases 1–3 are complete. Phase 5 is complete, including the CMS routing consolidation and full validation (lint, type-check, tests, build all passing).
 
 ### Completed
 
@@ -27,14 +27,9 @@ Phases 1–3 are complete.
 - Guarded `scripts/seed.ts` + `pnpm seed` (blocked in production; populates Globals, users, programme hierarchy, nutrition guides, testimonials, FAQs, built Pages, enquiries, one direct Purchases record).
 - Header/Footer Globals wired into the frontend layout via `SiteHeader`/`SiteFooter` Server Components + `features/pages/lib/globals.ts`.
 - Made `Faqs.answer` required + NOT NULL migration (fixed build-time RichText type error).
+- Consolidated CMS page routing: single shared `CmsPage` component (`features/pages/components/cms-page.tsx`); root `/` renders the CMS "home" page; `/home` redirects to `/`; deleted redundant `about/page.tsx`; `pageHref` maps the "home" slug to `/`.
 
-## Phase 5 — Remaining
-
-- [ ] Optional custom admin dashboard welcome view (chosen not to implement — see Active Context).
-- [ ] Run lint/type-check/tests/build to re-validate the full Phase 5 surface.
-- [ ] Complete manual admin walkthrough.
-
-## Phase 4B — After Phase 5
+## Phase 4B — Next (after Phase 5)
 
 - [ ] Sentry integration.
 - [ ] Resend email integration.
@@ -42,13 +37,13 @@ Phases 1–3 are complete.
 - [ ] Responsive polish.
 - [ ] Update README.md.
 - [ ] Implement signed-URL delivery for private videos.
+- [ ] Optional: manual admin walkthrough verification of Phase 5 features (Globals, Pages builder, collections, branding).
 
 ## Known Issues
 
 - README is still boilerplate.
 - `app/my-route` is unused/commented and should be removed or implemented.
 - Private video delivery (purchase-gated signed URLs for `private-media`) is not yet implemented.
-- Validation (lint/type-check/tests/build) for the full Phase 5 surface has not yet been re-run end-to-end.
 - No custom admin dashboard welcome view (deliberate decision — see Active Context).
 
 ## Important Constraints

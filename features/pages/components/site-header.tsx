@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { getHeader } from "@/features/pages/lib/globals";
+import { pageHref } from "@/features/pages/lib/pages";
 
 /**
  * Site header rendered from the `header` Global — nav items are managed
@@ -22,7 +23,7 @@ export default async function SiteHeader() {
               item.type === "external"
                 ? (item.url ?? "#")
                 : typeof item.page === "object" && item.page
-                  ? `/${item.page.slug}`
+                  ? pageHref(item.page.slug)
                   : "#";
 
             return (
