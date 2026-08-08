@@ -74,6 +74,9 @@ pnpm lint:fix
 pnpm test
 pnpm test:watch
 pnpm generate:types
+pnpm migrate:create
+pnpm migrate
+pnpm seed
 pnpm prepare
 ```
 

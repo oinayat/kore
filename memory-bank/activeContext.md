@@ -4,28 +4,23 @@
 
 **Phase 5 — Content Architecture & Site Management**
 
-Phase 5 items 1–4 are complete. The immediate focus is the remaining admin UX, seed data, and validation work.
+Phase 5 core work is substantially complete: Globals, Page Builder blocks, NutritionGuides, Enquiries/ContactForm, admin branding, theme isolation, coach-facing field descriptions, seed data, and Header/Footer wired into the frontend. Remaining Phase 5 work is validation and the manual walkthrough.
 
 ### Next
 
-1. Admin UX
+1. Validation
 
-   - Add Payload admin branding.
-   - Fix application dark-mode CSS bleeding into the Payload admin.
-   - Improve field descriptions/grouping for non-technical coaches.
-   - Optionally add a custom dashboard welcome view.
+   - Run lint, type-check, tests, and build to re-validate the full Phase 5 surface.
+   - Confirm `pnpm seed` runs against a clean DB (already exercised once — reset in `9a42fb2`).
+   - Complete a manual admin walkthrough (Globals, Pages builder, collections, branding).
 
-2. Seed data
+2. Optional custom admin dashboard welcome view
 
-   - Add `scripts/seed.ts` and `pnpm seed`.
-   - Populate representative Globals, users, programme content, nutrition guides, testimonials, FAQs, pages, and enquiries.
-   - Allow one direct `Purchases` record only inside the guarded seed script.
+   - Declined for now: Payload's default admin list/actions are sufficient for a single coach, and a dashboard view adds surface area without clear value. Revisit only if coach onboarding/testing needs it.
 
-3. Validation
+3. Phase 4B (after Phase 5 closes)
 
-   - Regenerate Payload types.
-   - Run lint, type-check, tests, and build.
-   - Complete a manual admin walkthrough.
+   - Sentry, Resend, loading/error/empty states, responsive polish, README, private video signed-URL delivery.
 
 ## Important Decisions
 
@@ -36,18 +31,19 @@ Phase 5 items 1–4 are complete. The immediate focus is the remaining admin UX,
 - Public `media` and private `private-media` remain separate collections.
 - Authentication and programme access remain server-side only.
 - Runtime `Purchases` are created by the Stripe webhook. Direct creation is a seed-only exception.
+- Admin branding uses a custom `Logo` component (headless + wordmark) and `— Kore Admin` title suffix; favicon is the app favicon.
+- Deliberately **not** building a custom admin dashboard welcome view (see Next above).
+- `Faqs.answer` is required (NOT NULL) so RichText renderers can assume a non-null value.
 
 ## Active Issues
 
-### Payload Admin Dark Mode
-
-Application Tailwind/dark-mode styles are bleeding into the Payload admin UI.
-
-Investigate the root/layout structure and isolate application styles from `app/(payload)/`. A scoped change to the Payload root layout is allowed for this specific fix.
-
 ### Private Video Delivery
 
-`private-media` uploads exist, but customer delivery is not implemented. Purchase-gated signed-URL delivery remains deferred until the video playback feature.
+`private-media` uploads exist, but customer delivery is not implemented. Purchase-gated signed-URL delivery remains deferred until the video playback feature. No client-facing video playback route exists yet.
+
+### Validation Not Yet Re-Run
+
+Lint/type-check/tests/build have not been re-run across the entire Phase 5 surface since the Header/Footer wiring and FAQ type fix. Run before declaring Phase 5 complete.
 
 ### Environment
 
@@ -55,7 +51,7 @@ Preview and production currently share the same Neon database. This is acceptabl
 
 ## Constraints
 
-- Do not modify `app/(payload)/` except when implementing the explicitly planned dark-mode fix.
+- Do not modify `app/(payload)/` except for the completed dark-mode/theme isolation fix.
 - Use `pnpm` exclusively.
 - Run `pnpm generate:types` after Payload schema changes.
 - Never trust client-side authentication state.

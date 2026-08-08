@@ -2,10 +2,10 @@
 
 ## Current Status
 
-**Phase 5 — Content Architecture & Site Management:** In progress
+**Phase 5 — Content Architecture & Site Management:** In progress (items 1–4 + 5/6/7 substantially complete)
 **Phase 4 — Infrastructure & Polish:** Paused
 
-Phases 1–3 are complete. Phase 5 items 1–4 are complete.
+Phases 1–3 are complete.
 
 ### Completed
 
@@ -21,17 +21,18 @@ Phases 1–3 are complete. Phase 5 items 1–4 are complete.
 - Pages page-builder with reusable content blocks.
 - NutritionGuides collection and page-builder block.
 - Enquiries collection and ContactForm block/server action.
+- Admin branding: custom Logo component, favicon, "— Kore Admin" panel title suffix.
+- Field descriptions/grouping across content collections for coach usability.
+- Isolated application theme so app Tailwind/dark-mode CSS no longer bleeds into Payload admin.
+- Guarded `scripts/seed.ts` + `pnpm seed` (blocked in production; populates Globals, users, programme hierarchy, nutrition guides, testimonials, FAQs, built Pages, enquiries, one direct Purchases record).
+- Header/Footer Globals wired into the frontend layout via `SiteHeader`/`SiteFooter` Server Components + `features/pages/lib/globals.ts`.
+- Made `Faqs.answer` required + NOT NULL migration (fixed build-time RichText type error).
 
 ## Phase 5 — Remaining
 
-- [ ] Admin branding: logo, favicon, panel title.
-- [ ] Fix dark-mode CSS bleeding into Payload admin.
-- [ ] Improve field descriptions/grouping for coach usability.
-- [ ] Optional custom admin dashboard welcome view.
-- [ ] Add guarded `scripts/seed.ts` and `pnpm seed`.
-- [ ] Regenerate types and run lint/type-check/tests/build.
+- [ ] Optional custom admin dashboard welcome view (chosen not to implement — see Active Context).
+- [ ] Run lint/type-check/tests/build to re-validate the full Phase 5 surface.
 - [ ] Complete manual admin walkthrough.
-- [ ] Wire Header/Footer Globals into the frontend.
 
 ## Phase 4B — After Phase 5
 
@@ -46,9 +47,9 @@ Phases 1–3 are complete. Phase 5 items 1–4 are complete.
 
 - README is still boilerplate.
 - `app/my-route` is unused/commented and should be removed or implemented.
-- Payload admin dark-mode styling needs isolation from the application root theme.
-- Private video delivery is not yet implemented.
-- Header/Footer CMS data is not yet rendered by the frontend.
+- Private video delivery (purchase-gated signed URLs for `private-media`) is not yet implemented.
+- Validation (lint/type-check/tests/build) for the full Phase 5 surface has not yet been re-run end-to-end.
+- No custom admin dashboard welcome view (deliberate decision — see Active Context).
 
 ## Important Constraints
 
