@@ -6,6 +6,8 @@ export const Exercises: CollectionConfig = {
   admin: {
     useAsTitle: "name",
     group: "Fitness Content",
+    description:
+      "Individual exercises used inside workouts. Create once, reuse across many workouts.",
   },
   access: {
     read: () => true,
@@ -18,35 +20,56 @@ export const Exercises: CollectionConfig = {
       name: "name",
       type: "text",
       required: true,
+      admin: {
+        description: "Exercise name, e.g. 'Barbell Back Squat'.",
+      },
     },
     {
       name: "description",
       type: "richText",
+      admin: {
+        description:
+          "Technique notes, coaching cues, or form reminders for this exercise.",
+      },
     },
     {
       name: "sets",
       type: "number",
+      admin: {
+        description: "Number of sets, e.g. 4.",
+      },
     },
     {
       name: "reps",
       type: "number",
+      admin: {
+        description: "Number of reps per set, e.g. 8.",
+      },
     },
     {
       name: "restTime",
       type: "number",
       admin: {
-        description: "Rest time in seconds",
+        description: "Rest between sets in seconds, e.g. 90.",
       },
     },
     {
       name: "video",
       type: "upload",
-      relationTo: "private-media", // moved to private bucket — purchase-gated
+      relationTo: "private-media",
+      admin: {
+        description:
+          "Optional exercise demonstration video. Only visible to customers who have purchased the programme.",
+      },
     },
     {
       name: "image",
       type: "upload",
       relationTo: "media",
+      admin: {
+        description:
+          "Optional still image showing exercise starting position or form.",
+      },
     },
   ],
 };

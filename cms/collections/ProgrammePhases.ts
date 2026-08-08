@@ -6,6 +6,8 @@ export const ProgrammePhases: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     group: "Fitness Content",
+    description:
+      "A phase is a block of time within a programme, e.g. 'Week 1–4: Foundation'. Add days to each phase.",
   },
   access: {
     read: () => true,
@@ -18,10 +20,16 @@ export const ProgrammePhases: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
+      admin: {
+        description: "Phase name, e.g. 'Phase 1: Foundation' or 'Week 1–4'.",
+      },
     },
     {
       name: "description",
       type: "richText",
+      admin: {
+        description: "Optional overview of what this phase focuses on.",
+      },
     },
     {
       name: "order",
@@ -33,6 +41,10 @@ export const ProgrammePhases: CollectionConfig = {
       type: "relationship",
       relationTo: "programme-days",
       hasMany: true,
+      admin: {
+        description:
+          "Training days in this phase, in order. Create days first, then attach them here.",
+      },
     },
   ],
 };

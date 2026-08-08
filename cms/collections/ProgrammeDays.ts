@@ -6,6 +6,8 @@ export const ProgrammeDays: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     group: "Fitness Content",
+    description:
+      "A single training day within a phase. Attach workouts to each day.",
   },
   access: {
     read: () => true,
@@ -18,6 +20,9 @@ export const ProgrammeDays: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
+      admin: {
+        description: "Day label, e.g. 'Day 1: Upper Body' or 'Rest Day'.",
+      },
     },
     {
       name: "dayNumber",
@@ -25,10 +30,20 @@ export const ProgrammeDays: CollectionConfig = {
       required: true,
     },
     {
+      name: "description",
+      type: "richText",
+      admin: {
+        description: "Optional notes or instructions for this day.",
+      },
+    },
+    {
       name: "workouts",
       type: "relationship",
       relationTo: "workouts",
       hasMany: true,
+      admin: {
+        description: "Workouts assigned to this day, in order.",
+      },
     },
   ],
 };

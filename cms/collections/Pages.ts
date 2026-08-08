@@ -7,6 +7,8 @@ export const Pages: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     group: "Content",
+    description:
+      "Site pages built from reusable content blocks. Use drafts to prepare changes before publishing.",
   },
   access: {
     read: () => true,
@@ -22,6 +24,9 @@ export const Pages: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
+      admin: {
+        description: "Page title used in the browser tab and SEO.",
+      },
     },
     {
       name: "slug",
@@ -30,6 +35,8 @@ export const Pages: CollectionConfig = {
       unique: true,
       admin: {
         position: "sidebar",
+        description:
+          "URL path for this page, e.g. 'about' makes the page available at /about. Lowercase, hyphens only.",
       },
     },
     {
@@ -38,7 +45,8 @@ export const Pages: CollectionConfig = {
       label: "Content Blocks",
       blocks,
       admin: {
-        description: "Compose the page from reusable content blocks.",
+        description:
+          "Build the page by adding blocks in order. Each block is a section of the page — Hero, text, images, programme grid, etc.",
       },
     },
   ],

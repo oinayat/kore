@@ -246,13 +246,24 @@ export interface PrivateMedia {
   focalY?: number | null;
 }
 /**
+ * Fitness programmes available for purchase. Use drafts to prepare changes before publishing.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programmes".
  */
 export interface Programme {
   id: number;
+  /**
+   * The programme name shown to customers, e.g. '12-Week Strength Builder'.
+   */
   title: string;
+  /**
+   * URL identifier — lowercase, hyphens only, e.g. '12-week-strength-builder'. Auto-generated from title if left blank.
+   */
   slug: string;
+  /**
+   * Full programme description shown on the sales page. Explain what is included, who it is for, and what results to expect.
+   */
   description?: {
     root: {
       type: string;
@@ -268,20 +279,37 @@ export interface Programme {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Price in your currency (e.g. 49 for £49). Set to 0 for a free programme.
+   */
   price: number;
+  /**
+   * Main image shown on programme cards and the sales page. Recommended: landscape, at least 1200×800px.
+   */
   coverImage?: (number | null) | Media;
+  /**
+   * The phases that make up this programme, in order. Create phases first, then attach them here.
+   */
   phases?: (number | ProgrammePhase)[] | null;
   updatedAt: string;
   createdAt: string;
   _status?: ("draft" | "published") | null;
 }
 /**
+ * A phase is a block of time within a programme, e.g. 'Week 1–4: Foundation'. Add days to each phase.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programme-phases".
  */
 export interface ProgrammePhase {
   id: number;
+  /**
+   * Phase name, e.g. 'Phase 1: Foundation' or 'Week 1–4'.
+   */
   title: string;
+  /**
+   * Optional overview of what this phase focuses on.
+   */
   description?: {
     root: {
       type: string;
@@ -298,29 +326,66 @@ export interface ProgrammePhase {
     [k: string]: unknown;
   } | null;
   order: number;
+  /**
+   * Training days in this phase, in order. Create days first, then attach them here.
+   */
   days?: (number | ProgrammeDay)[] | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * A single training day within a phase. Attach workouts to each day.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programme-days".
  */
 export interface ProgrammeDay {
   id: number;
+  /**
+   * Day label, e.g. 'Day 1: Upper Body' or 'Rest Day'.
+   */
   title: string;
   dayNumber: number;
+  /**
+   * Optional notes or instructions for this day.
+   */
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Workouts assigned to this day, in order.
+   */
   workouts?: (number | Workout)[] | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * A workout session containing one or more exercises. Reuse workouts across multiple programme days.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "workouts".
  */
 export interface Workout {
   id: number;
+  /**
+   * Workout name, e.g. 'Upper Body Strength A'.
+   */
   title: string;
+  /**
+   * Optional workout overview — warm-up notes, technique cues, intensity guidance.
+   */
   description?: {
     root: {
       type: string;
@@ -336,26 +401,40 @@ export interface Workout {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Optional workout video. Only visible to customers who have purchased this programme.
+   */
   video?: (number | null) | PrivateMedia;
   /**
-   * External video URL (YouTube/Vimeo) as alternative
+   * External video link (YouTube or Vimeo) as an alternative to uploading a file.
    */
   videoUrl?: string | null;
   /**
-   * Duration in minutes
+   * Estimated duration in minutes, e.g. 45.
    */
   duration?: number | null;
+  /**
+   * Exercises in this workout, in order. Create exercises first, then attach them here.
+   */
   exercises?: (number | Exercise)[] | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Individual exercises used inside workouts. Create once, reuse across many workouts.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "exercises".
  */
 export interface Exercise {
   id: number;
+  /**
+   * Exercise name, e.g. 'Barbell Back Squat'.
+   */
   name: string;
+  /**
+   * Technique notes, coaching cues, or form reminders for this exercise.
+   */
   description?: {
     root: {
       type: string;
@@ -371,13 +450,25 @@ export interface Exercise {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Number of sets, e.g. 4.
+   */
   sets?: number | null;
+  /**
+   * Number of reps per set, e.g. 8.
+   */
   reps?: number | null;
   /**
-   * Rest time in seconds
+   * Rest between sets in seconds, e.g. 90.
    */
   restTime?: number | null;
+  /**
+   * Optional exercise demonstration video. Only visible to customers who have purchased the programme.
+   */
   video?: (number | null) | PrivateMedia;
+  /**
+   * Optional still image showing exercise starting position or form.
+   */
   image?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
@@ -397,27 +488,52 @@ export interface Purchase {
   createdAt: string;
 }
 /**
+ * Client testimonials shown on the site. Mark as Featured to highlight them in the testimonials grid.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
 export interface Testimonial {
   id: number;
+  /**
+   * Client's name, e.g. 'Sarah M.'.
+   */
   name: string;
+  /**
+   * Optional descriptor shown under the name, e.g. 'Programme member since 2024'.
+   */
   role?: string | null;
+  /**
+   * The testimonial quote in the client's own words.
+   */
   content: string;
+  /**
+   * Optional client photo shown alongside the testimonial.
+   */
   image?: (number | null) | Media;
+  /**
+   * Tick to feature this testimonial prominently in the testimonials grid block.
+   */
   featured?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Frequently asked questions shown in the FAQ accordion block. Drag to reorder.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs".
  */
 export interface Faq {
   id: number;
+  /**
+   * The question as a customer would ask it.
+   */
   question: string;
-  answer: {
+  /**
+   * Clear, plain-language answer. Avoid jargon.
+   */
+  answer?: {
     root: {
       type: string;
       children: {
@@ -431,7 +547,10 @@ export interface Faq {
       version: number;
     };
     [k: string]: unknown;
-  };
+  } | null;
+  /**
+   * Display order — lower numbers appear first. Use 10, 20, 30 etc. to leave room for reordering.
+   */
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -513,15 +632,23 @@ export interface Enquiry {
   createdAt: string;
 }
 /**
+ * Site pages built from reusable content blocks. Use drafts to prepare changes before publishing.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
 export interface Page {
   id: number;
+  /**
+   * Page title used in the browser tab and SEO.
+   */
   title: string;
+  /**
+   * URL path for this page, e.g. 'about' makes the page available at /about. Lowercase, hyphens only.
+   */
   slug: string;
   /**
-   * Compose the page from reusable content blocks.
+   * Build the page by adding blocks in order. Each block is a section of the page — Hero, text, images, programme grid, etc.
    */
   layout?:
     | (
@@ -989,6 +1116,7 @@ export interface ProgrammePhasesSelect<T extends boolean = true> {
 export interface ProgrammeDaysSelect<T extends boolean = true> {
   title?: T;
   dayNumber?: T;
+  description?: T;
   workouts?: T;
   updatedAt?: T;
   createdAt?: T;
