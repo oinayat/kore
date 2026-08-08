@@ -1,3 +1,10 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import type { TestimonialGridBlock } from "@/payload-types";
 
 import { getPublishedTestimonials } from "../../lib/pages";
@@ -26,18 +33,19 @@ export default async function TestimonialGrid({ block }: TestimonialGridProps) {
       )}
       <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {testimonials.map((testimonial) => (
-          <figure
-            key={testimonial.id}
-            className="flex flex-col rounded-lg border border-border p-6"
-          >
-            <blockquote className="flex-1 text-muted-foreground">
-              &ldquo;{testimonial.content}&rdquo;
-            </blockquote>
-            <figcaption className="mt-4 text-sm font-medium">
-              {testimonial.name}
-              {testimonial.role ? ` — ${testimonial.role}` : ""}
-            </figcaption>
-          </figure>
+          <Card key={testimonial.id}>
+            <CardContent>
+              <blockquote className="text-muted-foreground">
+                &ldquo;{testimonial.content}&rdquo;
+              </blockquote>
+            </CardContent>
+            <CardHeader>
+              <CardTitle>{testimonial.name}</CardTitle>
+              {testimonial.role && (
+                <CardDescription>— {testimonial.role}</CardDescription>
+              )}
+            </CardHeader>
+          </Card>
         ))}
       </div>
     </section>

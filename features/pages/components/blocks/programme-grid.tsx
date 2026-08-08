@@ -1,8 +1,14 @@
 import Link from "next/link";
+import Image from "next/image";
 
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import type { ProgrammeGridBlock } from "@/payload-types";
 
-import Image from "next/image";
 import { getPublishedProgrammes } from "../../lib/pages";
 
 type ProgrammeGridProps = {
@@ -32,23 +38,27 @@ export default async function ProgrammeGrid({ block }: ProgrammeGridProps) {
             <Link
               key={programme.id}
               href={`/programmes/${programme.slug}`}
-              className="group flex flex-col rounded-lg border border-border p-6 transition-colors hover:bg-accent"
+              className="group block"
             >
-              {cover?.url && (
-                <Image
-                  src={cover.url}
-                  alt={cover.alt}
-                  className="mb-4 h-48 w-full rounded-md object-cover"
-                />
-              )}
-              <h3 className="text-lg font-semibold group-hover:underline">
-                {programme.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {programme.price > 0
-                  ? `$${programme.price.toFixed(2)}`
-                  : "Free"}
-              </p>
+              <Card className="h-full">
+                {cover?.url && (
+                  <Image
+                    src={cover.url}
+                    alt={cover.alt}
+                    className="h-48 w-full rounded-md object-cover"
+                  />
+                )}
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold group-hover:underline">
+                    {programme.title}
+                  </CardTitle>
+                  <CardDescription>
+                    {programme.price > 0
+                      ? `$${programme.price.toFixed(2)}`
+                      : "Free"}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
             </Link>
           );
         })}

@@ -1,5 +1,11 @@
 import { RichText } from "@payloadcms/richtext-lexical/react";
 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import type { FaqAccordionBlock } from "@/payload-types";
 
 import { getPublishedFaqs } from "../../lib/pages";
@@ -9,8 +15,9 @@ type FaqAccordionProps = {
 };
 
 /**
- * A collapsible FAQ section built on semantic `<details>`/`<summary>`
- * elements (no JavaScript required) using data from the `faqs` collection.
+ * A collapsible FAQ section built on the shadcn/ui `Accordion` component
+ * (Base UI under the hood) for accessible show/hide behaviour. Data is
+ * pulled live from the `faqs` collection.
  */
 export default async function FaqAccordion({ block }: FaqAccordionProps) {
   const faqs = await getPublishedFaqs();
@@ -26,20 +33,20 @@ export default async function FaqAccordion({ block }: FaqAccordionProps) {
           {block.heading}
         </h2>
       )}
-      <div className="mx-auto mt-10 max-w-3xl divide-y divide-border rounded-lg border border-border">
-        {faqs.map((faq) => (
-          <details key={faq.id} className="group px-6 py-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-medium">
-              {faq.question}
-              <span className="text-muted-foreground transition-transform duration-200 group-open:rotate-45">
-                +
-              </span>
-            </summary>
-            <div className="prose prose-muted mt-3">
-              <RichText data={faq.answer} />
-            </div>
-          </details>
-        ))}
+      <div className="mx-auto mt-10 max-w-3xl">
+        <Accordion className="w-full">
+          {faqs.map((faq, index) => (
+            <AccordionItem
+              key={faq.id ?? index}
+              value={String(faq.id ?? index)}
+            >
+              <AccordionTrigger>{faq.question}</AccordionTrigger>
+              <AccordionContent>
+                <RichText data={faq.answer} />
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
     </section>
   );
