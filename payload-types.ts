@@ -111,8 +111,16 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    "site-settings": SiteSetting;
+    header: Header;
+    footer: Footer;
+  };
+  globalsSelect: {
+    "site-settings": SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -813,6 +821,208 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Site-wide identity, contact details, and social links.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * The name of the coaching business, shown across the site.
+   */
+  siteName: string;
+  /**
+   * A short tagline shown in the site header and meta.
+   */
+  tagline?: string | null;
+  /**
+   * The site logo shown in the header and footer.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Public contact email for enquiries.
+   */
+  contactEmail?: string | null;
+  /**
+   * Public contact phone number.
+   */
+  contactPhone?: string | null;
+  socialLinks?:
+    | {
+        platform:
+          | "instagram"
+          | "facebook"
+          | "x"
+          | "youtube"
+          | "tiktok"
+          | "linkedin"
+          | "other";
+        /**
+         * Full URL, e.g. https://instagram.com/yourcoach
+         */
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Primary navigation shown in the site header.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  navItems?:
+    | {
+        /**
+         * The visible link text.
+         */
+        label: string;
+        type: "internal" | "external";
+        /**
+         * The page to link to (internal links only).
+         */
+        page?: (number | null) | Page;
+        /**
+         * Full external URL, e.g. https://example.com (external links only).
+         */
+        url?: string | null;
+        /**
+         * Open the link in a new browser tab.
+         */
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Footer navigation, copyright, and social links.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  navItems?:
+    | {
+        /**
+         * The visible link text.
+         */
+        label: string;
+        type: "internal" | "external";
+        /**
+         * The page to link to (internal links only).
+         */
+        page?: (number | null) | Page;
+        /**
+         * Full external URL, e.g. https://example.com (external links only).
+         */
+        url?: string | null;
+        /**
+         * Open the link in a new browser tab.
+         */
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Copyright line shown at the bottom of the footer.
+   */
+  copyrightText?: string | null;
+  socialLinks?:
+    | {
+        platform:
+          | "instagram"
+          | "facebook"
+          | "x"
+          | "youtube"
+          | "tiktok"
+          | "linkedin"
+          | "other";
+        /**
+         * Full URL, e.g. https://instagram.com/yourcoach
+         */
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  tagline?: T;
+  logo?: T;
+  contactEmail?: T;
+  contactPhone?: T;
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  navItems?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+        openInNewTab?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  navItems?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+        openInNewTab?: T;
+        id?: T;
+      };
+  copyrightText?: T;
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

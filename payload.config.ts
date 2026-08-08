@@ -18,6 +18,9 @@ import { Purchases } from "./cms/collections/Purchases";
 import { Testimonials } from "./cms/collections/Testimonials";
 import { Faqs } from "./cms/collections/Faqs";
 import { Pages } from "./cms/collections/Pages";
+import { SiteSettings } from "./cms/globals/SiteSettings";
+import { Header } from "./cms/globals/Header";
+import { Footer } from "./cms/globals/Footer";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -43,6 +46,7 @@ export default buildConfig({
     Faqs,
     Pages,
   ],
+  globals: [SiteSettings, Header, Footer],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
