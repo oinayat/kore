@@ -13,7 +13,7 @@ export default async function HomePage() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
             Expert coaching, custom programmes, and proven results. Start your
-            fitness journey with Move Over today.
+            fitness journey with Kore today.
           </p>
           <div className="mt-10 flex items-center justify-center gap-4">
             <Link
@@ -36,7 +36,7 @@ export default async function HomePage() {
       <section className="border-t border-border py-24">
         <div className="container mx-auto px-4">
           <h2 className="text-center text-3xl font-bold tracking-tight">
-            Why Choose Move Over?
+            Why Choose Kore?
           </h2>
           <div className="mt-16 grid gap-8 md:grid-cols-3">
             <div className="rounded-lg border border-border p-6 text-center">
@@ -74,7 +74,7 @@ export default async function HomePage() {
             Ready to Get Started?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Join Move Over and access expert coaching, custom programmes, and a
+            Join Kore and access expert coaching, custom programmes, and a
             community that supports your journey.
           </p>
           <div className="mt-8">

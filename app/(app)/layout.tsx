@@ -22,8 +22,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Move Over — Personal Training & Fitness Coaching",
-    template: "%s | Move Over",
+    default: "Kore — Personal Training & Fitness Coaching",
+    template: "%s | Kore",
   },
   description:
     "Transform your fitness journey with expert coaching, custom programmes, and proven results.",

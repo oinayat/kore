@@ -67,7 +67,7 @@ export default async function SiteFooter() {
 
         <p className="text-sm text-muted-foreground">
           {footer.copyrightText ??
-            `© ${new Date().getFullYear()} Move Over. All rights reserved.`}
+            `© ${new Date().getFullYear()} Kore. All rights reserved.`}
         </p>
       </div>
     </footer>

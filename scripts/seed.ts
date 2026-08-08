@@ -85,7 +85,7 @@ async function seed() {
   console.log("Creating branding media...");
   const logo = await createMediaImage(payload, {
     filename: "logo.png",
-    alt: "Move Over logo",
+    alt: "Kore logo",
     width: 200,
     height: 200,
     color: "#7c2d12",
@@ -346,14 +346,14 @@ async function seed() {
       layout: [
         {
           blockType: "hero",
-          heading: "About Move Over",
+          heading: "About Kore",
           subtitle: "Coaching built on experience, honesty, and results.",
         },
         {
           blockType: "imageWithText",
           heading: "Our Story",
           content: richText([
-            "Move Over was founded to make high-quality fitness coaching accessible without sacrificing the personal touch.",
+            "Kore was founded to make high-quality fitness coaching accessible without sacrificing the personal touch.",
             "Every programme is designed from real coaching experience — not generic templates.",
           ]),
           image: aboutImage.id,
@@ -426,15 +426,15 @@ async function seed() {
   await payload.updateGlobal({
     slug: "site-settings",
     data: {
-      siteName: "Move Over",
+      siteName: "Kore",
       tagline: "Personal Training & Fitness Coaching",
       logo: logo.id,
-      contactEmail: "hello@moveover.demo",
+      contactEmail: "hello@kore.demo",
       contactPhone: "+44 20 7946 0958",
       socialLinks: [
-        { platform: "instagram", url: "https://instagram.com/moveover" },
-        { platform: "youtube", url: "https://youtube.com/@moveover" },
-        { platform: "facebook", url: "https://facebook.com/moveover" },
+        { platform: "instagram", url: "https://instagram.com/kore" },
+        { platform: "youtube", url: "https://youtube.com/@kore" },
+        { platform: "facebook", url: "https://facebook.com/kore" },
       ],
     },
   });
@@ -494,10 +494,10 @@ async function seed() {
           openInNewTab: false,
         },
       ],
-      copyrightText: `© ${new Date().getFullYear()} Move Over. All rights reserved.`,
+      copyrightText: `© ${new Date().getFullYear()} Kore. All rights reserved.`,
       socialLinks: [
-        { platform: "instagram", url: "https://instagram.com/moveover" },
-        { platform: "youtube", url: "https://youtube.com/@moveover" },
+        { platform: "instagram", url: "https://instagram.com/kore" },
+        { platform: "youtube", url: "https://youtube.com/@kore" },
       ],
     },
   });

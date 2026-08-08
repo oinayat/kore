@@ -1,4 +1,4 @@
-# System Patterns: Move Over
+# System Patterns: Kore
 
 **Architecture**: Modern full-stack (Next.js + Payload CMS) with clear boundaries: Frontend → App Logic → Backend Services → CMS/DB/External.
 

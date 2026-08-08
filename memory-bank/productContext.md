@@ -1,4 +1,4 @@
-# Product Context: Move Over
+# Product Context: Kore
 
 **Purpose**: Fitness coaching platform enabling professionals to build/manage online businesses independently (present services, sell programmes, deliver content, manage customers).
 

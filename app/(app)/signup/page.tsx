@@ -22,7 +22,7 @@ export default async function SignupPage() {
           Create your account
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Start your fitness journey with Move Over.
+          Start your fitness journey with Kore.
         </p>
 
         <div className="mt-8">

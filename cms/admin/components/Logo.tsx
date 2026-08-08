@@ -1,6 +1,6 @@
 import React from "react";
 
-/** Move Over wordmark shown on the Payload admin login screen. */
+/** Kore wordmark shown on the Payload admin login screen. */
 export function Logo() {
   return (
     <div
@@ -29,9 +29,9 @@ export function Logo() {
           fontWeight: 800,
         }}
       >
-        M
+        K
       </span>
-      Move Over
+      Kore
     </div>
   );
 }

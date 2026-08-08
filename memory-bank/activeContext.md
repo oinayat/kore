@@ -24,6 +24,7 @@ Phase 5 core work is substantially complete: Globals, Page Builder blocks, Nutri
 
 ## Important Decisions
 
+- Rebranded the product to **Kore** across the working tree (visible branding + internal naming: package name, example DB name, seed emails/social URLs, admin logo). The prior working title is no longer referenced anywhere in the codebase; Git history is intentionally preserved and left untouched — all changes apply only from this commit forward.
 - Phase 5 must be completed before returning to Phase 4B infrastructure work.
 - `NutritionGuides` is public content and is not purchase-gated.
 - `Enquiries` supports public submission; admin/coach users manage enquiries.

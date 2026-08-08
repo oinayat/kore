@@ -1,4 +1,4 @@
-# Project Brief: Move Over
+# Project Brief: Kore
 
 **Goal**: Production-ready fitness coaching platform enabling professionals to sell programmes, deliver content, manage members, and grow their online coaching business independently.
 
