@@ -1,6 +1,6 @@
 # Progress: Move Over
 
-**Status**: **Phase 4 (Infrastructure & Polish) PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) IN PROGRESS — Item 1 (Site Globals) COMPLETE; Item 2 (Page Builder) NEXT.** Phases 1–3 complete.
+**Status**: **Phase 4 (Infrastructure & Polish) PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) IN PROGRESS — Item 1 (Site Globals) COMPLETE; Item 2 (Page Builder) COMPLETE.** Phases 1–3 complete.
 
 **Working Tree**: Clean.
 
@@ -17,13 +17,14 @@
 - **Types**: `payload-types.ts` regenerated (incl. `private-media` + image sizes).
 - **Docs**: All Memory Bank files updated with Phase 5 plan.
 - **Phase 5 Item 1 — Site Globals (COMPLETE)**: `cms/globals/SiteSettings.ts`, `cms/globals/Header.ts`, `cms/globals/Footer.ts` created; registered in `payload.config.ts` `globals` array. Access: `read` public, `update` `isAdminOrCoach` (Payload Globals support only `read`/`update`, not `create`/`delete` — singletons). Nav items support internal `pages` relation or external `url` (conditional via `type` select + `admin.condition`/`validate`; `validate` params explicitly typed because Payload's field validate gives no contextual typing under noImplicitAny). Migrations generated & applied; `payload-types.ts` regenerated with the three globals; lint/build pass.
+- **Phase 5 Item 2 — Page Builder (COMPLETE)**: Blocks field for Pages collection with Hero, RichText, ImageWithText, ProgrammeGrid, TestimonialGrid, FaqAccordion, CTABanner, and reusable Link field; migration applied; renderers created; pages updated to use layout blocks; lint/build pass.
 
 **Next — Phase 5: Content Architecture & Site Management (core capability — Item 1 done, rest pending)**:
 
 - [x] `SiteSettings` Global (identity, contact, social links).
 - [x] `Header` Global (nav items: internal page ref or external URL).
 - [x] `Footer` Global (footer nav items + copyright).
-- [ ] `Pages.layout` Blocks field: Hero, RichText, ImageWithText, ProgrammeGrid, NutritionGuideGrid, TestimonialGrid, FaqAccordion, CTABanner, ContactForm.
+- [x] `Pages.layout` Blocks field: Hero, RichText, ImageWithText, ProgrammeGrid, TestimonialGrid, FaqAccordion, CTABanner (with reusable Link field inside blocks).
 - [ ] `NutritionGuides` collection (public content).
 - [ ] `Enquiries` collection + `ContactForm` block + server action (booking/enquiry — job-spec requirement, currently missing).
 - [ ] Admin branding (logo, favicon, panel title).

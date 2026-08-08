@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { isAdminOrCoach } from "../access";
+import { blocks } from "../blocks";
 
 export const Pages: CollectionConfig = {
   slug: "pages",
@@ -32,8 +33,13 @@ export const Pages: CollectionConfig = {
       },
     },
     {
-      name: "content",
-      type: "richText",
+      name: "layout",
+      type: "blocks",
+      label: "Content Blocks",
+      blocks,
+      admin: {
+        description: "Compose the page from reusable content blocks.",
+      },
     },
   ],
 };

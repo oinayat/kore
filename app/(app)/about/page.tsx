@@ -1,12 +1,15 @@
 import { notFound } from "next/navigation";
 import { getPayload } from "payload";
-import { RichText } from "@payloadcms/richtext-lexical/react";
 
 import config from "@payload-config";
+import RenderBlocks from "@/features/pages/components/render-blocks";
 
 export const metadata = {
   title: "About",
 };
+
+// Public Pages are CMS-managed; always render the latest published content.
+export const dynamic = "force-dynamic";
 
 export default async function AboutPage() {
   const payload = await getPayload({ config });
@@ -16,6 +19,7 @@ export default async function AboutPage() {
     // Only show published content on the public site.
     draft: false,
     limit: 1,
+    depth: 1,
     where: {
       slug: {
         equals: "about",
@@ -30,14 +34,14 @@ export default async function AboutPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-16">
-      <h1 className="text-3xl font-bold tracking-tight">{page.title}</h1>
-
-      {page.content && (
-        <div className="mt-8 prose prose-muted">
-          <RichText data={page.content} />
+    <article>
+      {page.layout && page.layout.length > 0 ? (
+        <RenderBlocks layout={page.layout} />
+      ) : (
+        <div className="container mx-auto px-4 py-16">
+          <h1 className="text-3xl font-bold tracking-tight">{page.title}</h1>
         </div>
       )}
-    </div>
+    </article>
   );
 }

@@ -439,6 +439,84 @@ export interface Page {
   id: number;
   title: string;
   slug: string;
+  /**
+   * Compose the page from reusable content blocks.
+   */
+  layout?:
+    | (
+        | HeroBlock
+        | RichTextBox
+        | ImageWithTextBlock
+        | ProgrammeGridBlock
+        | TestimonialGridBlock
+        | FaqAccordionBlock
+        | CTABannerBlock
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ("draft" | "published") | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock".
+ */
+export interface HeroBlock {
+  heading: string;
+  subtitle?: string | null;
+  link?: {
+    /**
+     * The button or link text.
+     */
+    label?: string | null;
+    type?: ("internal" | "external") | null;
+    /**
+     * The page to link to (internal links only).
+     */
+    page?: (number | null) | Page;
+    /**
+     * Full external URL, e.g. https://example.com (external links only).
+     */
+    url?: string | null;
+  };
+  /**
+   * Optional background image behind the hero content.
+   */
+  backgroundImage?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "hero";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBox".
+ */
+export interface RichTextBox {
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "richText";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageWithTextBlock".
+ */
+export interface ImageWithTextBlock {
+  heading?: string | null;
   content?: {
     root: {
       type: string;
@@ -454,9 +532,82 @@ export interface Page {
     };
     [k: string]: unknown;
   } | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ("draft" | "published") | null;
+  image: number | Media;
+  /**
+   * Uncheck to place the image on the left instead.
+   */
+  imageOnRight?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "imageWithText";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgrammeGridBlock".
+ */
+export interface ProgrammeGridBlock {
+  heading?: string | null;
+  /**
+   * Maximum number of programmes to show (blank = default).
+   */
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "programmeGrid";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialGridBlock".
+ */
+export interface TestimonialGridBlock {
+  heading?: string | null;
+  /**
+   * Maximum number of testimonials to show (blank = default).
+   */
+  limit?: number | null;
+  /**
+   * Only show testimonials marked as featured.
+   */
+  featuredOnly?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "testimonialGrid";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqAccordionBlock".
+ */
+export interface FaqAccordionBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "faqAccordion";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABannerBlock".
+ */
+export interface CTABannerBlock {
+  heading: string;
+  description?: string | null;
+  link?: {
+    /**
+     * The button or link text.
+     */
+    label?: string | null;
+    type?: ("internal" | "external") | null;
+    /**
+     * The page to link to (internal links only).
+     */
+    page?: (number | null) | Page;
+    /**
+     * Full external URL, e.g. https://example.com (external links only).
+     */
+    url?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "ctaBanner";
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -777,10 +928,108 @@ export interface FaqsSelect<T extends boolean = true> {
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
-  content?: T;
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        richText?: T | RichTextBoxSelect<T>;
+        imageWithText?: T | ImageWithTextBlockSelect<T>;
+        programmeGrid?: T | ProgrammeGridBlockSelect<T>;
+        testimonialGrid?: T | TestimonialGridBlockSelect<T>;
+        faqAccordion?: T | FaqAccordionBlockSelect<T>;
+        ctaBanner?: T | CTABannerBlockSelect<T>;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock_select".
+ */
+export interface HeroBlockSelect<T extends boolean = true> {
+  heading?: T;
+  subtitle?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+      };
+  backgroundImage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBox_select".
+ */
+export interface RichTextBoxSelect<T extends boolean = true> {
+  content?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageWithTextBlock_select".
+ */
+export interface ImageWithTextBlockSelect<T extends boolean = true> {
+  heading?: T;
+  content?: T;
+  image?: T;
+  imageOnRight?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgrammeGridBlock_select".
+ */
+export interface ProgrammeGridBlockSelect<T extends boolean = true> {
+  heading?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialGridBlock_select".
+ */
+export interface TestimonialGridBlockSelect<T extends boolean = true> {
+  heading?: T;
+  limit?: T;
+  featuredOnly?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqAccordionBlock_select".
+ */
+export interface FaqAccordionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABannerBlock_select".
+ */
+export interface CTABannerBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+      };
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
