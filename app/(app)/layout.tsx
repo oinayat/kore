@@ -36,6 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-app=""
       className={cn(
         "h-full",
         "antialiased",
