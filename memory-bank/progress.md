@@ -1,6 +1,6 @@
 # Progress: Move Over
 
-**Status**: **Phase 4 (Infrastructure & Polish) IN PROGRESS** — media storage + CI/CD done. Phases 1–3 complete.
+**Status**: **Phase 4 (Infrastructure & Polish) PAUSED at 3/8 items** (storage, CI/CD, testing done). **Phase 5 (Content Architecture & Site Management) PLANNED — not yet started.** Phases 1–3 complete.
 **Latest Commit**: `0128964` (2026-08-07).
 **Working Tree**: Clean.
 
@@ -15,9 +15,24 @@
 - **CI/CD**: GitHub Actions `ci.yml` — lint, type-check, and build; build runs migrations against ephemeral Postgres 16 service container (never touches prod DB).
 - **Testing**: Vitest 4 (node env) + 29 unit tests — auth validation (`lib/auth/schemas`), billing (`client`, `access`, `webhook`); wired into CI as its own job.
 - **Types**: `payload-types.ts` regenerated (incl. `private-media` + image sizes).
-- **Docs**: All Memory Bank files updated.
+- **Docs**: All Memory Bank files updated with Phase 5 plan.
 
-**Next (Phase 4: Infrastructure & Polish)**:
+**Next — Phase 5: Content Architecture & Site Management (core capability, not started)**:
+
+- [ ] `SiteSettings` Global (identity, contact, social links).
+- [ ] `Header` Global (nav items: internal page ref or external URL).
+- [ ] `Footer` Global (footer nav items + copyright).
+- [ ] `Pages.layout` Blocks field: Hero, RichText, ImageWithText, ProgrammeGrid, NutritionGuideGrid, TestimonialGrid, FaqAccordion, CTABanner, ContactForm.
+- [ ] `NutritionGuides` collection (public content).
+- [ ] `Enquiries` collection + `ContactForm` block + server action (booking/enquiry — job-spec requirement, currently missing).
+- [ ] Admin branding (logo, favicon, panel title).
+- [ ] Fix dark-mode CSS bleed into Payload admin (root layout separation).
+- [ ] Field descriptions/grouping pass for non-technical coach use.
+- [ ] Optional custom dashboard welcome view.
+- [ ] `scripts/seed.ts` + `pnpm seed` — demo content across all collections/Globals, including one directly-inserted `Purchases` record (seed-only, guarded).
+- [ ] Regenerate `payload-types.ts`; lint/typecheck/build pass; manual admin walkthrough.
+
+**Then — Phase 4B: Infrastructure & Polish (resumes after Phase 5)**:
 
 - [ ] Sentry integration.
 - [ ] Resend email.
@@ -26,7 +41,7 @@
 - [ ] Update README.md.
 - [ ] `private-media` signed-URL delivery (video playback feature).
 
-**Storage Plan**:
+**Storage Plan** (unchanged, already implemented):
 
 - Implemented via `@payloadcms/storage-s3` (single S3-compatible adapter).
 - Dev/Demo: Supabase Storage; Client Production: Cloudflare R2 — provider swap is env-var only, no custom abstraction.
@@ -38,13 +53,15 @@
 - `app/my-route` commented out (remove or use).
 - Sentry, Resend: not yet integrated.
 - `private-media` customer delivery not built — Payload read is admin/coach only (placeholder); signed-URL API route deferred to video-playback feature.
+- Payload admin panel dark-mode display broken on some pages (Tailwind theme bleeding into admin CSS, suspected root layout issue) — fix planned in Phase 5.
+- App is infra-ready but not yet functionally complete against original job spec: no page builder, no nav/footer management, no booking form, no nutrition section, no demo content. Phase 5 closes these gaps before Phase 4B polish resumes.
 - `server-only` works via Next.js (no install needed).
 
 **Notes**:
 
-- Do not modify `app/(payload)/`.
+- Do not modify `app/(payload)/` — except the scoped, explicitly-flagged root-layout exception planned in Phase 5 for the dark-mode fix.
 - Regenerate types via `pnpm generate:types`.
 - Signup forces `role: "customer"` server-side.
-- Purchases created only via webhook.
+- Purchases created only via webhook — **except** the Phase 5 seed script, which inserts one `Purchases` record directly for demo purposes; guarded against production use, never a pattern for app runtime code.
 - Auth state server-side only; client never trusted for auth.
 - Use `pnpm` exclusively.

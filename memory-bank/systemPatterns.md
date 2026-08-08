@@ -11,9 +11,19 @@
 
 **CMS (Payload)**:
 
-- **Collections**: Fitness Content (Programmes, Phases, Days, Workouts, Exercises), Commerce (Purchases), Content (Testimonials, FAQs, Pages), System (Users, Media, PrivateMedia).
+- **Collections**: Fitness Content (Programmes, Phases, Days, Workouts, Exercises), Commerce (Purchases), Content (Testimonials, FAQs, Pages, NutritionGuides — planned Phase 5), Engagement (Enquiries — planned Phase 5), System (Users, Media, PrivateMedia).
+- **Globals** (planned Phase 5): `SiteSettings` (identity/contact/social), `Header` (primary nav), `Footer` (footer nav + copyright) — singleton site-chrome config, distinct from repeatable collections.
 - **Workflow**: Draft/Publish for Programmes/Pages (`_status: "published"` filter for public).
 - **Access Control**: Centralized in `cms/access/index.ts` (`isAdminOrCoach`, `isSelf`, `publicRead`, `isAdminOrCoachField`).
+
+**Content Management Architecture (Phase 5 — planned)**:
+
+- **Page Builder**: `Pages.layout` becomes a Payload Blocks field, not fixed fields — coach composes pages from reusable blocks without developer involvement. Block set: `Hero`, `RichText`, `ImageWithText`, `ProgrammeGrid`, `NutritionGuideGrid`, `TestimonialGrid`, `FaqAccordion`, `CTABanner`, `ContactForm`. Grid/accordion blocks pull live data from existing collections (Programmes, NutritionGuides, Testimonials, Faqs) rather than duplicating content.
+- **Site Chrome**: `Header`/`Footer` are Globals, not collections — nav items support internal page reference or external URL; `SiteSettings` carries identity, contact info, and social links used across the site.
+- **Enquiries**: `Enquiries` collection — public create (no auth required), admin/coach-only read/update. Backing collection for the `ContactForm` block and the job-spec's booking/enquiry requirement. This is the system's implementation of "no live chat" — submissions become an admin-reviewed inbox, followed up via email.
+- **Nutrition Guides**: `NutritionGuides` collection, modeled as public marketing/bonus content (not separately sold) — deliberate simplification to avoid inventing new purchase-gating rules for a job-spec item marked "if required."
+- **Admin Customization Decision**: customize Payload's built-in admin panel (branding, field grouping/descriptions, optional custom dashboard welcome view) rather than build a separate coach-facing app. Avoids duplicating Payload's existing form/validation/relationship UI; the self-explanatory admin panel is treated as the software counterpart to the job spec's "training and support" requirement.
+- **Seed/Demo Data**: `scripts/seed.ts`, run via `pnpm seed`, uses Payload's Local API to populate Globals, a demo coach + demo customer, full programme hierarchies, nutrition guides, testimonials, FAQs, built `Pages`, sample `Enquiries`, and one directly-inserted `Purchases` record. The direct `Purchases` insert is a deliberate, explicitly-flagged exception to the "Purchases created only via webhook" runtime invariant — seed-only, guarded against running in production, never a pattern for app code.
 
 **Component Architecture**:
 
