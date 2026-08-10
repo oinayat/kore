@@ -5,6 +5,7 @@ import path from "path";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 import { fileURLToPath } from "url";
+import { resendAdapter } from "@payloadcms/email-resend";
 
 import { Enquiries } from "./cms/collections/Enquiries";
 import { Exercises } from "./cms/collections/Exercises";
@@ -78,18 +79,29 @@ export default buildConfig({
     Enquiries,
     Pages,
   ],
+
   globals: [SiteSettings, Header, Footer],
+
+  email: resendAdapter({
+    defaultFromAddress: process.env.EMAIL_FROM_ADDRESS || "",
+    defaultFromName: "Kore",
+    apiKey: process.env.RESEND_API_KEY || "",
+  }),
+
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
+
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || "",
     },
   }),
+
   sharp,
+
   plugins: [
     s3Storage({
       collections: { media: true },

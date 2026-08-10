@@ -23,16 +23,19 @@ importers:
         specifier: ^1.1.9
         version: 1.1.9(react@19.2.4)
       "@payloadcms/db-postgres":
-        specifier: ^3.86.0
+        specifier: 3.86.0
+        version: 3.86.0(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))
+      "@payloadcms/email-resend":
+        specifier: 3.86.0
         version: 3.86.0(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))
       "@payloadcms/live-preview-react":
-        specifier: ^3.87.1
-        version: 3.87.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        specifier: 3.86.0
+        version: 3.86.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       "@payloadcms/next":
-        specifier: ^3.86.0
+        specifier: 3.86.0
         version: 3.86.0(@types/react@19.2.17)(graphql@16.14.2)(monaco-editor@0.56.0)(next@16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4))(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
       "@payloadcms/richtext-lexical":
-        specifier: ^3.86.0
+        specifier: 3.86.0
         version: 3.86.0(@faceless-ui/modal@3.0.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(@faceless-ui/scroll-info@2.0.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(@payloadcms/next@3.86.0(@types/react@19.2.17)(graphql@16.14.2)(monaco-editor@0.56.0)(next@16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4))(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3))(@types/react@19.2.17)(monaco-editor@0.56.0)(next@16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4))(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)(yjs@13.6.31)
       "@payloadcms/storage-s3":
         specifier: 3.86.0
@@ -53,7 +56,7 @@ importers:
         specifier: 16.2.12
         version: 16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4)
       payload:
-        specifier: ^3.86.0
+        specifier: 3.86.0
         version: 3.86.0(graphql@16.14.2)(typescript@5.9.3)
       react:
         specifier: 19.2.4
@@ -2260,6 +2263,15 @@ packages:
     peerDependencies:
       payload: 3.86.0
 
+  "@payloadcms/email-resend@3.86.0":
+    resolution:
+      {
+        integrity: sha512-hasyTbxeiHStVAAm+2pVvuT9xT/GI51UBphZm2+tMmlJXbQa8LyYPbpR+F0nx5Uam/nsXlFSuh21JQgX7ETfQw==,
+      }
+    engines: { node: ^18.20.2 || >=20.9.0 }
+    peerDependencies:
+      payload: 3.86.0
+
   "@payloadcms/graphql@3.86.0":
     resolution:
       {
@@ -2270,19 +2282,19 @@ packages:
       graphql: ^16.8.1
       payload: 3.86.0
 
-  "@payloadcms/live-preview-react@3.87.1":
+  "@payloadcms/live-preview-react@3.86.0":
     resolution:
       {
-        integrity: sha512-HYhLWIhhUTPca75NAGt6/JkvDxRj2IQAWPn3LAbT/VQ2Mov+U36VwOHsjyxBRydrCB6dO6YkhMJP0UwHYw/kLA==,
+        integrity: sha512-xsepFDuyw+0yYKUWFxAPl1xaUA6JXDU4rsPItMJJWYOYuwVy/5ZSkZAz5m/itoXbLkczDsq7gJbvnr2BnysrEw==,
       }
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.1 || ^19.1.2 || ^19.2.1
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.1 || ^19.1.2 || ^19.2.1
 
-  "@payloadcms/live-preview@3.87.1":
+  "@payloadcms/live-preview@3.86.0":
     resolution:
       {
-        integrity: sha512-9e5PF1cQ1RgRsL+ZDs1MZglPG7VEi7qcpPxBvXVBQjbEMIgxlHC+HBQAPeBb90HmKIdOQ3h7jZIAuW7XQEueBw==,
+        integrity: sha512-JjLFRCRKgKmDD+lUoXUaaovwpsoeTlwFTXOnCJfV9PMKeZodet1oVlezKNlg1U+Ygq+tI5NOAzEVRtXykfVmtg==,
       }
 
   "@payloadcms/next@3.86.0":
@@ -9991,6 +10003,10 @@ snapshots:
       - sql.js
       - sqlite3
 
+  "@payloadcms/email-resend@3.86.0(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))":
+    dependencies:
+      payload: 3.86.0(graphql@16.14.2)(typescript@5.9.3)
+
   "@payloadcms/graphql@3.86.0(graphql@16.14.2)(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(typescript@5.9.3)":
     dependencies:
       graphql: 16.14.2
@@ -10002,13 +10018,13 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  "@payloadcms/live-preview-react@3.87.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@payloadcms/live-preview-react@3.86.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
     dependencies:
-      "@payloadcms/live-preview": 3.87.1
+      "@payloadcms/live-preview": 3.86.0
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
 
-  "@payloadcms/live-preview@3.87.1": {}
+  "@payloadcms/live-preview@3.86.0": {}
 
   "@payloadcms/next@3.86.0(@types/react@19.2.17)(graphql@16.14.2)(monaco-editor@0.56.0)(next@16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4))(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)":
     dependencies:
