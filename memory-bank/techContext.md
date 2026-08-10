@@ -15,6 +15,7 @@
 - TanStack Query
 - Stripe 22.4.0
 - `@payloadcms/storage-s3` 3.86.0
+- `@payloadcms/email-resend` 3.86.0
 - Vitest 4.1.10
 
 ## Development Setup
@@ -39,8 +40,8 @@
 - **Testing:** Vitest.
 - **CI:** GitHub Actions.
 - **Git hooks:** Husky and lint-staged.
-- **Email:** Resend is configured but not yet integrated.
-- **Monitoring:** Sentry is configured but not yet integrated.
+- **Email:** Payload is configured with the Resend adapter (`@payloadcms/email-resend` via `resendAdapter` in `payload.config.ts`; `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS` documented in `.env.example`). DNS verification (`kore.work.gd`) and real delivery testing are still pending; no application email flows (e.g., purchase emails) are implemented.
+- **Monitoring:** Sentry is planned; only `SENTRY_DSN`/`SENTRY_ENABLED` env placeholders exist in `.env.example` — SDK not installed, not integrated.
 - **Analytics:** PostHog is planned.
 
 ## Technical Constraints

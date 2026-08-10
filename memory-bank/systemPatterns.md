@@ -11,12 +11,12 @@
 
 **CMS (Payload)**:
 
-- **Collections**: Fitness Content (Programmes, Phases, Days, Workouts, Exercises), Commerce (Purchases), Content (Testimonials, FAQs, Pages, NutritionGuides — planned Phase 5), Engagement (Enquiries — planned Phase 5), System (Users, Media, PrivateMedia).
-- **Globals** (planned Phase 5): `SiteSettings` (identity/contact/social), `Header` (primary nav), `Footer` (footer nav + copyright) — singleton site-chrome config, distinct from repeatable collections.
+- **Collections**: Fitness Content (Programmes, Phases, Days, Workouts, Exercises), Commerce (Purchases), Content (Testimonials, FAQs, Pages, NutritionGuides), Engagement (Enquiries), System (Users, Media, PrivateMedia).
+- **Globals**: `SiteSettings` (identity/contact/social), `Header` (primary nav), `Footer` (footer nav + copyright) — singleton site-chrome config, distinct from repeatable collections.
 - **Workflow**: Draft/Publish for Programmes/Pages (`_status: "published"` filter for public).
 - **Access Control**: Centralized in `cms/access/index.ts` (`isAdminOrCoach`, `isSelf`, `publicRead`, `isAdminOrCoachField`).
 
-**Content Management Architecture (Phase 5 — planned)**:
+**Content Management Architecture (Phase 5 — implemented)**:
 
 - **Page Builder**: `Pages.layout` becomes a Payload Blocks field, not fixed fields — coach composes pages from reusable blocks without developer involvement. Block set: `Hero`, `RichText`, `ImageWithText`, `ProgrammeGrid`, `NutritionGuideGrid`, `TestimonialGrid`, `FaqAccordion`, `CTABanner`, `ContactForm`. Grid/accordion blocks pull live data from existing collections (Programmes, NutritionGuides, Testimonials, Faqs) rather than duplicating content.
 - **Rendering chain**: All site pages flow through one shared `CmsPage` Server Component (`features/pages/components/cms-page.tsx`) which fetches the published `Pages` doc by slug and renders its blocks — the single "payload → page → render" path. The site root `/` renders the CMS "home" page (slug `home`); the `[slug]` catch-all serves every other published page and redirects `/home` → `/`. Internal links resolve via `pageHref` (`features/pages/lib/pages.ts`), which maps the `home` slug to `/`.
@@ -31,6 +31,7 @@
 - **Layers**: `ui/` (primitives), `components/` (shared), `features/` (specific).
 - **Forms**: React Hook Form + Zod v4 (client) + Server Actions (server) via `useActionState`. Shared schemas.
 - **Design System**: shadcn/ui (base-lyra), Tailwind v4, OKLCH colors, Geist/JetBrains fonts, hugeicons, dark mode.
+- **Brand System**: single source of truth in `components/brand/marks.tsx` — `KORE_BRAND` tokens, `KORE_STEM`/`KORE_CHEVRON` geometry, shared `KoreGlyphShapes`, plus `KoreSymbol` / `KoreSymbolOutline` / `KoreWordmark` / `KoreLockup` / `KoreAppIcon` / `KoreFavicon`. `components/brand/icon-svg.ts` (`createKoreIconSvg`) generates the data-URI used by `app/icon.tsx` (64px favicon) and `app/apple-icon.tsx` (180px). Consumers: `SiteHeader` (wordmark) and Payload admin (`Logo`/`Icon` components, `— Kore Admin` title suffix, admin favicon via `/icon`).
 
 **Auth & Permissions**:
 
@@ -43,7 +44,8 @@
 - **Pattern**: Isolated layers (e.g., `features/billing/`, `lib/stripe/`).
 - **Stripe**: Singleton (`lib/stripe/client.ts`, pinned API v2026-07-29), Checkout + Webhook (`checkout.session.completed` → `Purchases`). Access granted via server-side verified `Purchases` records only.
 - **Storage**: `@payloadcms/storage-s3` plugin — same adapter for Supabase (dev/demo) and Cloudflare R2 (client production); provider swap is env-var only, no custom code layer. Two configs: public `media` (S3__) + private `private-media` (PRIVATE_S3__).
-- **Planned Integrations**: Resend (email), Sentry (monitoring), PostHog (analytics).
+- **Email**: `@payloadcms/email-resend` — `resendAdapter` configured in `payload.config.ts` (from name "Kore"; from address/API key from env). Configuration-only right now: `kore.work.gd` DNS verification and real delivery testing are pending, and no application email flows exist (no `sendEmail` calls; purchases send nothing).
+- **Planned Integrations**: Sentry (monitoring), PostHog (analytics) — not yet integrated (only env placeholders exist for Sentry).
 
 **Media**: Two Payload upload collections, both via the single S3-compatible `@payloadcms/storage-s3` plugin (not a custom abstraction — Supabase Storage and Cloudflare R2 both expose S3-compatible endpoints, so provider swap is env-config only):
 
