@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   },
   description:
     "Transform your fitness journey with expert coaching, custom programmes, and proven results.",
+  // icon.tsx and apple-icon.tsx are picked up automatically by Next.js —
+  // no icons array needed here unless you want to override the defaults.
 };
 
 export default function RootLayout({

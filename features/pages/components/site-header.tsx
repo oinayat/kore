@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { KORE_BRAND, KoreWordmark } from "@/components/brand/marks";
 import { getHeader } from "@/features/pages/lib/globals";
 import { pageHref } from "@/features/pages/lib/pages";
 
@@ -14,8 +15,20 @@ export default async function SiteHeader() {
   return (
     <header className="border-b border-border">
       <div className="container mx-auto flex items-center justify-between px-4 py-4">
-        <Link href="/" className="text-xl font-bold tracking-tight">
+        {/* <Link href="/" className="text-xl font-bold tracking-tight">
           Kore
+        </Link> */}
+        <Link
+          href="/"
+          aria-label="Kore home"
+          className="inline-flex items-center"
+        >
+          <KoreWordmark
+            className="h-8 w-auto"
+            fill={KORE_BRAND.ink}
+            stem={KORE_BRAND.volt.primary}
+            accent={KORE_BRAND.ink}
+          />
         </Link>
         <nav className="flex items-center gap-6">
           {items.map((item, index) => {
