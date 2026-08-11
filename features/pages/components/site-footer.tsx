@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   FacebookLogoIcon,
   InstagramLogoIcon,
@@ -7,7 +8,6 @@ import {
   XLogoIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react/ssr";
-import Link from "next/link";
 
 import { KORE_BRAND, KoreWordmark } from "@/components/brand/marks";
 import { getFooterData } from "@/features/pages/lib/globals";
@@ -48,15 +48,26 @@ export default async function SiteFooter() {
     socialLinks,
   } = await getFooterData();
 
+  const showProgrammes = showProgrammesColumn && latestProgrammes.length > 0;
+  const showExplore = exploreLinks.length > 0;
+
+  const columnCount =
+    1 + // brand — always present
+    (showProgrammes ? 1 : 0) +
+    1 + // Get Started — always present, hardcoded
+    (showExplore ? 1 : 0);
+
+  const gridClass: Record<number, string> = {
+    2: "lg:grid-cols-[1.4fr_1fr]",
+    3: "lg:grid-cols-[1.4fr_1fr_1fr]",
+    4: "lg:grid-cols-[1.4fr_1fr_1fr_1fr]",
+  };
+
   return (
     <footer className="border-t border-border bg-surface">
       <div className="container mx-auto py-16 md:py-20">
         <div
-          className={`grid gap-12 ${
-            showProgrammesColumn
-              ? "lg:grid-cols-[1.4fr_1fr_1fr]"
-              : "lg:grid-cols-[1.4fr_1fr]"
-          }`}
+          className={`grid gap-12 ${gridClass[columnCount] ?? gridClass[4]}`}
         >
           {/* Brand column */}
           <div className="max-w-sm">
@@ -99,7 +110,7 @@ export default async function SiteFooter() {
           </div>
 
           {/* Programmes column — live */}
-          {showProgrammesColumn && latestProgrammes.length > 0 && (
+          {showProgrammes && (
             <div>
               <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
                 {programmesColumnTitle}
@@ -119,8 +130,41 @@ export default async function SiteFooter() {
             </div>
           )}
 
+          {/* Get Started column — hardcoded, always functional */}
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+              Get Started
+            </h4>
+            <ul className="mt-5 space-y-3">
+              <li>
+                <Link
+                  href="/programmes"
+                  className="text-sm text-muted-foreground transition-colors hover:text-volt"
+                >
+                  Browse Programmes
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/signup"
+                  className="text-sm text-muted-foreground transition-colors hover:text-volt"
+                >
+                  Create Account
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/login"
+                  className="text-sm text-muted-foreground transition-colors hover:text-volt"
+                >
+                  Sign In
+                </Link>
+              </li>
+            </ul>
+          </div>
+
           {/* Explore column — manual links */}
-          {exploreLinks.length > 0 && (
+          {showExplore && (
             <div>
               <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
                 {exploreColumnTitle}

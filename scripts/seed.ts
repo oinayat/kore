@@ -45,7 +45,15 @@ async function resetAll(payload: Payload) {
   await payload.updateGlobal({ slug: "header", data: { navItems: [] } });
   await payload.updateGlobal({
     slug: "footer",
-    data: { navItems: [], socialLinks: [], copyrightText: undefined },
+    data: {
+      bio: undefined,
+      navItems: [],
+      copyrightText: undefined,
+      showProgrammesColumn: true,
+      programmesColumnTitle: "Programmes",
+      programmesLimit: 5,
+      exploreColumnTitle: "Explore",
+    },
   });
 
   const collections = [
@@ -371,6 +379,52 @@ async function seed() {
     },
   });
 
+  const privacyPage = await payload.create({
+    collection: "pages",
+    data: {
+      title: "Privacy Policy",
+      slug: "privacy-policy",
+      _status: "published",
+      layout: [
+        {
+          blockType: "hero",
+          heading: "Privacy Policy",
+          subtitle: `Last updated ${new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long" })}`,
+        },
+        {
+          blockType: "richText",
+          content: richText([
+            "This is placeholder privacy policy content for demo purposes.",
+            "Replace with your actual privacy policy before going live — covering what data is collected, how it's used, and user rights under applicable law (e.g. GDPR).",
+          ]),
+        },
+      ],
+    },
+  });
+
+  const termsPage = await payload.create({
+    collection: "pages",
+    data: {
+      title: "Terms of Service",
+      slug: "terms-of-service",
+      _status: "published",
+      layout: [
+        {
+          blockType: "hero",
+          heading: "Terms of Service",
+          subtitle: `Last updated ${new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long" })}`,
+        },
+        {
+          blockType: "richText",
+          content: richText([
+            "This is placeholder terms of service content for demo purposes.",
+            "Replace with actual terms covering programme purchases, refund policy, and platform usage before going live.",
+          ]),
+        },
+      ],
+    },
+  });
+
   const homePage = await payload.create({
     collection: "pages",
     data: {
@@ -480,6 +534,11 @@ async function seed() {
   await payload.updateGlobal({
     slug: "footer",
     data: {
+      bio: "Structured programmes, honest coaching, and a system built to get you stronger — one phase at a time.",
+      showProgrammesColumn: true,
+      programmesColumnTitle: "Programmes",
+      programmesLimit: 5,
+      exploreColumnTitle: "Explore",
       navItems: [
         {
           label: "About",
@@ -488,17 +547,31 @@ async function seed() {
           openInNewTab: false,
         },
         {
+          label: "Nutrition",
+          type: "internal",
+          page: nutritionPage.id,
+          openInNewTab: false,
+        },
+        {
           label: "Contact",
           type: "internal",
           page: contactPage.id,
           openInNewTab: false,
         },
+        {
+          label: "Privacy Policy",
+          type: "internal",
+          page: privacyPage.id,
+          openInNewTab: false,
+        },
+        {
+          label: "Terms of Service",
+          type: "internal",
+          page: termsPage.id,
+          openInNewTab: false,
+        },
       ],
       copyrightText: `© ${new Date().getFullYear()} Kore. All rights reserved.`,
-      socialLinks: [
-        { platform: "instagram", url: "https://instagram.com/kore" },
-        { platform: "youtube", url: "https://youtube.com/@kore" },
-      ],
     },
   });
 
