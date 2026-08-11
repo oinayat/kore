@@ -18,19 +18,19 @@
  * Run with: pnpm seed
  */
 
-import { getPayload, type Payload } from "payload";
 import config from "@payload-config";
+import { getPayload, type Payload } from "payload";
 
-import { richText } from "./seed/lib/rich-text";
-import { createMediaImage } from "./seed/lib/media";
-import { usersData, SEED_PASSWORD } from "./seed/data/users";
+import { enquiriesData } from "./seed/data/enquiries";
 import { exercisesData } from "./seed/data/exercises";
-import { workoutsData } from "./seed/data/workouts";
-import { programmesData } from "./seed/data/programmes";
-import { testimonialsData } from "./seed/data/testimonials";
 import { faqsData } from "./seed/data/faqs";
 import { nutritionGuidesData } from "./seed/data/nutrition-guides";
-import { enquiriesData } from "./seed/data/enquiries";
+import { programmesData } from "./seed/data/programmes";
+import { testimonialsData } from "./seed/data/testimonials";
+import { SEED_PASSWORD, usersData } from "./seed/data/users";
+import { workoutsData } from "./seed/data/workouts";
+import { createMediaImage } from "./seed/lib/media";
+import { richText } from "./seed/lib/rich-text";
 
 if (process.env.NODE_ENV === "production") {
   throw new Error(
@@ -425,7 +425,8 @@ async function seed() {
     },
   });
 
-  const homePage = await payload.create({
+  // const homePage =
+  await payload.create({
     collection: "pages",
     data: {
       title: "Home",
@@ -497,18 +498,8 @@ async function seed() {
     slug: "header",
     data: {
       navItems: [
-        {
-          label: "Home",
-          type: "internal",
-          page: homePage.id,
-          openInNewTab: false,
-        },
-        {
-          label: "Programmes",
-          type: "external",
-          url: "/programmes",
-          openInNewTab: false,
-        },
+        // Programmes is a hardcoded app route — not seeded here
+        // CMS content pages only:
         {
           label: "Nutrition",
           type: "internal",
