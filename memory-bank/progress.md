@@ -3,10 +3,10 @@
 ## Current Status
 
 **Phase 5 — Content Architecture & Site Management:** Complete
-**Admin, Seed & Branding queue:** 3/4 done (Preview ✅, branding ✅, Email/Resend config ✅ — delivery untested) — Unsplash/Pexels seed images remaining
+**Admin, Seed & Branding queue:** 3/4 done (Preview ✅, branding ✅, Email/Resend ✅ — DNS verified, real delivery confirmed) — Unsplash/Pexels seed images remaining
 **Phase 4 — Infrastructure & Polish (Phase 4B):** After seed-image task
 
-Phases 1–3 and Phase 5 are complete with validation green (lint, type-check, tests, build). All queued admin/seed/branding tasks are done except Unsplash/Pexels seed images; the Email/Resend item is complete at the configuration level only (delivery pending).
+Phases 1–3 and Phase 5 are complete with validation green (lint, type-check, tests, build). All queued admin/seed/branding tasks are done except Unsplash/Pexels seed images; the Email/Resend item is complete (DNS verified, real delivery confirmed) with application email flows still to implement.
 
 ### Completed
 
@@ -23,7 +23,7 @@ Phases 1–3 and Phase 5 are complete with validation green (lint, type-check, t
 - NutritionGuides collection and page-builder block.
 - Enquiries collection and ContactForm block/server action.
 - KORE brand system: centralized marks in `components/brand/marks.tsx` (tokens, shared glyph geometry, symbol, wordmark, lockup, app icon, favicon) + `components/brand/icon-svg.ts`; Next.js `app/icon.tsx` + `app/apple-icon.tsx`; `SiteHeader` wordmark; minimal Payload admin branding — custom `Logo`/`Icon` components (`cms/admin/components/`), "— Kore Admin" title suffix, admin favicon via `/icon`.
-- Email/Resend configuration: `@payloadcms/email-resend` installed; `resendAdapter` wired into `payload.config.ts` (from name "Kore", env-driven from address/API key); `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS` documented in `.env.example`. **Configuration only** — DNS verification, real delivery testing, and app email flows remain (see below).
+- Email/Resend verified & working: `@payloadcms/email-resend` installed; `resendAdapter` wired into `payload.config.ts` (from name "Kore", env-driven from address/API key); `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS` documented in `.env.example` and working. DNS/domain verification for `kore.work.gd` is complete and real delivery was confirmed via the Payload admin password-reset flow (Payload → Resend → real inbox). **Application email flows are NOT implemented yet** — no `sendEmail` calls; purchases send no custom purchase/confirmation emails.
 - Payload Live Preview: `livePreview` config (pages), `RefreshRouteOnSave` in app layout, `CmsPage` draft-aware reads.
 - Field descriptions/grouping across content collections for coach usability.
 - Isolated application theme so app Tailwind/dark-mode CSS no longer bleeds into Payload admin.
@@ -36,16 +36,16 @@ Phases 1–3 and Phase 5 are complete with validation green (lint, type-check, t
 
 - [ ] Unsplash/Pexels images for seed data — remote URL strategy (no local uploads; currently in-memory solid-colour PNGs via sharp in `scripts/seed/lib/media.ts`).
 
-## Remaining — Email / Resend (configuration done, delivery pending)
+## Remaining — Email / Resend (adapter verified; application flows to implement)
 
-- [ ] Finish DNS verification for `kore.work.gd` (Resend) — incomplete.
-- [ ] Successfully test real email delivery — none done yet.
-- [ ] Implement application email flows — purchases currently send no emails; there are zero `sendEmail` calls in app code.
+- [x] DNS verification for `kore.work.gd` (Resend) — complete.
+- [x] Real email delivery test — done (verified via the Payload admin password-reset flow; Payload → Resend → real inbox).
+- [ ] Implement application email flows — purchases currently send no custom purchase/confirmation emails; there are zero `sendEmail` calls in app code. (Do not consider purchase emails implemented.)
 
 ## Phase 4B — Next (after seed-image task)
 
 - [ ] Sentry integration.
-- [ ] Resend email follow-through: DNS verification (`kore.work.gd`), real delivery test, application email flows (e.g., purchase emails).
+- [ ] Implement application email flows via Resend (e.g., custom purchase/confirmation emails) — DNS verification and real delivery are done; app flows are not implemented yet.
 - [ ] Loading, error, and empty states.
 - [ ] Responsive polish.
 - [ ] Update README.md.
@@ -55,7 +55,7 @@ Phases 1–3 and Phase 5 are complete with validation green (lint, type-check, t
 ## Known Issues
 
 - README is still boilerplate.
-- Email delivery unverified: `kore.work.gd` DNS verification pending, no real delivery test, purchases send no emails (Payload/Resend adapter is configured only).
+- Resend is verified & working (DNS verified for `kore.work.gd`, real delivery confirmed via Payload admin password-reset flow). Custom application email flows are not implemented: purchases send no custom purchase/confirmation emails (Payload/Resend adapter is configured and functional).
 - Private video delivery (purchase-gated signed URLs for `private-media`) is not yet implemented.
 - No custom admin dashboard welcome view (deliberate decision — see Active Context).
 - Preview and production share the same Neon database (accepted for demo stage).
@@ -69,4 +69,4 @@ Phases 1–3 and Phase 5 are complete with validation green (lint, type-check, t
 - Signup must force `role: "customer"`.
 - Runtime Purchases are created through the Stripe webhook. Direct Purchase insertion is permitted only in the guarded demo seed script.
 - Public `media` and purchase-gated `private-media` remain separate collections.
-- Any future email flow must go through Payload's configured email adapter; do not mark email features complete until DNS verification and a real delivery test pass.
+- Any future email flow must go through Payload's configured email adapter. The adapter itself is verified (DNS + real delivery confirmed); application email flows (e.g., purchase/confirmation emails) are NOT complete and must not be marked done until implemented and tested.

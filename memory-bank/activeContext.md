@@ -2,21 +2,21 @@
 
 ## Current Focus
 
-Phase 5 complete. Admin/seed/branding queue: **branding ✅ done, Preview ✅ done, Email/Resend config ✅ done (delivery untested)**, **Unsplash/Pexels seed images ❌ remaining**. Then Phase 4B.
+Phase 5 complete. Admin/seed/branding queue: **branding ✅ done, Preview ✅ done, Email/Resend ✅ done (DNS verified, real delivery confirmed)**, **Unsplash/Pexels seed images ❌ remaining**. Then Phase 4B.
 
 ### Next — Unsplash/Pexels Seed Images (only remaining queued task)
 
 Decide remote URL storage for seed imagery (prefer remote URLs over local uploads; placeholders currently generated in-memory via sharp in `scripts/seed/lib/media.ts` — solid-colour PNGs).
 
-### Email / Resend — configuration done, delivery pending
+### Email / Resend — verified & working (application email flows not implemented)
 
-`@payloadcms/email-resend` is installed and Payload is configured with the Resend adapter (`payload.config.ts` → `email: resendAdapter(...)`, from name "Kore"); `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS` are documented in `.env.example`. **Still pending**: DNS verification for the `kore.work.gd` domain, real delivery testing, and any application email flows — there are zero `sendEmail` calls and purchases send no emails.
+`@payloadcms/email-resend` is installed and Payload is configured with the Resend adapter (`payload.config.ts` → `email: resendAdapter(...)`, from name "Kore"); `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS` are documented in `.env.example` and working. Resend is **fully verified**: DNS/domain verification for `kore.work.gd` is complete, and real email delivery has been tested successfully through the existing Payload admin password-reset flow — Payload → Resend → real inbox delivery is confirmed. **Custom application email flows are NOT implemented yet**: there are zero `sendEmail` calls in app code and purchases send no custom purchase/confirmation emails.
 
 ### After — Phase 4B (Infrastructure & Polish)
 
 1. Signed-URL delivery for private videos (recurring Active Issue) — purchase-gated streaming for `private-media`.
 2. Sentry integration.
-3. Resend email follow-through: finish DNS verification (`kore.work.gd`), verify real delivery, then implement application email flows (e.g., purchase emails).
+3. Implement application email flows via Resend (e.g., custom purchase/confirmation emails) — DNS verification and real delivery are done; app flows are not implemented yet.
 4. Loading, error, and empty states.
 5. Responsive polish.
 6. Update README.md (remove boilerplate).
@@ -27,7 +27,7 @@ Optional Phase 5 follow-up: manual admin walkthrough (Globals, Pages builder, co
 
 - Rebranded the product to **Kore** across the working tree (visible branding + internal naming: package name, example DB name, seed emails/social URLs, admin logo). The prior working title is no longer referenced anywhere in the codebase; Git history is intentionally preserved and left untouched — all changes apply only from this commit forward.
 - **Branding done**: centralized KORE brand system — `components/brand/marks.tsx` (tokens/geometry/marks, single source of truth) + `components/brand/icon-svg.ts`; Next.js `app/icon.tsx` / `app/apple-icon.tsx`; `SiteHeader` wordmark; minimal Payload admin branding (custom `Logo`/`Icon` under `cms/admin/components/`, `— Kore Admin` title suffix, admin favicon via `/icon`). Deliberately **not** building a custom admin dashboard welcome view.
-- **Email configured at the Payload layer only**: `@payloadcms/email-resend` + `resendAdapter` in `payload.config.ts`, env vars prepared in `.env.example`. Delivery is blocked on DNS verification (`kore.work.gd`) and is untested; application email flows (e.g., purchase receipts) are deliberately not implemented yet.
+- **Email verified & working at the Payload/Resend layer**: `@payloadcms/email-resend` + `resendAdapter` in `payload.config.ts`, env vars in `.env.example`. DNS verification for `kore.work.gd` is complete and real delivery was confirmed via the Payload admin password-reset flow (Payload → Resend → real inbox). Custom application email flows (e.g., purchase receipts) are deliberately not implemented yet — purchases still send no emails.
 - **Payload Live Preview done**: `admin.livePreview` in `payload.config.ts` (pages collection, home→`/` mapping), `RefreshRouteOnSave` wired into `app/(app)/layout.tsx`, `CmsPage` reads with `draft: true`.
 - Phase 5 must be completed before returning to Phase 4B infrastructure work.
 - `NutritionGuides` is public content and is not purchase-gated.

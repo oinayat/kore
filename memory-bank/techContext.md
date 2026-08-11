@@ -40,7 +40,7 @@
 - **Testing:** Vitest.
 - **CI:** GitHub Actions.
 - **Git hooks:** Husky and lint-staged.
-- **Email:** Payload is configured with the Resend adapter (`@payloadcms/email-resend` via `resendAdapter` in `payload.config.ts`; `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS` documented in `.env.example`). DNS verification (`kore.work.gd`) and real delivery testing are still pending; no application email flows (e.g., purchase emails) are implemented.
+- **Email:** Payload is configured with the Resend adapter (`@payloadcms/email-resend` via `resendAdapter` in `payload.config.ts`; `RESEND_API_KEY` + `EMAIL_FROM_ADDRESS` documented in `.env.example` and working). Resend is **verified**: DNS/domain verification for `kore.work.gd` is complete and real delivery was confirmed via the Payload admin password-reset flow (Payload → Resend → real inbox). No application email flows (e.g., purchase/confirmation emails) are implemented yet — purchases still send no emails.
 - **Monitoring:** Sentry is planned; only `SENTRY_DSN`/`SENTRY_ENABLED` env placeholders exist in `.env.example` — SDK not installed, not integrated.
 - **Analytics:** PostHog is planned.
 

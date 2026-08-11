@@ -44,7 +44,7 @@
 - **Pattern**: Isolated layers (e.g., `features/billing/`, `lib/stripe/`).
 - **Stripe**: Singleton (`lib/stripe/client.ts`, pinned API v2026-07-29), Checkout + Webhook (`checkout.session.completed` → `Purchases`). Access granted via server-side verified `Purchases` records only.
 - **Storage**: `@payloadcms/storage-s3` plugin — same adapter for Supabase (dev/demo) and Cloudflare R2 (client production); provider swap is env-var only, no custom code layer. Two configs: public `media` (S3__) + private `private-media` (PRIVATE_S3__).
-- **Email**: `@payloadcms/email-resend` — `resendAdapter` configured in `payload.config.ts` (from name "Kore"; from address/API key from env). Configuration-only right now: `kore.work.gd` DNS verification and real delivery testing are pending, and no application email flows exist (no `sendEmail` calls; purchases send nothing).
+- **Email**: `@payloadcms/email-resend` — `resendAdapter` configured in `payload.config.ts` (from name "Kore"; from address/API key from env). **Verified & working**: `kore.work.gd` DNS verification is complete and real delivery was confirmed via the Payload admin password-reset flow (Payload → Resend → real inbox). No application email flows exist yet (no `sendEmail` calls; purchases send no custom purchase/confirmation emails).
 - **Planned Integrations**: Sentry (monitoring), PostHog (analytics) — not yet integrated (only env placeholders exist for Sentry).
 
 **Media**: Two Payload upload collections, both via the single S3-compatible `@payloadcms/storage-s3` plugin (not a custom abstraction — Supabase Storage and Cloudflare R2 both expose S3-compatible endpoints, so provider swap is env-config only):
