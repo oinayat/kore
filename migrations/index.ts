@@ -4,6 +4,8 @@ import * as migration_20260808_022811_add_page_blocks from "./20260808_022811_ad
 import * as migration_20260808_035913 from "./20260808_035913";
 import * as migration_20260808_085406 from "./20260808_085406";
 import * as migration_20260808_093232 from "./20260808_093232";
+import * as migration_20260811_160320 from "./20260811_160320";
+import * as migration_20260811_164749 from "./20260811_164749";
 
 export const migrations = [
   {
@@ -35,5 +37,15 @@ export const migrations = [
     up: migration_20260808_093232.up,
     down: migration_20260808_093232.down,
     name: "20260808_093232",
+  },
+  {
+    up: migration_20260811_160320.up,
+    down: migration_20260811_160320.down,
+    name: "20260811_160320",
+  },
+  {
+    up: migration_20260811_164749.up,
+    down: migration_20260811_164749.down,
+    name: "20260811_164749",
   },
 ];

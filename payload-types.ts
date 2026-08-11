@@ -1474,13 +1474,27 @@ export interface Header {
   createdAt?: string | null;
 }
 /**
- * Footer navigation, copyright, and social links.
+ * Footer content, navigation, and column settings.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer".
  */
 export interface Footer {
   id: number;
+  /**
+   * Short description shown in the footer brand column (1–2 sentences).
+   */
+  bio?: string | null;
+  /**
+   * Show a live list of published programmes.
+   */
+  showProgrammesColumn?: boolean | null;
+  programmesColumnTitle?: string | null;
+  /**
+   * Maximum number of programmes to list (newest first).
+   */
+  programmesLimit?: number | null;
+  exploreColumnTitle?: string | null;
   navItems?:
     | {
         /**
@@ -1507,23 +1521,6 @@ export interface Footer {
    * Copyright line shown at the bottom of the footer.
    */
   copyrightText?: string | null;
-  socialLinks?:
-    | {
-        platform:
-          | "instagram"
-          | "facebook"
-          | "x"
-          | "youtube"
-          | "tiktok"
-          | "linkedin"
-          | "other";
-        /**
-         * Full URL, e.g. https://instagram.com/yourcoach
-         */
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1572,6 +1569,11 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  bio?: T;
+  showProgrammesColumn?: T;
+  programmesColumnTitle?: T;
+  programmesLimit?: T;
+  exploreColumnTitle?: T;
   navItems?:
     | T
     | {
@@ -1583,13 +1585,6 @@ export interface FooterSelect<T extends boolean = true> {
         id?: T;
       };
   copyrightText?: T;
-  socialLinks?:
-    | T
-    | {
-        platform?: T;
-        url?: T;
-        id?: T;
-      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

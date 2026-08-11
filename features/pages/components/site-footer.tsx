@@ -1,7 +1,30 @@
+import {
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  LinkedinLogoIcon,
+  LinkIcon,
+  TiktokLogoIcon,
+  XLogoIcon,
+  YoutubeLogoIcon,
+} from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
-import { getFooter } from "@/features/pages/lib/globals";
+import { KORE_BRAND, KoreWordmark } from "@/components/brand/marks";
+import { getFooterData } from "@/features/pages/lib/globals";
 import { pageHref } from "@/features/pages/lib/pages";
+
+const SOCIAL_ICONS: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
+  instagram: InstagramLogoIcon,
+  facebook: FacebookLogoIcon,
+  x: XLogoIcon,
+  youtube: YoutubeLogoIcon,
+  tiktok: TiktokLogoIcon,
+  linkedin: LinkedinLogoIcon,
+  other: LinkIcon,
+};
 
 const SOCIAL_LABELS: Record<string, string> = {
   instagram: "Instagram",
@@ -13,63 +36,130 @@ const SOCIAL_LABELS: Record<string, string> = {
   other: "Website",
 };
 
-/**
- * Site footer rendered from the `footer` Global — nav items, social links,
- * and copyright text are managed by the coach in the admin panel.
- */
 export default async function SiteFooter() {
-  const footer = await getFooter();
-  const items = footer.navItems ?? [];
-  const socials = footer.socialLinks ?? [];
+  const {
+    bio,
+    copyrightText,
+    programmesColumnTitle,
+    showProgrammesColumn,
+    latestProgrammes,
+    exploreColumnTitle,
+    exploreLinks,
+    socialLinks,
+  } = await getFooterData();
 
   return (
-    <footer className="border-t border-border py-8">
-      <div className="container mx-auto flex flex-col items-center gap-4 px-4 text-center">
-        {items.length > 0 && (
-          <nav className="flex flex-wrap items-center justify-center gap-6">
-            {items.map((item, index) => {
-              const href =
-                item.type === "external"
-                  ? (item.url ?? "#")
-                  : typeof item.page === "object" && item.page
-                    ? pageHref(item.page.slug)
-                    : "#";
+    <footer className="border-t border-border bg-surface">
+      <div className="container mx-auto py-16 md:py-20">
+        <div
+          className={`grid gap-12 ${
+            showProgrammesColumn
+              ? "lg:grid-cols-[1.4fr_1fr_1fr]"
+              : "lg:grid-cols-[1.4fr_1fr]"
+          }`}
+        >
+          {/* Brand column */}
+          <div className="max-w-sm">
+            <Link href="/" aria-label="Home" className="inline-flex">
+              <KoreWordmark
+                className="h-7 w-auto"
+                fill={KORE_BRAND.paper}
+                stem={KORE_BRAND.volt.primary}
+                accent={KORE_BRAND.paper}
+              />
+            </Link>
 
-              return (
-                <Link
-                  key={item.id ?? index}
-                  href={href}
-                  target={item.openInNewTab ? "_blank" : undefined}
-                  rel={item.openInNewTab ? "noopener noreferrer" : undefined}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        )}
+            {bio && (
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                {bio}
+              </p>
+            )}
 
-        {socials.length > 0 && (
-          <div className="flex items-center justify-center gap-4">
-            {socials.map((social, index) => (
-              <a
-                key={social.id ?? index}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {SOCIAL_LABELS[social.platform] ?? social.platform}
-              </a>
-            ))}
+            {socialLinks.length > 0 && (
+              <div className="mt-6 flex gap-3">
+                {socialLinks.map((social, index) => {
+                  const Icon = SOCIAL_ICONS[social.platform] ?? LinkIcon;
+                  return (
+                    <a
+                      key={social.id ?? index}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={
+                        SOCIAL_LABELS[social.platform] ?? social.platform
+                      }
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-volt/50 hover:text-volt"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
-        )}
 
-        <p className="text-sm text-muted-foreground">
-          {footer.copyrightText ??
-            `© ${new Date().getFullYear()} Kore. All rights reserved.`}
-        </p>
+          {/* Programmes column — live */}
+          {showProgrammesColumn && latestProgrammes.length > 0 && (
+            <div>
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+                {programmesColumnTitle}
+              </h4>
+              <ul className="mt-5 space-y-3">
+                {latestProgrammes.map((programme) => (
+                  <li key={programme.id}>
+                    <Link
+                      href={`/programmes/${programme.slug}`}
+                      className="text-sm text-muted-foreground transition-colors hover:text-volt"
+                    >
+                      {programme.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Explore column — manual links */}
+          {exploreLinks.length > 0 && (
+            <div>
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+                {exploreColumnTitle}
+              </h4>
+              <ul className="mt-5 space-y-3">
+                {exploreLinks.map((item, index) => {
+                  const href =
+                    item.type === "external"
+                      ? (item.url ?? "#")
+                      : typeof item.page === "object" && item.page
+                        ? pageHref(item.page.slug)
+                        : "#";
+
+                  return (
+                    <li key={item.id ?? index}>
+                      <Link
+                        href={href}
+                        target={item.openInNewTab ? "_blank" : undefined}
+                        rel={
+                          item.openInNewTab ? "noopener noreferrer" : undefined
+                        }
+                        className="text-sm text-muted-foreground transition-colors hover:text-volt"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-7 sm:flex-row">
+          <p className="text-xs text-muted-foreground">
+            {copyrightText ??
+              `© ${new Date().getFullYear()} Kore. All rights reserved.`}
+          </p>
+        </div>
       </div>
     </footer>
   );
