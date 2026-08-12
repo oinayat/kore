@@ -1,6 +1,4 @@
-import Link from "next/link";
-
-import { buttonVariants } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import type { CTABannerBlock } from "@/payload-types";
 
 import { resolveHref } from "../../lib/pages";
@@ -24,9 +22,9 @@ export default async function CTABanner({ block }: CTABannerProps) {
         )}
         {href && block.link?.label && (
           <div className="mt-8">
-            <Link href={href} className={buttonVariants({ size: "lg" })}>
+            <ButtonLink href={href} size="lg">
               {block.link.label}
-            </Link>
+            </ButtonLink>
           </div>
         )}
       </div>

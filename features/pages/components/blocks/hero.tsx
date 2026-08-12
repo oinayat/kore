@@ -1,6 +1,4 @@
-import Link from "next/link";
-
-import { buttonVariants } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { cn } from "@/lib/utils";
 import type { HeroBlock } from "@/payload-types";
 
@@ -42,11 +40,12 @@ export default async function Hero({ block }: HeroProps) {
             {block.subtitle}
           </p>
         )}
+
         {href && block.link?.label && (
           <div className="mt-10 flex justify-center">
-            <Link href={href} className={buttonVariants({ size: "lg" })}>
+            <ButtonLink href={href} size="lg">
               {block.link.label}
-            </Link>
+            </ButtonLink>
           </div>
         )}
       </div>
