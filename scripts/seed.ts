@@ -435,7 +435,7 @@ async function seed() {
           blockType: "hero",
           heading: "Train With Purpose. Live With Confidence.",
           subtitle:
-            "Expert-led fitness programmes built to fit your life, not the other way around.",
+            "Kore designed for those who refuse to settle. Custom training, precision nutrition, and unwavering support to unlock your true potential.",
           backgroundImage: heroImage.id,
           link: {
             label: "Get In Touch",

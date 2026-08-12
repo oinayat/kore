@@ -9,7 +9,7 @@ type HeroVisualProps = {
 export function HeroVisual({ src, alt }: HeroVisualProps) {
   return (
     <div className="relative">
-      <Card className="relative overflow-hidden">
+      <Card className="relative overflow-hidden pb-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} className="aspect-4/5 w-full object-cover" />
 

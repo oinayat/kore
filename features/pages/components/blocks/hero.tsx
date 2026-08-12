@@ -47,7 +47,7 @@ export default async function Hero({ block }: HeroProps) {
             <Reveal>
               <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-foreground/80 backdrop-blur">
                 <span
-                  className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary"
+                  className="size-1.5 animate-pulse rounded-full bg-primary"
                   aria-hidden="true"
                 />
                 <span>Built for better results</span>
@@ -55,7 +55,7 @@ export default async function Hero({ block }: HeroProps) {
             </Reveal>
 
             <Reveal delay={90}>
-              <h1 className="mt-7 text-[clamp(2.9rem,7.2vw,5.6rem)] font-black uppercase leading-[0.92] tracking-[-0.02em]">
+              <h1 className="mt-7 max-w-3xl text-[clamp(2.9rem,7.2vw,5.6rem)] font-black uppercase leading-[0.92] tracking-[-0.02em]">
                 {block.heading}
               </h1>
             </Reveal>
@@ -70,12 +70,7 @@ export default async function Hero({ block }: HeroProps) {
 
             {href && block.link?.label && (
               <Reveal delay={270}>
-                <div
-                  className={cn(
-                    "mt-9 flex",
-                    media?.url ? "justify-start" : "justify-center",
-                  )}
-                >
+                <div className="mt-9 flex justify-start">
                   <ButtonLink href={href} size="lg">
                     {block.link.label}
                   </ButtonLink>
