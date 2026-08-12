@@ -4,10 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ------------------------------------------------------------------ */
-/* THEME TOKENS                                                       */
-/* ------------------------------------------------------------------ */
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -83,33 +79,7 @@
   --color-chart-5: var(--chart-5);
 }
 
-/* ------------------------------------------------------------------ */
-/* MOTION                                                             */
-/* ------------------------------------------------------------------ */
-
-@keyframes kore-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* LIGHT THEME                                                        */
-/*                                                                      */
-/* next-themes adds either "light" or "dark" to <html>.                */
-/* Light is the base theme; .dark overrides it.                       */
-/*                                                                      */
-/* All tokens remain scoped to [data-app] so Payload admin is safe.    */
-/* ------------------------------------------------------------------ */
-
-[data-app] {
-  color-scheme: light;
-
+:root {
   /* Brand */
   --volt: oklch(85.7% 0.2337 128.16);
   --volt-dim: oklch(55.3% 0.178 128.16);
@@ -167,16 +137,7 @@
   --sidebar-ring: oklch(55.3% 0.178 128.16);
 }
 
-/* ------------------------------------------------------------------ */
-/* DARK THEME                                                         */
-/*                                                                      */
-/* next-themes adds .dark to <html>.                                   */
-/* This selector is intentionally scoped to [data-app].                */
-/* ------------------------------------------------------------------ */
-
-[data-app].dark {
-  color-scheme: dark;
-
+.dark {
   /* Brand */
   --volt: oklch(85.7% 0.2337 128.16);
   --volt-dim: oklch(73.2% 0.2105 128.16);
@@ -234,58 +195,56 @@
   --sidebar-ring: oklch(85.7% 0.2337 128.16);
 }
 
-/* ------------------------------------------------------------------ */
-/* BASE                                                               */
-/*                                                                      */
-/* Scoped to [data-app] so Payload admin styles are not modified.      */
-/* ------------------------------------------------------------------ */
+@keyframes kore-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
 
 @layer base {
-  [data-app] *,
-  [data-app] ::before,
-  [data-app] ::after {
+  *,
+  ::before,
+  ::after {
     @apply border-border outline-ring/50;
   }
 
-  [data-app] {
+  html {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /*
-   * data-app is on <html>, so body is a descendant.
-   * This keeps the application background scoped correctly.
-   */
-  [data-app] body {
+  body {
     @apply bg-background text-foreground font-sans;
   }
 
-  [data-app] h1,
-  [data-app] h2,
-  [data-app] h3,
-  [data-app] h4,
-  [data-app] h5,
-  [data-app] h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
     @apply tracking-tight;
   }
 
-  [data-app] button:not(:disabled),
-  [data-app] [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
 
-  [data-app] ::selection {
+  ::selection {
     background-color: oklch(85.7% 0.2337 128.16 / 25%);
     color: oklch(95.8% 0.006 109.7);
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* KORE UTILITIES                                                     */
-/* ------------------------------------------------------------------ */
 @utility text-volt-gradient {
   background: linear-gradient(
     135deg,

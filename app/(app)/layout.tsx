@@ -6,6 +6,7 @@ import SiteHeader from "@/features/pages/components/site-header";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -44,29 +45,25 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn(
-        "h-full",
-        geistSans.variable,
-        geistMono.variable,
-        jetbrainsMono.variable,
-      )}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={cn(
+          "min-h-screen bg-background font-geist-sans antialiased",
+          geistSans.variable,
+          geistMono.variable,
+          jetbrainsMono.variable,
+        )}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <div data-app className="flex min-h-full flex-1 flex-col">
-            <RefreshRouteOnSave />
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-          </div>
+          <RefreshRouteOnSave />
+          <SiteHeader />
+          {children}
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>
