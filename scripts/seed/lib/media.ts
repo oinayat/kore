@@ -1,14 +1,26 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 import type { Payload } from "payload";
 import sharp from "sharp";
 
-/** Generates a solid-colour placeholder PNG in-memory — no external assets. */
+/**
+ * Generates a solid-colour placeholder PNG in-memory.
+ *
+ * Used for seed assets where we don't have a real source image.
+ */
 async function placeholderImageBuffer(
   width: number,
   height: number,
   color: string,
 ): Promise<Buffer> {
   return sharp({
-    create: { width, height, channels: 3, background: color },
+    create: {
+      width,
+      height,
+      channels: 3,
+      background: color,
+    },
   })
     .png()
     .toBuffer();
@@ -19,6 +31,7 @@ export async function createMediaImage(
   options: {
     filename: string;
     alt: string;
+    sourcePath?: string;
     width?: number;
     height?: number;
     color?: string;
@@ -27,18 +40,29 @@ export async function createMediaImage(
   const {
     filename,
     alt,
+    sourcePath,
     width = 1200,
     height = 800,
     color = "#c2410c",
   } = options;
-  const buffer = await placeholderImageBuffer(width, height, color);
+
+  const buffer = sourcePath
+    ? await readFile(path.resolve(sourcePath))
+    : await placeholderImageBuffer(width, height, color);
+
+  const metadata = await sharp(buffer).metadata();
 
   return payload.create({
     collection: "media",
     data: { alt },
     file: {
       data: buffer,
-      mimetype: "image/png",
+      mimetype:
+        metadata.format === "jpeg"
+          ? "image/jpeg"
+          : metadata.format === "webp"
+            ? "image/webp"
+            : "image/png",
       name: filename,
       size: buffer.length,
     },

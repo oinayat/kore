@@ -51,6 +51,10 @@
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-jetbrains-mono);
 
+  /* Motion */
+  --animate-float: kore-float 6s ease-in-out infinite;
+  --animate-float-late: kore-float 7s ease-in-out 1.2s infinite;
+
   /* Radius */
   --radius: 0.375rem;
   --radius-sm: calc(var(--radius) * 0.667);
@@ -66,6 +70,17 @@
   --color-chart-1: var(--chart-1);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@keyframes kore-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -117,9 +132,9 @@
   --chart-3: oklch(0.466 0.025 107.3);
   --chart-4: oklch(0.394 0.023 107.4);
   --chart-5: oklch(0.286 0.016 107.4);
-  --sidebar: oklch(0.228 0.013 107.4);
 
-  --sidebar: oklch(7.1% 0.005 220);
+  /* --sidebar: oklch(7.1% 0.005 220); */
+  --sidebar: oklch(0.228 0.013 107.4);
   --sidebar-foreground: oklch(95.8% 0.006 109.7);
   --sidebar-primary: oklch(85.7% 0.2337 128.16);
   --sidebar-primary-foreground: oklch(8.5% 0.005 264);

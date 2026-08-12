@@ -99,11 +99,9 @@ async function seed() {
     color: "#7c2d12",
   });
   const heroImage = await createMediaImage(payload, {
-    filename: "hero.png",
-    alt: "Coach guiding a client through a strength training session",
-    width: 1920,
-    height: 1080,
-    color: "#78350f",
+    filename: "athlete-back-squat.jpg",
+    sourcePath: "scripts/seed/assets/athlete-back-squat.jpg",
+    alt: "Athlete performing a heavy barbell back squat under dramatic gym lighting",
   });
   const aboutImage = await createMediaImage(payload, {
     filename: "about.png",
