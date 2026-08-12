@@ -5,24 +5,33 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ------------------------------------------------------------------ */
-/* THEME BRIDGE                                                        */
+/* THEME TOKENS                                                       */
 /* ------------------------------------------------------------------ */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
   --color-destructive: var(--destructive);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -37,7 +46,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Kore brand direct tokens */
+  /* Kore brand */
   --color-volt: var(--volt);
   --color-volt-dim: var(--volt-dim);
   --color-volt-bright: var(--volt-bright);
@@ -62,15 +71,21 @@
   --radius-lg: calc(var(--radius) * 1.75);
   --radius-xl: calc(var(--radius) * 3);
   --radius-2xl: calc(var(--radius) * 4.5);
-  --radius-full: 9999px;
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-full: 9999px;
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 }
+
+/* ------------------------------------------------------------------ */
+/* MOTION                                                             */
+/* ------------------------------------------------------------------ */
 
 @keyframes kore-float {
   0%,
@@ -84,18 +99,92 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* DARK — default theme                                               */
-/* Scoped to [data-app] — never touches Payload admin routes          */
+/* LIGHT THEME                                                        */
+/*                                                                      */
+/* next-themes adds either "light" or "dark" to <html>.                */
+/* Light is the base theme; .dark overrides it.                       */
+/*                                                                      */
+/* All tokens remain scoped to [data-app] so Payload admin is safe.    */
 /* ------------------------------------------------------------------ */
+
 [data-app] {
+  color-scheme: light;
+
+  /* Brand */
+  --volt: oklch(85.7% 0.2337 128.16);
+  --volt-dim: oklch(55.3% 0.178 128.16);
+  --volt-bright: oklch(94.1% 0.2105 128.16);
+
+  --ink: oklch(8.5% 0.005 264);
+  --paper: oklch(95.8% 0.006 109.7);
+
+  --surface: oklch(95.8% 0.006 109.7);
+  --surface-elevated: oklch(100% 0 0);
+
+  /* Semantic */
+  --background: oklch(95.8% 0.006 109.7);
+  --foreground: oklch(8.5% 0.005 264);
+
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(8.5% 0.005 264);
+
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(8.5% 0.005 264);
+
+  --primary: oklch(85.7% 0.2337 128.16);
+  --primary-foreground: oklch(8.5% 0.005 264);
+
+  --secondary: oklch(91.2% 0.008 109.7);
+  --secondary-foreground: oklch(8.5% 0.005 264);
+
+  --muted: oklch(91.2% 0.008 109.7);
+  --muted-foreground: oklch(48.2% 0.009 220);
+
+  --accent: oklch(93.5% 0.075 128.16);
+  --accent-foreground: oklch(36.8% 0.12 128.16);
+
+  --destructive: oklch(57.7% 0.245 27.3);
+
+  --border: oklch(8.5% 0.005 264 / 10%);
+  --input: oklch(8.5% 0.005 264 / 8%);
+  --ring: oklch(55.3% 0.178 128.16);
+
+  /* Charts */
+  --chart-1: oklch(0.88 0.011 106.6);
+  --chart-2: oklch(0.58 0.031 107.3);
+  --chart-3: oklch(0.466 0.025 107.3);
+  --chart-4: oklch(0.394 0.023 107.4);
+  --chart-5: oklch(0.286 0.016 107.4);
+
+  /* Sidebar */
+  --sidebar: oklch(100% 0 0);
+  --sidebar-foreground: oklch(8.5% 0.005 264);
+  --sidebar-primary: oklch(85.7% 0.2337 128.16);
+  --sidebar-primary-foreground: oklch(8.5% 0.005 264);
+  --sidebar-accent: oklch(91.2% 0.008 109.7);
+  --sidebar-accent-foreground: oklch(8.5% 0.005 264);
+  --sidebar-border: oklch(8.5% 0.005 264 / 8%);
+  --sidebar-ring: oklch(55.3% 0.178 128.16);
+}
+
+/* ------------------------------------------------------------------ */
+/* DARK THEME                                                         */
+/*                                                                      */
+/* next-themes adds .dark to <html>.                                   */
+/* This selector is intentionally scoped to [data-app].                */
+/* ------------------------------------------------------------------ */
+
+[data-app].dark {
   color-scheme: dark;
 
-  /* Brand raw tokens */
+  /* Brand */
   --volt: oklch(85.7% 0.2337 128.16);
   --volt-dim: oklch(73.2% 0.2105 128.16);
   --volt-bright: oklch(94.1% 0.2105 128.16);
+
   --ink: oklch(8.5% 0.005 264);
   --paper: oklch(95.8% 0.006 109.7);
+
   --surface: oklch(9.2% 0.005 220);
   --surface-elevated: oklch(14.9% 0.007 220);
 
@@ -127,13 +216,14 @@
   --input: oklch(95.8% 0.006 109.7 / 6%);
   --ring: oklch(85.7% 0.2337 128.16);
 
+  /* Charts */
   --chart-1: oklch(0.88 0.011 106.6);
   --chart-2: oklch(0.58 0.031 107.3);
   --chart-3: oklch(0.466 0.025 107.3);
   --chart-4: oklch(0.394 0.023 107.4);
   --chart-5: oklch(0.286 0.016 107.4);
 
-  /* --sidebar: oklch(7.1% 0.005 220); */
+  /* Sidebar */
   --sidebar: oklch(0.228 0.013 107.4);
   --sidebar-foreground: oklch(95.8% 0.006 109.7);
   --sidebar-primary: oklch(85.7% 0.2337 128.16);
@@ -145,122 +235,15 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* LIGHT — opt-in via .light class on <html data-app>                 */
+/* BASE                                                               */
+/*                                                                      */
+/* Scoped to [data-app] so Payload admin styles are not modified.      */
 /* ------------------------------------------------------------------ */
-[data-app].light {
-  color-scheme: light;
 
-  --volt: oklch(85.7% 0.2337 128.16);
-  --volt-dim: oklch(55.3% 0.178 128.16);
-  --volt-bright: oklch(94.1% 0.2105 128.16);
-  --ink: oklch(8.5% 0.005 264);
-  --paper: oklch(95.8% 0.006 109.7);
-  --surface: oklch(95.8% 0.006 109.7);
-  --surface-elevated: oklch(100% 0 0);
-
-  --background: oklch(95.8% 0.006 109.7);
-  --foreground: oklch(8.5% 0.005 264);
-
-  --card: oklch(100% 0 0);
-  --card-foreground: oklch(8.5% 0.005 264);
-
-  --popover: oklch(100% 0 0);
-  --popover-foreground: oklch(8.5% 0.005 264);
-
-  --primary: oklch(85.7% 0.2337 128.16);
-  --primary-foreground: oklch(8.5% 0.005 264);
-
-  --secondary: oklch(91.2% 0.008 109.7);
-  --secondary-foreground: oklch(8.5% 0.005 264);
-
-  --muted: oklch(91.2% 0.008 109.7);
-  --muted-foreground: oklch(48.2% 0.009 220);
-
-  --accent: oklch(93.5% 0.075 128.16);
-  --accent-foreground: oklch(36.8% 0.12 128.16);
-
-  --destructive: oklch(57.7% 0.245 27.3);
-
-  --border: oklch(8.5% 0.005 264 / 10%);
-  --input: oklch(8.5% 0.005 264 / 8%);
-  --ring: oklch(55.3% 0.178 128.16);
-
-  --chart-1: oklch(0.88 0.011 106.6);
-  --chart-2: oklch(0.58 0.031 107.3);
-  --chart-3: oklch(0.466 0.025 107.3);
-  --chart-4: oklch(0.394 0.023 107.4);
-  --chart-5: oklch(0.286 0.016 107.4);
-
-  --sidebar: oklch(100% 0 0);
-  --sidebar-foreground: oklch(8.5% 0.005 264);
-  --sidebar-primary: oklch(85.7% 0.2337 128.16);
-  --sidebar-primary-foreground: oklch(8.5% 0.005 264);
-  --sidebar-accent: oklch(91.2% 0.008 109.7);
-  --sidebar-accent-foreground: oklch(8.5% 0.005 264);
-  --sidebar-border: oklch(8.5% 0.005 264 / 8%);
-  --sidebar-ring: oklch(55.3% 0.178 128.16);
-}
-
-/* ------------------------------------------------------------------ */
-/* SYSTEM PREFERENCE                                                   */
-/* Only fires when no .light class is explicitly set                  */
-/* next-themes will handle this properly once wired up                */
-/* ------------------------------------------------------------------ */
-@media (prefers-color-scheme: light) {
-  [data-app]:not(.dark) {
-    color-scheme: light;
-
-    --volt: oklch(85.7% 0.2337 128.16);
-    --volt-dim: oklch(55.3% 0.178 128.16);
-    --volt-bright: oklch(94.1% 0.2105 128.16);
-    --ink: oklch(8.5% 0.005 264);
-    --paper: oklch(95.8% 0.006 109.7);
-    --surface: oklch(95.8% 0.006 109.7);
-    --surface-elevated: oklch(100% 0 0);
-
-    --background: oklch(95.8% 0.006 109.7);
-    --foreground: oklch(8.5% 0.005 264);
-
-    --card: oklch(100% 0 0);
-    --card-foreground: oklch(8.5% 0.005 264);
-
-    --popover: oklch(100% 0 0);
-    --popover-foreground: oklch(8.5% 0.005 264);
-
-    --primary: oklch(85.7% 0.2337 128.16);
-    --primary-foreground: oklch(8.5% 0.005 264);
-
-    --secondary: oklch(91.2% 0.008 109.7);
-    --secondary-foreground: oklch(8.5% 0.005 264);
-
-    --muted: oklch(91.2% 0.008 109.7);
-    --muted-foreground: oklch(48.2% 0.009 220);
-
-    --accent: oklch(93.5% 0.075 128.16);
-    --accent-foreground: oklch(36.8% 0.12 128.16);
-
-    --destructive: oklch(57.7% 0.245 27.3);
-
-    --border: oklch(8.5% 0.005 264 / 10%);
-    --input: oklch(8.5% 0.005 264 / 8%);
-    --ring: oklch(55.3% 0.178 128.16);
-
-    --sidebar: oklch(100% 0 0);
-    --sidebar-foreground: oklch(8.5% 0.005 264);
-    --sidebar-primary: oklch(85.7% 0.2337 128.16);
-    --sidebar-primary-foreground: oklch(8.5% 0.005 264);
-    --sidebar-accent: oklch(91.2% 0.008 109.7);
-    --sidebar-accent-foreground: oklch(8.5% 0.005 264);
-    --sidebar-border: oklch(8.5% 0.005 264 / 8%);
-    --sidebar-ring: oklch(55.3% 0.178 128.16);
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* BASE LAYER — scoped to [data-app] so Payload is untouched          */
-/* ------------------------------------------------------------------ */
 @layer base {
-  [data-app] * {
+  [data-app] *,
+  [data-app] ::before,
+  [data-app] ::after {
     @apply border-border outline-ring/50;
   }
 
@@ -271,6 +254,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /*
+   * data-app is on <html>, so body is a descendant.
+   * This keeps the application background scoped correctly.
+   */
   [data-app] body {
     @apply bg-background text-foreground font-sans;
   }
@@ -297,8 +284,9 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* KORE UTILITIES                                                      */
+/* KORE UTILITIES                                                     */
 /* ------------------------------------------------------------------ */
+
 @layer utilities {
   .text-volt-gradient {
     background: linear-gradient(

@@ -1,6 +1,8 @@
+import { ThemeProvider } from "@/components/theme-provider";
 import RefreshRouteOnSave from "@/features/pages/components/refresh-route-on-save";
 import SiteFooter from "@/features/pages/components/site-footer";
 import SiteHeader from "@/features/pages/components/site-header";
+
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
@@ -44,7 +46,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-app=""
       suppressHydrationWarning
       className={cn(
         "h-full",
@@ -54,10 +55,19 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
-        <RefreshRouteOnSave />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <div data-app className="flex min-h-full flex-1 flex-col">
+            <RefreshRouteOnSave />
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );
