@@ -22,6 +22,9 @@ importers:
       "@hugeicons/react":
         specifier: ^1.1.9
         version: 1.1.9(react@19.2.4)
+      "@mux/mux-player-react":
+        specifier: ^3.13.2
+        version: 3.13.2(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       "@payloadcms/db-postgres":
         specifier: 3.86.0
         version: 3.86.0(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))
@@ -2113,6 +2116,46 @@ packages:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
+  "@mux/mux-data-google-ima@0.3.17":
+    resolution:
+      {
+        integrity: sha512-4wpH6dYybyZhqLn9qGn/+67Z8MZnQRAdqTFEEZw2bx61M9q01uPYYHxd8qwOnYtUGEeafsdTwVHVxKHGD3oc1A==,
+      }
+
+  "@mux/mux-player-react@3.13.2":
+    resolution:
+      {
+        integrity: sha512-yjAmiqVPYTKi88LAuHxSwKiYrZUDy1ofUYjrDP91mvPfz8BfTvUanzpyE8+a6pRIZFp55rmiAnWyjWKuqSGASw==,
+      }
+    peerDependencies:
+      "@types/react": ^17.0.0 || ^17.0.0-0 || ^18 || ^18.0.0-0 || ^19 || ^19.0.0-0
+      "@types/react-dom": "*"
+      react: ^17.0.2 || ^17.0.0-0 || ^18 || ^18.0.0-0 || ^19 || ^19.0.0-0
+      react-dom: ^17.0.2 || ^17.0.2-0 || ^18 || ^18.0.0-0 || ^19 || ^19.0.0-0
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+      "@types/react-dom":
+        optional: true
+
+  "@mux/mux-player@3.13.2":
+    resolution:
+      {
+        integrity: sha512-qYOYK4/vAr0VEs5SoC8KRieKm3VSgXJpyuERvOIDYvomIVGVpeqGzhjeDeZ7XKQBH3swg0RdAT3kZaTWXe5s9Q==,
+      }
+
+  "@mux/mux-video@0.31.2":
+    resolution:
+      {
+        integrity: sha512-waahxlrat1PpRzcY2pwMQJ5Gyhos+D6iRyKnYzF0wBf4SESfBtunSBj3EuKuljypm8bamh9gWnlA0LSzm5Pz1w==,
+      }
+
+  "@mux/playback-core@0.35.2":
+    resolution:
+      {
+        integrity: sha512-AsMV0LMwJm9T1ig6BBYSddeMlkzz+2RGcd6dkOgYk+L5Hx477ovbTxJZJ/vTW+rZjNWHcG3BvgNbSLgiubyZhw==,
+      }
+
   "@napi-rs/wasm-runtime@1.2.2":
     resolution:
       {
@@ -2804,6 +2847,12 @@ packages:
     resolution:
       {
         integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==,
+      }
+
+  "@types/google_interactive_media_ads_types@3.697.1":
+    resolution:
+      {
+        integrity: sha512-gRjJoPKQRjjTuySHqZe8Pnu6a5B0bKbTUD2ioDLPSWlEuBaAc2p1mzUzy42SCeWkyYffo2Mnv+blUGuvVvx3dQ==,
       }
 
   "@types/hast@3.0.5":
@@ -3648,11 +3697,25 @@ packages:
         integrity: sha512-xxWVywk6a6Arlk+hymeycyn/VgqEfLDxupvhH/xiY5SJ/18kmi9o6MiO320DCUzypORHLtvh0I4i04tUhCNHNQ==,
       }
 
+  castable-video@1.1.16:
+    resolution:
+      {
+        integrity: sha512-wBhe2dZu2afhewL3EaGgVYTyDsa9HvNhY98clMZkNzDrLelOValSrTaoMos9YX7PPBCrgpd1j6YmNyyI2Vbq3w==,
+      }
+
   ccount@2.0.1:
     resolution:
       {
         integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==,
       }
+
+  ce-la-react@0.3.2:
+    resolution:
+      {
+        integrity: sha512-QJ6k4lOD/btI08xG8jBPxRCGXvCnusGGkTsiXk0u3NqUu/W+BXRnFD4PYjwtqh8AWmGa5LDbGk0fLQsqr0nSMA==,
+      }
+    peerDependencies:
+      react: ">=17.0.0"
 
   chai@6.2.2:
     resolution:
@@ -3933,6 +3996,12 @@ packages:
     resolution:
       {
         integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==,
+      }
+
+  custom-media-element@1.4.6:
+    resolution:
+      {
+        integrity: sha512-/HRYqJOa1ob5ik4q7FIJVYxTJCFs/FL3+cQPAJjUf2uiqrDEzbTgB315gQ2rG8oK3w094W9m5tcB8S5Qah+caA==,
       }
 
   damerau-levenshtein@1.0.8:
@@ -5192,6 +5261,12 @@ packages:
         integrity: sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA==,
       }
 
+  hls.js@1.6.18:
+    resolution:
+      {
+        integrity: sha512-Rtovq9oJt9HWBqFJF9wZrZM7dRvdGHYNdMMv+wSDGDE2+FIybgs8RPJpR3kya1TZKBHVv2NOgLmn/M0MFjrQ3g==,
+      }
+
   hoist-non-react-statics@3.3.2:
     resolution:
       {
@@ -6256,6 +6331,18 @@ packages:
         integrity: sha512-0H44vDimn51F0YwvxSJSm0eCDOJTRlmN0R1yBh4HLj9wiV1Dn0QoXGbvFAWj2hSItVTlCmBF1hqKlIyUBVFLPg==,
       }
 
+  media-chrome@4.19.2:
+    resolution:
+      {
+        integrity: sha512-4ai1ITN8wBhwugQcRgqe3tN0z6OSKGOXqHLNrS04MgKFfsLqu6Dm8MPq02pI9Y9ZKoXtFjIl85jOryIW9es3BA==,
+      }
+
+  media-tracks@0.3.5:
+    resolution:
+      {
+        integrity: sha512-l54rkKXlLBt3ob3zOLWHcnjvwUmX5bNEZ70igyapOZZC9imzqBmq1oz8p2roiV04KhjblFIi2hetLPF1oYVLRA==,
+      }
+
   media-typer@1.1.1:
     resolution:
       {
@@ -6510,6 +6597,12 @@ packages:
     resolution:
       {
         integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==,
+      }
+
+  mux-embed@5.18.1:
+    resolution:
+      {
+        integrity: sha512-ePsHjiEKY+FgrSBiMmaF+LOtTQSSBWv/1zqpREQFN96JE93xlsArT/MEi30yKOE06MgjOlL70YI750molu3y7g==,
       }
 
   nanoid@3.3.18:
@@ -7022,6 +7115,12 @@ packages:
         integrity: sha512-nDywThFk1i4BQK4twPQ6TA4RT8bDY96yeuCVBWL3ePARCiEKDRSrNGbFIgUJpLp+XeIR65v8ra7WuJOFUBtkMA==,
       }
     engines: { node: ">=8" }
+
+  player.style@0.3.4:
+    resolution:
+      {
+        integrity: sha512-5O9bkbq0APQIkhptyZwp0gUgheCeImGPFo4hvPF2M5xBmgsUYzsUPHCfMye2xyeRE1zvQBKtziaC3jPgnHE1tw==,
+      }
 
   pluralize@8.0.0:
     resolution:
@@ -9871,6 +9970,44 @@ snapshots:
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
 
+  "@mux/mux-data-google-ima@0.3.17":
+    dependencies:
+      mux-embed: 5.18.1
+
+  "@mux/mux-player-react@3.13.2(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+    dependencies:
+      "@mux/mux-player": 3.13.2(react@19.2.4)
+      "@mux/playback-core": 0.35.2
+      prop-types: 15.8.1
+      react: 19.2.4
+      react-dom: 19.2.4(react@19.2.4)
+    optionalDependencies:
+      "@types/react": 19.2.18
+      "@types/react-dom": 19.2.4(@types/react@19.2.18)
+
+  "@mux/mux-player@3.13.2(react@19.2.4)":
+    dependencies:
+      "@mux/mux-video": 0.31.2
+      "@mux/playback-core": 0.35.2
+      media-chrome: 4.19.2(react@19.2.4)
+      player.style: 0.3.4(react@19.2.4)
+    transitivePeerDependencies:
+      - react
+
+  "@mux/mux-video@0.31.2":
+    dependencies:
+      "@mux/mux-data-google-ima": 0.3.17
+      "@mux/playback-core": 0.35.2
+      "@types/google_interactive_media_ads_types": 3.697.1
+      castable-video: 1.1.16
+      custom-media-element: 1.4.6
+      media-tracks: 0.3.5
+
+  "@mux/playback-core@0.35.2":
+    dependencies:
+      hls.js: 1.6.18
+      mux-embed: 5.18.1
+
   "@napi-rs/wasm-runtime@1.2.2(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)":
     dependencies:
       "@emnapi/core": 1.10.0
@@ -10390,6 +10527,8 @@ snapshots:
 
   "@types/estree@1.0.9": {}
 
+  "@types/google_interactive_media_ads_types@3.697.1": {}
+
   "@types/hast@3.0.5":
     dependencies:
       "@types/unist": 3.0.3
@@ -10896,7 +11035,15 @@ snapshots:
 
   caniuse-lite@1.0.30001809: {}
 
+  castable-video@1.1.16:
+    dependencies:
+      custom-media-element: 1.4.6
+
   ccount@2.0.1: {}
+
+  ce-la-react@0.3.2(react@19.2.4):
+    dependencies:
+      react: 19.2.4
 
   chai@6.2.2: {}
 
@@ -11033,6 +11180,8 @@ snapshots:
   csstype@3.1.3: {}
 
   csstype@3.2.3: {}
+
+  custom-media-element@1.4.6: {}
 
   damerau-levenshtein@1.0.8: {}
 
@@ -11982,6 +12131,8 @@ snapshots:
     dependencies:
       hermes-estree: 0.25.1
 
+  hls.js@1.6.18: {}
+
   hoist-non-react-statics@3.3.2:
     dependencies:
       react-is: 16.13.1
@@ -12530,6 +12681,14 @@ snapshots:
     dependencies:
       "@types/mdast": 4.0.4
 
+  media-chrome@4.19.2(react@19.2.4):
+    dependencies:
+      ce-la-react: 0.3.2(react@19.2.4)
+    transitivePeerDependencies:
+      - react
+
+  media-tracks@0.3.5: {}
+
   media-typer@1.1.1: {}
 
   memoize-one@6.0.0: {}
@@ -12744,6 +12903,8 @@ snapshots:
       marked: 14.0.0
 
   ms@2.1.3: {}
+
+  mux-embed@5.18.1: {}
 
   nanoid@3.3.18: {}
 
@@ -13100,6 +13261,12 @@ snapshots:
   pkg-up@3.1.0:
     dependencies:
       find-up: 3.0.0
+
+  player.style@0.3.4(react@19.2.4):
+    dependencies:
+      media-chrome: 4.19.2(react@19.2.4)
+    transitivePeerDependencies:
+      - react
 
   pluralize@8.0.0: {}
 
