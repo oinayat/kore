@@ -2,83 +2,78 @@
 
 ## Delivery
 
-### Chosen: Mux Video
+- Use **Mux Video** instead of building video infrastructure internally.
+- Mux handles:
 
-Use Mux instead of building video infrastructure ourselves.
+  - Transcoding/encoding
+  - Multiple quality renditions
+  - HLS and segmentation
+  - Adaptive Bitrate Streaming (ABR)
+  - CDN delivery
+  - Video playback infrastructure
 
-Mux handles the video-engineering problems:
+- Use **Mux Player** on the Next.js side.
 
-- Transcoding / encoding
-- Multiple quality renditions
-- HLS (HTTP Live Streaming)
-- Segmentation/chunks
-- Adaptive Bitrate Streaming (ABR)
-- CDN delivery
-- Video playback infrastructure
+## Two Layers of Paid Video Security
 
-### Why
+Two separate concerns, don't conflate them:
 
-These are solved infrastructure problems. As a solo developer, implementing and operating them ourselves adds significant complexity without providing useful product differentiation.
+1. **Content protection (Mux)** — stops reusable/public URLs and unauthorized playback at the delivery level. Solved entirely by Mux signed playback + short-lived JWT.
+2. **Entitlement guard (Kore)** — decides _who is allowed to ask_ for a playback token in the first place. Same role as a standard `protect` auth middleware; lives in the app, not in Mux.
 
-Use Mux Player on the Next.js side rather than building a custom video player.
+Flow:
+**Authentication → Entitlement check (Kore) → Short-lived Mux JWT (Mux) → Mux streaming**
 
----
+- Kore controls authorization and entitlement.
+- Mux controls secure video delivery.
+- The browser must **never determine whether a user can watch a video.**
+
+## Paid Video Rules
+
+- Use **signed Mux playback**, not public playback.
+- Require server-side authentication.
+- Require server-side programme entitlement checks (Payload `Purchases`).
+- Use short-lived playback JWTs, scoped to a single asset.
+- Keep Mux signing credentials server-side only, never sent to the client.
+- Use playback restrictions (e.g. referrer domain) where appropriate.
+
+## Protection Target
+
+Protect against:
+
+- Unauthenticated access.
+- Access to programmes the user has not purchased.
+- Public/reusable video URLs.
+- Expired playback access.
+- Casual sharing of playback access.
+- Unauthorized external embedding where restrictions can prevent it.
+
+**Goal:** Secure authorized content access, not guarantee zero piracy. This is Udemy-level protection, not DRM-level.
+
+## Not Implementing Initially
+
+- **DRM:** Not initially required due to added licensing, compatibility, and operational complexity. Can be added later through Mux.
+- **Forensic watermarking:** Not initially required. Helps identify leaks but does not prevent them.
+- **Custom screen-recording/anti-piracy systems:** Not implementing because they cannot reliably stop determined users.
+- **Custom video infrastructure:** No custom transcoding, HLS, CDN, or streaming infrastructure. Mux already provides these.
 
 ## Content Types
 
-### Public videos
+- **Public videos:** Programme previews and intentionally free content can use public Mux playback.
+- **Purchased programme videos:**
+  **Authentication → Entitlement check → Short-lived signed playback → Mux streaming**
 
-Programme previews and other intentionally free videos can use public playback.
+## Future Protection
 
-### Purchased programme videos
+If stronger protection is needed, evaluate:
 
-Paid videos require authorization before playback.
-
-Flow:
-
-User
-→ authentication
-→ programme entitlement/purchase check
-→ authorized playback
-→ short-lived signed playback access
-→ Mux streaming
-
-The application owns authentication and entitlement.
-Mux owns video delivery.
-
----
-
-## Protection Scope
-
-Target: **the normal protection level expected from a serious course platform such as Udemy.**
-
-We are protecting against:
-
-- Unauthenticated access
-- Users who did not purchase the programme
-- Reusable/public video URLs
-- Casual sharing of playback access
-
-We are NOT attempting to make piracy impossible.
-
-Once video reaches an authorized user's device, determined pirates can still record, extract, or redistribute it. Even major platforms such as Udemy have courses that eventually appear on piracy sites.
-
-Therefore:
-
-> Protect the service and enforce authorization; do not attempt an impossible zero-piracy system.
-
-### Initial protection
-
-Authentication
-→ entitlement check
-→ short-lived signed playback
-
-### Not initially implementing
-
-- Custom streaming infrastructure
-- Custom transcoding/HLS pipeline
-- DRM
+- Mux DRM
 - Forensic watermarking
-- Extreme anti-piracy measures
+- Additional playback restrictions
+- Abuse monitoring
 
-These are escalation options only if the business later justifies them.
+The current Mux architecture supports these future upgrades.
+
+## Core Principle
+
+> **Kore decides who can watch. Mux securely delivers the video.**

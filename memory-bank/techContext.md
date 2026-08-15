@@ -8,7 +8,7 @@
 - **Forms**: React Hook Form + Zod v4.
 - **Payments**: Stripe.
 - **Storage**: S3-compatible (Supabase dev, R2 prod).
-- **Video**: Mux (planned/POC).
+- **Video**: Mux (planned/POC), signed playback for entitlement-gated streaming.
 - **Email**: Resend (configured).
 - **Testing**: Vitest.
 

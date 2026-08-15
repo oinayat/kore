@@ -23,7 +23,7 @@
 - [ ] **Mux Video Streaming (Production Flow)**:
   - Add Mux environment variables to `.env.example`.
   - Implement video upload/asset pipeline (map `private-media` to Mux assets).
-  - Create entitlement-gated signed-playback route (auth → purchase check → signed URL).
+  - Build entitlement guard route (auth → purchase check → signed playback token).
   - Replace test player with production integration.
 - [ ] **Seed Images**: Implement remote URL strategy for Unsplash/Pexels images (replace in-memory solid-color PNGs).
 

@@ -52,6 +52,11 @@
 - **Monitoring**: Sentry (planned, not integrated yet).
 - **Analytics**: PostHog (planned, not integrated yet).
 
+### Video Entitlement Pattern
+
+- **Content protection (Mux)**: Signed playback policy + short-lived token scoped to a single asset. This is the full piracy-protection strategy (Udemy-equivalent); no DRM/watermarking planned.
+- **Route guard (app)**: Auth check → purchase/entitlement lookup → only then request a signed playback token. Same role as a traditional `protect` middleware, applied manually since the playback route sits outside Payload's collection access control.
+
 ### Component Architecture
 
 - **Layers**: `ui/` (primitives) → `components/` (shared) → `features/` (domain-specific).
@@ -83,6 +88,7 @@
 - Public `media` and private `private-media` remain separate collections.
 - All email flows must use the configured Resend adapter.
 - Video delivery uses Mux (not S3/R2 signed URLs).
+- Mux signing key never exposed client-side.
 
 ## Development Workflow
 
