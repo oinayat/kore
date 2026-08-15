@@ -28,7 +28,6 @@ import { nutritionGuidesData } from "./seed/data/nutrition-guides";
 import { programmesData } from "./seed/data/programmes";
 import { testimonialsData } from "./seed/data/testimonials";
 import { SEED_PASSWORD, usersData } from "./seed/data/users";
-import { workoutsData } from "./seed/data/workouts";
 import { createMediaImage } from "./seed/lib/media";
 import { richText } from "./seed/lib/rich-text";
 
@@ -61,16 +60,12 @@ async function resetAll(payload: Payload) {
     "enquiries",
     "pages",
     "programmes",
-    "programme-phases",
-    "programme-days",
-    "workouts",
     "exercises",
     "testimonials",
     "faqs",
     "nutrition-guides",
     "users",
     "media",
-    "private-media",
   ] as const;
 
   for (const collection of collections) {
@@ -146,33 +141,13 @@ async function seed() {
       data: {
         name: e.name,
         description: richText(e.description),
-        sets: e.sets,
-        reps: e.reps,
-        restTime: e.restTime,
         image: exerciseImage.id,
       },
     });
     exerciseMap.set(e.key, created.id);
   }
 
-  // --- Workouts ------------------------------------------------------
-  console.log(`Creating ${workoutsData.length} workouts...`);
-  const workoutMap = new Map<string, number>();
-  for (const w of workoutsData) {
-    const created = await payload.create({
-      collection: "workouts",
-      data: {
-        title: w.title,
-        description: richText(w.description),
-        videoUrl: w.videoUrl,
-        duration: w.duration,
-        exercises: w.exerciseKeys.map((k) => exerciseMap.get(k)!),
-      },
-    });
-    workoutMap.set(w.key, created.id);
-  }
-
-  // --- Programmes (with nested phases/days) ---------------------------
+  // --- Programmes (with nested phases/days/workout/exercises) ------------
   console.log(`Creating ${programmesData.length} programmes...`);
   const programmeMap = new Map<string, { id: number; price: number }>();
   for (const p of programmesData) {
@@ -182,34 +157,7 @@ async function seed() {
       color: p.coverColor,
     });
 
-    const phaseIds: number[] = [];
-    for (const phase of p.phases) {
-      const dayIds: number[] = [];
-      for (const day of phase.days) {
-        const createdDay = await payload.create({
-          collection: "programme-days",
-          data: {
-            title: day.title,
-            dayNumber: day.dayNumber,
-            workouts: day.workoutKeys.map((k) => workoutMap.get(k)!),
-          },
-        });
-        dayIds.push(createdDay.id);
-      }
-
-      const createdPhase = await payload.create({
-        collection: "programme-phases",
-        data: {
-          title: phase.title,
-          description: richText(phase.description),
-          order: phase.order,
-          days: dayIds,
-        },
-      });
-      phaseIds.push(createdPhase.id);
-    }
-
-    const createdProgramme = await payload.create({
+    const created = await payload.create({
       collection: "programmes",
       data: {
         title: p.title,
@@ -217,11 +165,35 @@ async function seed() {
         description: richText(p.description),
         price: p.price,
         coverImage: cover.id,
-        phases: phaseIds,
+        phases: p.phases.map((phase) => ({
+          title: phase.title,
+          description: richText(phase.description),
+          days: phase.days.map((day) => ({
+            title: day.title,
+            dayNumber: day.dayNumber,
+            description: day.description
+              ? richText(day.description)
+              : undefined,
+            workout: day.workout
+              ? {
+                  title: day.workout.title,
+                  description: richText(day.workout.description),
+                  isPreview: false,
+                  muxStatus: "none",
+                  exercises: day.workout.exerciseKeys.map((key) => ({
+                    exercise: exerciseMap.get(key)!,
+                    sets: 4,
+                    reps: 8,
+                    restTime: 90,
+                  })),
+                }
+              : undefined,
+          })),
+        })),
         _status: "published",
       },
     });
-    programmeMap.set(p.key, { id: createdProgramme.id, price: p.price });
+    programmeMap.set(p.key, { id: created.id, price: p.price });
   }
 
   // --- Testimonials --------------------------------------------------

@@ -1,13 +1,18 @@
 export type ProgrammeDaySeed = {
   title: string;
   dayNumber: number;
-  workoutKeys: string[];
+  description?: string;
+  workout?: {
+    title: string;
+    description: string;
+    exerciseKeys: string[];
+    videoUrl?: string;
+  };
 };
 
 export type ProgrammePhaseSeed = {
   title: string;
   description: string;
-  order: number;
   days: ProgrammeDaySeed[];
 };
 
@@ -37,27 +42,48 @@ export const programmesData: ProgrammeSeed[] = [
         title: "Phase 1: Foundation (Weeks 1-4)",
         description:
           "Build a solid strength base with compound lifts and controlled progression.",
-        order: 1,
         days: [
           {
             title: "Day 1: Upper Body",
             dayNumber: 1,
-            workoutKeys: ["upper-a"],
+            workout: {
+              title: "Upper Body Strength A",
+              description:
+                "A compound-lift focused upper body session targeting chest, back, and shoulders.",
+              exerciseKeys: ["bench", "row", "ohp"],
+              videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            },
           },
           {
             title: "Day 2: Lower Body",
             dayNumber: 2,
-            workoutKeys: ["lower-a"],
+            workout: {
+              title: "Lower Body Strength A",
+              description:
+                "Squat and hinge focused session for building lower body strength.",
+              exerciseKeys: ["squat", "rdl", "lunges"],
+              videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            },
           },
           {
             title: "Day 3: Rest / Mobility",
             dayNumber: 3,
-            workoutKeys: ["mobility-flow"],
+            workout: {
+              title: "Mobility & Recovery Flow",
+              description:
+                "A gentle mobility session designed for active recovery days.",
+              exerciseKeys: ["plank"],
+            },
           },
           {
             title: "Day 4: Full Body Conditioning",
             dayNumber: 4,
-            workoutKeys: ["full-body-conditioning"],
+            workout: {
+              title: "Full Body Conditioning",
+              description:
+                "A metabolic conditioning session combining strength and cardio elements.",
+              exerciseKeys: ["kb-swing", "lunges", "plank"],
+            },
           },
         ],
       },
@@ -78,17 +104,26 @@ export const programmesData: ProgrammeSeed[] = [
         title: "Phase 1: Kickstart (Weeks 1-2)",
         description:
           "High-intensity circuits to jumpstart fat loss and build consistency.",
-        order: 1,
         days: [
           {
             title: "Day 1: Fat Loss Circuit",
             dayNumber: 1,
-            workoutKeys: ["fat-loss-circuit"],
+            workout: {
+              title: "Fat Loss Circuit A",
+              description:
+                "High-intensity circuit training designed to maximise calorie burn.",
+              exerciseKeys: ["kb-swing", "lunges", "plank"],
+            },
           },
           {
             title: "Day 2: Active Rest",
             dayNumber: 2,
-            workoutKeys: ["active-rest"],
+            workout: {
+              title: "Active Rest Day",
+              description:
+                "Light movement and stretching to support recovery between training days.",
+              exerciseKeys: ["plank"],
+            },
           },
         ],
       },
@@ -109,12 +144,16 @@ export const programmesData: ProgrammeSeed[] = [
         title: "Phase 1: Foundations",
         description:
           "Gentle mobility and recovery work suitable for all fitness levels.",
-        order: 1,
         days: [
           {
             title: "Day 1: Mobility Flow",
             dayNumber: 1,
-            workoutKeys: ["mobility-flow"],
+            workout: {
+              title: "Mobility & Recovery Flow",
+              description:
+                "A gentle mobility session designed for active recovery days.",
+              exerciseKeys: ["plank"],
+            },
           },
         ],
       },
@@ -135,17 +174,26 @@ export const programmesData: ProgrammeSeed[] = [
         title: "Phase 1: Peaking",
         description:
           "Heavier loads, lower volume, focused on the competition lifts.",
-        order: 1,
         days: [
           {
             title: "Day 1: Upper Body",
             dayNumber: 1,
-            workoutKeys: ["upper-b"],
+            workout: {
+              title: "Upper Body Strength B",
+              description:
+                "A second upper body variation for programme progression.",
+              exerciseKeys: ["bench", "row", "ohp"],
+            },
           },
           {
             title: "Day 2: Lower Body",
             dayNumber: 2,
-            workoutKeys: ["lower-b"],
+            workout: {
+              title: "Lower Body Strength B",
+              description:
+                "A second lower body variation emphasising posterior chain.",
+              exerciseKeys: ["squat", "rdl"],
+            },
           },
         ],
       },
@@ -165,12 +213,16 @@ export const programmesData: ProgrammeSeed[] = [
         title: "Phase 1: Starter",
         description:
           "Simple full-body sessions to build a consistent training habit.",
-        order: 1,
         days: [
           {
             title: "Day 1: Full Body",
             dayNumber: 1,
-            workoutKeys: ["full-body-conditioning"],
+            workout: {
+              title: "Full Body Conditioning",
+              description:
+                "A metabolic conditioning session combining strength and cardio elements.",
+              exerciseKeys: ["kb-swing", "lunges", "plank"],
+            },
           },
         ],
       },
@@ -190,12 +242,16 @@ export const programmesData: ProgrammeSeed[] = [
         title: "Phase 1: Basics",
         description:
           "Learn the core lifts with manageable volume and plenty of guidance.",
-        order: 1,
         days: [
           {
             title: "Day 1: Lower Body",
             dayNumber: 1,
-            workoutKeys: ["lower-a"],
+            workout: {
+              title: "Lower Body Strength A",
+              description:
+                "Squat and hinge focused session for building lower body strength.",
+              exerciseKeys: ["squat", "rdl", "lunges"],
+            },
           },
         ],
       },
@@ -215,12 +271,16 @@ export const programmesData: ProgrammeSeed[] = [
         title: "Phase 1: Gentle Start",
         description:
           "Low-impact movement focused on core and pelvic floor recovery.",
-        order: 1,
         days: [
           {
             title: "Day 1: Mobility & Core",
             dayNumber: 1,
-            workoutKeys: ["mobility-flow"],
+            workout: {
+              title: "Mobility & Recovery Flow",
+              description:
+                "A gentle mobility session designed for active recovery days.",
+              exerciseKeys: ["plank"],
+            },
           },
         ],
       },
@@ -240,12 +300,16 @@ export const programmesData: ProgrammeSeed[] = [
         title: "Phase 1: Quick Sessions",
         description:
           "Time-efficient full body sessions for consistent progress.",
-        order: 1,
         days: [
           {
             title: "Day 1: Quick Full Body",
             dayNumber: 1,
-            workoutKeys: ["full-body-conditioning"],
+            workout: {
+              title: "Full Body Conditioning",
+              description:
+                "A metabolic conditioning session combining strength and cardio elements.",
+              exerciseKeys: ["kb-swing", "lunges", "plank"],
+            },
           },
         ],
       },
