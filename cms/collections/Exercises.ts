@@ -7,7 +7,7 @@ export const Exercises: CollectionConfig = {
     useAsTitle: "name",
     group: "Fitness Content",
     description:
-      "Individual exercises used inside workouts. Create once, reuse across many workouts.",
+      "Exercise library — movements used across workouts. Define the exercise once (name, image, technique notes), then prescribe sets/reps per workout.",
   },
   access: {
     read: () => true,
@@ -29,37 +29,7 @@ export const Exercises: CollectionConfig = {
       type: "richText",
       admin: {
         description:
-          "Technique notes, coaching cues, or form reminders for this exercise.",
-      },
-    },
-    {
-      name: "sets",
-      type: "number",
-      admin: {
-        description: "Number of sets, e.g. 4.",
-      },
-    },
-    {
-      name: "reps",
-      type: "number",
-      admin: {
-        description: "Number of reps per set, e.g. 8.",
-      },
-    },
-    {
-      name: "restTime",
-      type: "number",
-      admin: {
-        description: "Rest between sets in seconds, e.g. 90.",
-      },
-    },
-    {
-      name: "video",
-      type: "upload",
-      relationTo: "private-media",
-      admin: {
-        description:
-          "Optional exercise demonstration video. Only visible to customers who have purchased the programme.",
+          "Technique notes, coaching cues, or form reminders. No sets/reps here — those are set per workout.",
       },
     },
     {
@@ -68,7 +38,7 @@ export const Exercises: CollectionConfig = {
       relationTo: "media",
       admin: {
         description:
-          "Optional still image showing exercise starting position or form.",
+          "Optional image showing exercise starting position or form.",
       },
     },
   ],

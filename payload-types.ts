@@ -69,11 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
-    "private-media": PrivateMedia;
     programmes: Programme;
-    "programme-phases": ProgrammePhase;
-    "programme-days": ProgrammeDay;
-    workouts: Workout;
     exercises: Exercise;
     purchases: Purchase;
     testimonials: Testimonial;
@@ -90,12 +86,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    "private-media": PrivateMediaSelect<false> | PrivateMediaSelect<true>;
     programmes: ProgrammesSelect<false> | ProgrammesSelect<true>;
-    "programme-phases":
-      ProgrammePhasesSelect<false> | ProgrammePhasesSelect<true>;
-    "programme-days": ProgrammeDaysSelect<false> | ProgrammeDaysSelect<true>;
-    workouts: WorkoutsSelect<false> | WorkoutsSelect<true>;
     exercises: ExercisesSelect<false> | ExercisesSelect<true>;
     purchases: PurchasesSelect<false> | PurchasesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
@@ -227,26 +218,7 @@ export interface Media {
   };
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "private-media".
- */
-export interface PrivateMedia {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * Fitness programmes available for purchase. Use drafts to prepare changes before publishing.
+ * Fitness programmes available for purchase. Build phases, days, and workouts directly inside each programme.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programmes".
@@ -258,7 +230,7 @@ export interface Programme {
    */
   title: string;
   /**
-   * URL identifier — lowercase, hyphens only, e.g. '12-week-strength-builder'. Auto-generated from title if left blank.
+   * URL identifier — lowercase, hyphens only, e.g. '12-week-strength-builder'.
    */
   slug: string;
   /**
@@ -288,140 +260,163 @@ export interface Programme {
    */
   coverImage?: (number | null) | Media;
   /**
-   * The phases that make up this programme, in order. Create phases first, then attach them here.
+   * Programme phases (e.g. 'Phase 1: Foundation', 'Phase 2: Hypertrophy'). Add phases in order.
    */
-  phases?: (number | ProgrammePhase)[] | null;
+  phases?:
+    | {
+        /**
+         * Phase name, e.g. 'Phase 1: Foundation (Weeks 1–4)'.
+         */
+        title: string;
+        /**
+         * Optional overview of what this phase focuses on.
+         */
+        description?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ("ltr" | "rtl") | null;
+            format:
+              "left" | "start" | "center" | "right" | "end" | "justify" | "";
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        /**
+         * Training days in this phase, in order.
+         */
+        days?:
+          | {
+              /**
+               * Day label, e.g. 'Day 1: Upper Body Push' or 'Rest Day'.
+               */
+              title: string;
+              /**
+               * Day number within this phase.
+               */
+              dayNumber: number;
+              /**
+               * Optional notes or instructions for this day.
+               */
+              description?: {
+                root: {
+                  type: string;
+                  children: {
+                    type: any;
+                    version: number;
+                    [k: string]: unknown;
+                  }[];
+                  direction: ("ltr" | "rtl") | null;
+                  format:
+                    | "left"
+                    | "start"
+                    | "center"
+                    | "right"
+                    | "end"
+                    | "justify"
+                    | "";
+                  indent: number;
+                  version: number;
+                };
+                [k: string]: unknown;
+              } | null;
+              /**
+               * The training session for this day. Leave blank for rest days.
+               */
+              workout?: {
+                /**
+                 * Workout name, e.g. 'Upper Body Strength A'.
+                 */
+                title?: string | null;
+                /**
+                 * Optional workout overview — warm-up notes, technique cues, intensity guidance.
+                 */
+                description?: {
+                  root: {
+                    type: string;
+                    children: {
+                      type: any;
+                      version: number;
+                      [k: string]: unknown;
+                    }[];
+                    direction: ("ltr" | "rtl") | null;
+                    format:
+                      | "left"
+                      | "start"
+                      | "center"
+                      | "right"
+                      | "end"
+                      | "justify"
+                      | "";
+                    indent: number;
+                    version: number;
+                  };
+                  [k: string]: unknown;
+                } | null;
+                /**
+                 * Make this workout video publicly accessible as a free preview (like Udemy). Purchase not required.
+                 */
+                isPreview?: boolean | null;
+                /**
+                 * Mux Direct Upload id. Set when upload is initiated.
+                 */
+                muxUploadId?: string | null;
+                /**
+                 * Mux asset id. Set once Mux has ingested the video.
+                 */
+                muxAssetId?: string | null;
+                /**
+                 * Mux signed playback id. Used to mint short-lived playback tokens.
+                 */
+                muxPlaybackId?: string | null;
+                /**
+                 * Mux processing status. Updated automatically via webhook.
+                 */
+                muxStatus?:
+                  | ("none" | "waiting" | "preparing" | "ready" | "errored")
+                  | null;
+                /**
+                 * Exercises in this workout, in order. Pick from the library and set sets/reps here.
+                 */
+                exercises?:
+                  | {
+                      /**
+                       * Pick an exercise from the library (create it first in the Exercises collection if needed).
+                       */
+                      exercise: number | Exercise;
+                      /**
+                       * Number of sets, e.g. 4.
+                       */
+                      sets?: number | null;
+                      /**
+                       * Number of reps per set, e.g. 8.
+                       */
+                      reps?: number | null;
+                      /**
+                       * Rest between sets in seconds, e.g. 90.
+                       */
+                      restTime?: number | null;
+                      id?: string | null;
+                    }[]
+                  | null;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   _status?: ("draft" | "published") | null;
 }
 /**
- * A phase is a block of time within a programme, e.g. 'Week 1–4: Foundation'. Add days to each phase.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "programme-phases".
- */
-export interface ProgrammePhase {
-  id: number;
-  /**
-   * Phase name, e.g. 'Phase 1: Foundation' or 'Week 1–4'.
-   */
-  title: string;
-  /**
-   * Optional overview of what this phase focuses on.
-   */
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  order: number;
-  /**
-   * Training days in this phase, in order. Create days first, then attach them here.
-   */
-  days?: (number | ProgrammeDay)[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * A single training day within a phase. Attach workouts to each day.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "programme-days".
- */
-export interface ProgrammeDay {
-  id: number;
-  /**
-   * Day label, e.g. 'Day 1: Upper Body' or 'Rest Day'.
-   */
-  title: string;
-  dayNumber: number;
-  /**
-   * Optional notes or instructions for this day.
-   */
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * Workouts assigned to this day, in order.
-   */
-  workouts?: (number | Workout)[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * A workout session containing one or more exercises. Reuse workouts across multiple programme days.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "workouts".
- */
-export interface Workout {
-  id: number;
-  /**
-   * Workout name, e.g. 'Upper Body Strength A'.
-   */
-  title: string;
-  /**
-   * Optional workout overview — warm-up notes, technique cues, intensity guidance.
-   */
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * Optional workout video. Only visible to customers who have purchased this programme.
-   */
-  video?: (number | null) | PrivateMedia;
-  /**
-   * External video link (YouTube or Vimeo) as an alternative to uploading a file.
-   */
-  videoUrl?: string | null;
-  /**
-   * Estimated duration in minutes, e.g. 45.
-   */
-  duration?: number | null;
-  /**
-   * Exercises in this workout, in order. Create exercises first, then attach them here.
-   */
-  exercises?: (number | Exercise)[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Individual exercises used inside workouts. Create once, reuse across many workouts.
+ * Exercise library — movements used across workouts. Define the exercise once (name, image, technique notes), then prescribe sets/reps per workout.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "exercises".
@@ -433,7 +428,7 @@ export interface Exercise {
    */
   name: string;
   /**
-   * Technique notes, coaching cues, or form reminders for this exercise.
+   * Technique notes, coaching cues, or form reminders. No sets/reps here — those are set per workout.
    */
   description?: {
     root: {
@@ -451,23 +446,7 @@ export interface Exercise {
     [k: string]: unknown;
   } | null;
   /**
-   * Number of sets, e.g. 4.
-   */
-  sets?: number | null;
-  /**
-   * Number of reps per set, e.g. 8.
-   */
-  reps?: number | null;
-  /**
-   * Rest between sets in seconds, e.g. 90.
-   */
-  restTime?: number | null;
-  /**
-   * Optional exercise demonstration video. Only visible to customers who have purchased the programme.
-   */
-  video?: (number | null) | PrivateMedia;
-  /**
-   * Optional still image showing exercise starting position or form.
+   * Optional image showing exercise starting position or form.
    */
   image?: (number | null) | Media;
   updatedAt: string;
@@ -899,24 +878,8 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
-        relationTo: "private-media";
-        value: number | PrivateMedia;
-      } | null)
-    | ({
         relationTo: "programmes";
         value: number | Programme;
-      } | null)
-    | ({
-        relationTo: "programme-phases";
-        value: number | ProgrammePhase;
-      } | null)
-    | ({
-        relationTo: "programme-days";
-        value: number | ProgrammeDay;
-      } | null)
-    | ({
-        relationTo: "workouts";
-        value: number | Workout;
       } | null)
     | ({
         relationTo: "exercises";
@@ -1066,24 +1029,6 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "private-media_select".
- */
-export interface PrivateMediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programmes_select".
  */
 export interface ProgrammesSelect<T extends boolean = true> {
@@ -1092,48 +1037,44 @@ export interface ProgrammesSelect<T extends boolean = true> {
   description?: T;
   price?: T;
   coverImage?: T;
-  phases?: T;
+  phases?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        days?:
+          | T
+          | {
+              title?: T;
+              dayNumber?: T;
+              description?: T;
+              workout?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    isPreview?: T;
+                    muxUploadId?: T;
+                    muxAssetId?: T;
+                    muxPlaybackId?: T;
+                    muxStatus?: T;
+                    exercises?:
+                      | T
+                      | {
+                          exercise?: T;
+                          sets?: T;
+                          reps?: T;
+                          restTime?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "programme-phases_select".
- */
-export interface ProgrammePhasesSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  order?: T;
-  days?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "programme-days_select".
- */
-export interface ProgrammeDaysSelect<T extends boolean = true> {
-  title?: T;
-  dayNumber?: T;
-  description?: T;
-  workouts?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "workouts_select".
- */
-export interface WorkoutsSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  video?: T;
-  videoUrl?: T;
-  duration?: T;
-  exercises?: T;
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1142,10 +1083,6 @@ export interface WorkoutsSelect<T extends boolean = true> {
 export interface ExercisesSelect<T extends boolean = true> {
   name?: T;
   description?: T;
-  sets?: T;
-  reps?: T;
-  restTime?: T;
-  video?: T;
   image?: T;
   updatedAt?: T;
   createdAt?: T;
