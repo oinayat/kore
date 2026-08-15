@@ -22,6 +22,9 @@ importers:
       "@hugeicons/react":
         specifier: ^1.1.9
         version: 1.1.9(react@19.2.4)
+      "@mux/mux-node":
+        specifier: ^15.0.0
+        version: 15.0.0
       "@mux/mux-player-react":
         specifier: ^3.13.2
         version: 3.13.2(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -41,6 +44,9 @@ importers:
         specifier: 3.86.0
         version: 3.86.0(@faceless-ui/modal@3.0.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(@faceless-ui/scroll-info@2.0.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(@payloadcms/next@3.86.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.56.0)(next@16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4))(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3))(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4))(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)(yjs@13.6.32)
       "@payloadcms/storage-s3":
+        specifier: 3.86.0
+        version: 3.86.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4))(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+      "@payloadcms/ui":
         specifier: 3.86.0
         version: 3.86.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.2.12(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.77.4))(payload@3.86.0(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
       "@phosphor-icons/react":
@@ -2121,6 +2127,13 @@ packages:
       {
         integrity: sha512-4wpH6dYybyZhqLn9qGn/+67Z8MZnQRAdqTFEEZw2bx61M9q01uPYYHxd8qwOnYtUGEeafsdTwVHVxKHGD3oc1A==,
       }
+
+  "@mux/mux-node@15.0.0":
+    resolution:
+      {
+        integrity: sha512-3b3qfcLKPDqbIVHqcGjUtI521N91QEKGu2S2Qv91TQ1v8U4WZHAsM/l4Xl9MJ66+sHH0bC6otUX18Z5HAk3QBA==,
+      }
+    hasBin: true
 
   "@mux/mux-player-react@3.13.2":
     resolution:
@@ -9973,6 +9986,8 @@ snapshots:
   "@mux/mux-data-google-ima@0.3.17":
     dependencies:
       mux-embed: 5.18.1
+
+  "@mux/mux-node@15.0.0": {}
 
   "@mux/mux-player-react@3.13.2(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
     dependencies:
