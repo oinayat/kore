@@ -1,51 +1,51 @@
 # Product Context: Kore
 
-**Purpose**: Fitness coaching platform enabling professionals to build/manage online businesses independently (present services, sell programmes, deliver content, manage customers).
+## Purpose
 
-**Problems Solved**:
+A fitness coaching platform enabling professionals to build and manage online businesses independently—presenting services, selling programmes, delivering content, and managing customers without developer intervention.
 
-- **Coaches**: Eliminates disconnected tools (websites, payments, video, CRM) by unifying capabilities.
-- **Customers**: Provides simple, professional experience for browsing, purchasing, accessing content, and tracking resources.
+## The Problem Solved
 
-**UX Goals**:
+- **For Coaches**: Eliminates the need for disconnected tools (separate website, payment gateway, video host, CRM) by unifying them into one managed system.
+- **For Customers**: Replaces fragmented, clunky experiences with a simple, professional journey for browsing, purchasing, and accessing content.
 
-- **Feelings**: Professionalism, trust, motivation, simplicity, progress.
-- **Rules**: Max 3 primary dashboard actions; plain language (no jargon); immediate feedback on all actions.
+## Core Vision
 
-**Business Goals**: Increase revenue, reduce manual processes, efficient delivery, stronger customer relationships, scalable presence.
+To create a reusable, scalable foundation for modern online fitness businesses, supporting future SaaS-style growth beyond a single coach.
 
-**Experience Principles**:
+## Experience Principles
 
-- **Simplicity**: Complex systems feel simple (straightforward admin tasks).
-- **Trust**: Quality communicated via design, performance, reliability, security.
-- **Independence**: Non-technical users manage operations without developer help.
-- **Growth**: Supports expansion (programmes, customers, content, new models).
+- **Simplicity**: Complex systems must feel simple. Admin tasks should be straightforward and intuitive.
+- **Trust**: Quality is communicated through design, performance, reliability, and security.
+- **Independence**: Non-technical users must manage operations (content, branding, navigation) without developer help.
+- **Growth**: The architecture must support expansion in users, content, and business models.
 
-**User Expectations**:
+## User Goals & Expectations
 
-- **Coaches**: Update content, manage programmes/resources/customers, control business info, edit navigation/footer/branding, add new pages from reusable blocks, review enquiries. **Constraint**: No direct messaging (email/external only) — the enquiry form is the sanctioned contact channel, routed to an admin inbox for manual email follow-up.
-- **Customers**: Browse confidently, purchase easily, access content immediately, manage account, polished interaction, submit booking/contact enquiries. **Constraint**: No live chat (email/FAQ support only).
+### Coaches
 
-**Long-Term Vision**: Reusable, scalable foundation for multiple fitness businesses, not limited to single coach.
+- **Manage**: Update content, programmes, resources, and customer data.
+- **Control**: Edit navigation, footer, branding, and add pages via reusable blocks.
+- **Engage**: Review enquiries (email-based follow-up; no direct messaging or live chat).
+- **Expectation**: The admin panel is self-explanatory, requiring no training.
 
-**Job Requirements Traceability** (original client brief → system representation):
+### Customers
 
-| Requirement                         | Representation                                                                                                                                 |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Modern, premium website             | Design system (Tailwind v4, shadcn/ui) + configurable page builder                                                                             |
-| Easy to update without a developer  | Payload admin: Globals (nav/footer/branding), Pages blocks, field descriptions/grouping                                                        |
-| YouTube channel setup/branding      | External deliverable — not a software feature, out of system scope                                                                             |
-| Secure payments                     | Stripe Checkout + webhook-verified `Purchases` (Phase 3)                                                                                       |
-| Members-only area                   | Auth + dashboard + purchase-gated access (Phase 2/3)                                                                                           |
-| Online fitness programmes           | `Programmes` / `ProgrammePhases` / `ProgrammeDays` collections                                                                                 |
-| Workout videos                      | `Workouts` / `Exercises` + `private-media` (purchase-gated)                                                                                    |
-| Nutrition guides                    | `NutritionGuides` collection (Phase 5)                                                                                                         |
-| Testimonials                        | `Testimonials` collection                                                                                                                      |
-| About                               | `Pages` (blocks-driven, Phase 5)                                                                                                               |
-| Contact                             | `Pages` + `ContactForm` block (Phase 5)                                                                                                        |
-| Booking/enquiry form                | `Enquiries` collection + `ContactForm` block + server action (Phase 5)                                                                         |
-| FAQs                                | `Faqs` collection                                                                                                                              |
-| Connect social media accounts       | `SiteSettings` global — social links (Phase 5)                                                                                                 |
-| Mobile-friendly, fast, SEO-friendly | Responsive polish + existing SEO patterns (Phase 4B)                                                                                           |
-| Platform recommendation             | Answered by the architecture itself (Next.js + Payload chosen deliberately over WordPress/Kajabi/Wix)                                          |
-| Training so coach can self-manage   | Admin UX design itself: field descriptions, grouping, custom dashboard guidance (Phase 5) — the software's substitute for ongoing hand-holding |
+- **Discover**: Browse programmes and content with confidence.
+- **Purchase**: Smooth, secure checkout flow.
+- **Access**: Immediate access to purchased content.
+- **Support**: Contact via enquiry form (email only; no live chat).
+
+## Business Goals
+
+- Increase revenue through streamlined sales.
+- Reduce manual administrative processes.
+- Deliver content efficiently at scale.
+- Strengthen customer relationships.
+- Build a scalable, marketable presence.
+
+## Key Constraints
+
+- **No Live Chat**: Support is handled via email/enquiry form only.
+- **No Direct Messaging**: Coaches and customers do not chat directly; communication is managed through the admin inbox.
+- **External Deliverables**: YouTube channel setup/branding is a service, not a software feature.
