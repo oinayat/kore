@@ -359,27 +359,23 @@ export interface Programme {
                   [k: string]: unknown;
                 } | null;
                 /**
-                 * Make this workout video publicly accessible as a free preview (like Udemy). Purchase not required.
+                 * Make this workout video publicly accessible as a free preview. Purchase not required.
                  */
                 isPreview?: boolean | null;
-                /**
-                 * Mux Direct Upload id. Set when upload is initiated.
-                 */
-                muxUploadId?: string | null;
-                /**
-                 * Mux asset id. Set once Mux has ingested the video.
-                 */
-                muxAssetId?: string | null;
-                /**
-                 * Mux signed playback id. Used to mint short-lived playback tokens.
-                 */
-                muxPlaybackId?: string | null;
-                /**
-                 * Mux processing status. Updated automatically via webhook.
-                 */
-                muxStatus?:
-                  | ("none" | "waiting" | "preparing" | "ready" | "errored")
-                  | null;
+                video?: {
+                  uploadId?: string | null;
+                  assetId?: string | null;
+                  playbackId?: string | null;
+                  status?:
+                    | (
+                        | "none"
+                        | "uploading"
+                        | "processing"
+                        | "ready"
+                        | "errored"
+                      )
+                    | null;
+                };
                 /**
                  * Exercises in this workout, in order. Pick from the library and set sets/reps here.
                  */
@@ -1054,10 +1050,14 @@ export interface ProgrammesSelect<T extends boolean = true> {
                     title?: T;
                     description?: T;
                     isPreview?: T;
-                    muxUploadId?: T;
-                    muxAssetId?: T;
-                    muxPlaybackId?: T;
-                    muxStatus?: T;
+                    video?:
+                      | T
+                      | {
+                          uploadId?: T;
+                          assetId?: T;
+                          playbackId?: T;
+                          status?: T;
+                        };
                     exercises?:
                       | T
                       | {

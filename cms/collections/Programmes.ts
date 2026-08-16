@@ -152,58 +152,30 @@ export const Programmes: CollectionConfig = {
                   defaultValue: false,
                   admin: {
                     description:
-                      "Make this workout video publicly accessible as a free preview (like Udemy). Purchase not required.",
+                      "Make this workout video publicly accessible as a free preview. Purchase not required.",
                   },
                 },
                 {
-                  name: "muxUploadId",
-                  type: "text",
-                  admin: {
-                    readOnly: true,
-                    description:
-                      "Mux Direct Upload id. Set when upload is initiated.",
-                    condition: (data, siblingData) =>
-                      Boolean(siblingData?.muxUploadId),
-                  },
-                },
-                {
-                  name: "muxAssetId",
-                  type: "text",
-                  admin: {
-                    readOnly: true,
-                    description:
-                      "Mux asset id. Set once Mux has ingested the video.",
-                    condition: (data, siblingData) =>
-                      Boolean(siblingData?.muxAssetId),
-                  },
-                },
-                {
-                  name: "muxPlaybackId",
-                  type: "text",
-                  admin: {
-                    readOnly: true,
-                    description:
-                      "Mux signed playback id. Used to mint short-lived playback tokens.",
-                    condition: (data, siblingData) =>
-                      Boolean(siblingData?.muxPlaybackId),
-                  },
-                },
-                {
-                  name: "muxStatus",
-                  type: "select",
-                  defaultValue: "none",
-                  options: [
-                    { label: "No video", value: "none" },
-                    { label: "Waiting for upload", value: "waiting" },
-                    { label: "Preparing", value: "preparing" },
-                    { label: "Ready", value: "ready" },
-                    { label: "Errored", value: "errored" },
+                  name: "video",
+                  type: "group",
+                  admin: { hidden: true },
+                  fields: [
+                    { name: "uploadId", type: "text" },
+                    { name: "assetId", type: "text" },
+                    { name: "playbackId", type: "text" },
+                    {
+                      name: "status",
+                      type: "select",
+                      defaultValue: "none",
+                      options: [
+                        { label: "No video", value: "none" },
+                        { label: "Uploading", value: "uploading" },
+                        { label: "Processing", value: "processing" },
+                        { label: "Ready", value: "ready" },
+                        { label: "Errored", value: "errored" },
+                      ],
+                    },
                   ],
-                  admin: {
-                    readOnly: true,
-                    description:
-                      "Mux processing status. Updated automatically via webhook.",
-                  },
                 },
                 {
                   name: "exercises",
@@ -227,16 +199,12 @@ export const Programmes: CollectionConfig = {
                     {
                       name: "sets",
                       type: "number",
-                      admin: {
-                        description: "Number of sets, e.g. 4.",
-                      },
+                      admin: { description: "Number of sets, e.g. 4." },
                     },
                     {
                       name: "reps",
                       type: "number",
-                      admin: {
-                        description: "Number of reps per set, e.g. 8.",
-                      },
+                      admin: { description: "Number of reps per set, e.g. 8." },
                     },
                     {
                       name: "restTime",
