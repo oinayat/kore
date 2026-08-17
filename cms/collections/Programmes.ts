@@ -158,7 +158,14 @@ export const Programmes: CollectionConfig = {
                 {
                   name: "video",
                   type: "group",
-                  admin: { hidden: true },
+                  label: "Video",
+                  admin: {
+                    description:
+                      "Coach-facing video management. Upload and manage the workout video here.",
+                    components: {
+                      Field: "/cms/admin/components/VideoField",
+                    },
+                  },
                   fields: [
                     { name: "uploadId", type: "text" },
                     { name: "assetId", type: "text" },

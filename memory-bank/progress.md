@@ -13,18 +13,14 @@
 - **Content Management**: Page builder with reusable blocks, Globals (Header/Footer/SiteSettings), Nutrition Guides, Enquiries.
 - **Branding**: Full KORE brand system (components, admin UI, favicons).
 - **Email**: Resend adapter configured and DNS verified (admin password-reset flow working).
-- **Video**: Mux architecture decided; test player proof-of-concept complete.
+- **Video**: Mux architecture decided; **production upload/webhook/playback pipeline implemented** (coach-facing Payload Video field, `POST /api/mux/upload`, `POST /api/mux/webhook`, `GET /api/mux/playback`, `<WorkoutVideo>` frontend abstraction, seed fix).
 - **Routing**: Single-canonical CMS routing implemented.
 
 ## Remaining Tasks
 
 ### High Priority (Current Focus)
 
-- [ ] **Mux Video Streaming (Production Flow)**:
-  - Add Mux environment variables to `.env.example`.
-  - Implement video upload/asset pipeline (map `private-media` to Mux assets).
-  - Build entitlement guard route (auth → purchase check → signed playback token).
-  - Replace test player with production integration.
+- [ ] **Mux Video (verify end-to-end)**: add real credentials to `.env.local`; confirm live upload + webhook delivery + entitlement playback work.
 - [ ] **Seed Images**: Implement remote URL strategy for Unsplash/Pexels images (replace in-memory solid-color PNGs).
 
 ### Phase 4B (Next)
@@ -43,7 +39,7 @@
 
 - **Shared Database**: Preview and production share the same Neon database (acceptable for demo, needs separation for production).
 - **Email Gaps**: Resend is verified, but no custom purchase/confirmation emails are sent yet.
-- **Video Gaps**: Mux player works, but no upload pipeline or entitlement flow exists.
+- **Video Gaps**: End-to-end flow needs real Mux credentials in `.env.local`; admin preview auth in VideoField relies on Payload cookie in `/api/mux/playback` route (verify for admin sessions).
 - **Admin UI**: No custom admin dashboard welcome view (intentional).
 
 ## Constraints

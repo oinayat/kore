@@ -362,6 +362,9 @@ export interface Programme {
                  * Make this workout video publicly accessible as a free preview. Purchase not required.
                  */
                 isPreview?: boolean | null;
+                /**
+                 * Coach-facing video management. Upload and manage the workout video here.
+                 */
                 video?: {
                   uploadId?: string | null;
                   assetId?: string | null;

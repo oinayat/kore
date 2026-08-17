@@ -100,3 +100,73 @@
 
 - Reduce complexity, improve maintainability, support growth.
 - Avoid premature abstraction; fit existing patterns.
+
+## Mux Video Implementation Pattern
+
+### Strict Isolation Layers
+
+```
+lib/mux/          ← External service plumbing/config only (Mux client)
+  client.ts       ← Mux singleton
+  upload.ts       ← createDirectUpload (server helper)
+  playback.ts     ← signPlaybackToken (signed JWT)
+  webhook.ts      ← verifyWebhookEvent (signature unwrapping)
+
+features/video/   ← Domain/business logic using lib/mux/ only
+  lib/types.ts    ← VideoStatus + WorkoutVideo + passthrough types
+  lib/state.ts    ← Pure idempotent status state machine (nextVideoStatus)
+  lib/repository.ts ← Find/update workout.video inside a Programme document
+  lib/upload.ts   ← createVideoUpload (server, Point 9/10, uses lib/mux/upload)
+  lib/webhook.ts  ← handleWebhookEvent (source of truth, Point 11, uses lib/mux/webhook)
+  lib/playback.ts ← resolvePlayback (entitlement → token, Point 13)
+  components/workout-video.tsx ← <WorkoutVideo video={...}> (Point 13, client)
+
+cms/admin/components/VideoField.tsx   ← Coach-facing Payload field (Point 8)
+  - useField, derives dayId from path, real UX for upload/processing/ready/replace
+
+### Data Model (single source of truth)
+
+`Programme → phases[] → days[] → workout → video { uploadId, assetId, playbackId, status }`
+
+- Mux identifiers (`uploadId`, `assetId`, `playbackId`) are internal details.
+- Application reasoning uses only the `video` group + `status`.
+- The `workout.video` group is the coach-facing source of truth (never Mux IDs).
+
+### Webhook is Source of Truth (Point 11)
+
+1. POST `/app/api/mux/webhook` verifies signature via `mux.webhooks.verifySignature` over raw body.
+2. Parses event → extracts `data.passthrough = { programmeId, dayId }`.
+3. Loads programme, finds the day's workout.
+4. Applies pure idempotent transition: `nextVideoStatus(current, eventType)` (never downgrades status).
+5. Persists result back to `workout.video` (asset ready → stores playbackId).
+6. The webhook—not the browser—decides when the video is ready.
+
+### Idempotent State Machine (Point 14)
+
+```
+
+none → uploading → processing → ready
+↘ ↘
+errored errored
+
+```
+
+- Only forward transitions allowed → no race conditions from duplicate/out-of-order webhooks.
+- A late `processing` event cannot override an already-`ready` video.
+
+### Upload Flow (Points 9 & 10)
+
+1. Coach clicks "Upload workout video" in Payload admin.
+2. Server (`POST /api/mux/upload`) reads `isPreview` from the workout (cannot be spoofed), then:
+   - Creates Mux Direct Upload with `new_asset_settings.passthrough = { programmeId, dayId }`
+   - Persists `workout.video = { uploadId, status: "uploading" }`
+3. Browser receives `{ url, uploadId }` and uploads directly to Mux via `<MuxUploader>`.
+
+### Entitlement-Gated Playback (Points 12 & 13)
+
+`GET /app/api/mux/playback?programmeId=&dayId=`:
+- Public preview (`workout.isPreview === true`) → playback id, no token.
+- Purchased video → authenticated user with a completed `Purchases` record → short-lived signed token.
+- Admin/coach → may preview any video they own (content owners bypass purchase check).
+- Kore decides entitlement; Mux only delivers. Client never supplies a token.
+```

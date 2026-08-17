@@ -52,7 +52,7 @@ export default async function DashboardProgrammePage({ params }: PageProps) {
     <div className="container mx-auto px-4 py-12">
       <h1 className="text-3xl font-bold tracking-tight">{programme.title}</h1>
       <p className="mt-2 text-sm text-muted-foreground">Members area</p>
-      <ProgrammeContent phases={programme.phases} />
+      <ProgrammeContent programmeId={programme.id} phases={programme.phases} />
     </div>
   );
 }

@@ -45,7 +45,7 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
         </div>
       )}
 
-      <ProgrammeContent phases={programme.phases} />
+      <ProgrammeContent programmeId={programme.id} phases={programme.phases} />
     </div>
   );
 }

@@ -179,7 +179,7 @@ async function seed() {
                   title: day.workout.title,
                   description: richText(day.workout.description),
                   isPreview: false,
-                  muxStatus: "none",
+                  video: { status: "none" },
                   exercises: day.workout.exerciseKeys.map((key) => ({
                     exercise: exerciseMap.get(key)!,
                     sets: 4,

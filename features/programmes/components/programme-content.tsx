@@ -1,16 +1,23 @@
 import type { Programme } from "@/payload-types";
 
+import WorkoutVideo from "@/features/video/components/workout-video";
+
 type ProgrammePhase = NonNullable<Programme["phases"]>[number];
 
 type ProgrammeContentProps = {
+  programmeId: number;
   phases: Programme["phases"];
 };
 
 /**
- * Renders the phases → days → workouts structure of a programme.
+ * Renders the phases → days → workouts structure of a programme, including
+ * each workout's video (via the clean `<WorkoutVideo>` abstraction).
  * Shared by the public programme page and the member workout viewer.
  */
-export default function ProgrammeContent({ phases }: ProgrammeContentProps) {
+export default function ProgrammeContent({
+  programmeId,
+  phases,
+}: ProgrammeContentProps) {
   const items = phases ?? [];
 
   if (items.length === 0) {
@@ -53,9 +60,20 @@ export default function ProgrammeContent({ phases }: ProgrammeContentProps) {
                           No workout added yet.
                         </p>
                       ) : (
-                        <p className="mt-3 text-sm text-muted-foreground">
-                          {workout.title}
-                        </p>
+                        <>
+                          <p className="mt-3 text-sm text-muted-foreground">
+                            {workout.title}
+                          </p>
+
+                          <div className="mt-4">
+                            <WorkoutVideo
+                              programmeId={programmeId}
+                              dayId={day.id ?? ""}
+                              status={workout.video?.status ?? "none"}
+                              playbackId={workout.video?.playbackId ?? null}
+                            />
+                          </div>
+                        </>
                       )}
                     </div>
                   );

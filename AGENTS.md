@@ -55,3 +55,11 @@ React Hook Form APIs and patterns may differ from your training data. Before wri
 Zod APIs and validation patterns may differ from your training data. Before writing Zod code, query the official Zod documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
 
 <!-- END:zod-agent-rules -->
+
+<!-- BEGIN:mux-agent-rules -->
+
+# This is NOT the Mux you know
+
+Mux APIs and integration patterns may differ from your training data. Before writing Mux code, query the official Mux documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
+
+<!-- END:mux-agent-rules -->
