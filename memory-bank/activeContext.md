@@ -8,7 +8,7 @@
 
 Completed the core Mux video pipeline:
 
-- **Data model wired**: `workout.video { uploadId, assetId, playbackId, status }` group is now a real coach-facing Payload field (`cms/admin/components/VideoField.tsx`), no longer `hidden`.
+- **Data model wired**: `workout.video { uploadId, assetId, playbackId, status }` group is now a real coach-facing Payload field (`cms/admin/components/video-field.tsx`), no longer `hidden`.
 - **Upload**: `POST /api/mux/upload` creates a Mux Direct Upload server-side, attaches app metadata (`passthrough = { programmeId, dayId }`), persists `uploading`, returns signed URL. The browser uploads direct to Mux via `<MuxUploader>`.
 - **Webhook**: `POST /api/mux/webhook` verifies the Mux signature over the raw body, and via a pure idempotent state machine (`features/video/lib/state.ts`) updates `workout.video` — the webhook is the source of truth for `processing`/`ready`. Handles duplicate/out-of-order events (Point 15).
 - **Playback**: `GET /api/mux/playback` enforces entitlement (auth → `Purchases` check) and mints short-lived signed tokens for purchased content; public previews return a public playback id; admins/coaches may preview any video.

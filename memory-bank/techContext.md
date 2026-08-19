@@ -31,7 +31,7 @@ pnpm migrate      # Run DB migrations
   - Direct Upload: `mux.video.uploads.create({ cors_origin, new_asset_settings: { playback_policies, passthrough } })`
   - Webhook verification: `mux.webhooks.verifySignature(body, headers, secret)` (used via `unwrap` helper).
   - Signed playback: `mux.jwt.signPlaybackId(playbackId, { keyId, keySecret, expiration })`.
-- **Payload Custom Field**: `cms/admin/components/VideoField.tsx`
+- **Payload Custom Field**: `cms/admin/components/video-field.tsx`
   - Uses `useField` hook with path-derived `dayId` (`{ programmeId, dayId }` from URL).
   - Real UX: upload → processing → ready → replace states with Mux progress/events.
 - **Route Structure** (`/app/api/mux/*/route.ts`):

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import MuxPlayer from "@mux/mux-player-react";
 import MuxUploader from "@mux/mux-uploader-react";
-import type { GroupFieldClientComponent } from "payload";
 import { useDocumentInfo, useField, useForm } from "@payloadcms/ui";
+import type { GroupFieldClientComponent } from "payload";
+import { useEffect, useState } from "react";
 
 type VideoValue = {
   uploadId?: string | null;
@@ -24,7 +24,7 @@ type VideoValue = {
  * server created the Direct Upload and attached the app metadata, and the
  * webhook drives the `processing`/`ready` states (Point 11).
  */
-export const VideoField: GroupFieldClientComponent = ({ path }) => {
+const VideoField: GroupFieldClientComponent = ({ path }) => {
   const { value, setValue } = useField<VideoValue>({ path });
   const { getDataByPath } = useForm();
   const { id: programmeId } = useDocumentInfo();
@@ -221,3 +221,5 @@ function usePlaybackToken(
 
   return { token };
 }
+
+export default VideoField;

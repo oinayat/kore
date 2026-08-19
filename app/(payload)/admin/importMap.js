@@ -21,7 +21,7 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
-import { default as default_e452b9e96caea84b3da8000a93a0cf5a } from "../../../cms/admin/components/VideoField";
+import { default as default_bdb0393d6d0fa2d77207d0284ebec339 } from "../../../cms/admin/components/video-field";
 import { default as default_e5bbcbe49e8eb376b6acf77066dcc669 } from "../../../cms/admin/components/Icon";
 import { default as default_c62c6638166c249fc18010c39f511c85 } from "../../../cms/admin/components/Logo";
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from "@payloadcms/storage-s3/client";
@@ -75,8 +75,8 @@ export const importMap = {
     BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient":
     ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
-  "/cms/admin/components/VideoField#default":
-    default_e452b9e96caea84b3da8000a93a0cf5a,
+  "/cms/admin/components/video-field#default":
+    default_bdb0393d6d0fa2d77207d0284ebec339,
   "/cms/admin/components/Icon#default":
     default_e5bbcbe49e8eb376b6acf77066dcc669,
   "/cms/admin/components/Logo#default":

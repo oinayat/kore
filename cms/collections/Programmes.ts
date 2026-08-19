@@ -163,7 +163,7 @@ export const Programmes: CollectionConfig = {
                     description:
                       "Coach-facing video management. Upload and manage the workout video here.",
                     components: {
-                      Field: "/cms/admin/components/VideoField",
+                      Field: "/cms/admin/components/video-field",
                     },
                   },
                   fields: [

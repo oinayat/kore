@@ -121,7 +121,7 @@ features/video/   ← Domain/business logic using lib/mux/ only
   lib/playback.ts ← resolvePlayback (entitlement → token, Point 13)
   components/workout-video.tsx ← <WorkoutVideo video={...}> (Point 13, client)
 
-cms/admin/components/VideoField.tsx   ← Coach-facing Payload field (Point 8)
+cms/admin/components/video-field.tsx   ← Coach-facing Payload field (Point 8)
   - useField, derives dayId from path, real UX for upload/processing/ready/replace
 
 ### Data Model (single source of truth)
