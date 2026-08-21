@@ -162,18 +162,36 @@ export const Programmes: CollectionConfig = {
                   admin: {
                     description:
                       "Coach-facing video management. Upload and manage the workout video here.",
-                    components: {
-                      Field: "/cms/admin/components/video-field",
-                    },
                   },
                   fields: [
-                    { name: "uploadId", type: "text" },
-                    { name: "assetId", type: "text" },
-                    { name: "playbackId", type: "text" },
+                    {
+                      name: "uploadId",
+                      type: "text",
+                      admin: {
+                        hidden: true,
+                      },
+                    },
+                    {
+                      name: "assetId",
+                      type: "text",
+                      admin: {
+                        hidden: true,
+                      },
+                    },
+                    {
+                      name: "playbackId",
+                      type: "text",
+                      admin: {
+                        hidden: true,
+                      },
+                    },
                     {
                       name: "status",
                       type: "select",
                       defaultValue: "none",
+                      admin: {
+                        hidden: true,
+                      },
                       options: [
                         { label: "No video", value: "none" },
                         { label: "Uploading", value: "uploading" },
@@ -181,6 +199,15 @@ export const Programmes: CollectionConfig = {
                         { label: "Ready", value: "ready" },
                         { label: "Errored", value: "errored" },
                       ],
+                    },
+                    {
+                      name: "videoActions",
+                      type: "ui",
+                      admin: {
+                        components: {
+                          Field: "/cms/admin/components/video-field",
+                        },
+                      },
                     },
                   ],
                 },

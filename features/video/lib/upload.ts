@@ -16,9 +16,12 @@ export type CreateVideoUploadInput = {
 export type CreateVideoUploadResult = {
   url: string;
   uploadId: string;
+  document: Programme;
 };
 
-/** Reads the workout (and its `isPreview`) for a day, or null when absent. */
+/**
+ * Reads the workout for a day and returns its preview setting.
+ */
 function findWorkout(
   programme: Programme,
   dayId: string,
@@ -26,23 +29,19 @@ function findWorkout(
   for (const phase of programme.phases ?? []) {
     for (const day of phase.days ?? []) {
       if (day?.id === dayId && day.workout) {
-        return { isPreview: day.workout.isPreview ?? false };
+        return {
+          isPreview: day.workout.isPreview ?? false,
+        };
       }
     }
   }
+
   return null;
 }
 
 /**
- * Creates a Mux Direct Upload for a workout's video and records the in-flight
- * upload state on the workout (Point 9 + Point 10).
- *
- * The server:
- *  - resolves the day to confirm it exists and reads `isPreview` (so the
- *    signed/public playback policy cannot be spoofed by the client),
- *  - creates the Mux Direct Upload with the application metadata attached,
- *  - persists `{ uploadId, status: "uploading" }` on the workout,
- *  - returns the signed upload URL for the browser to upload directly to Mux.
+ * Creates the Mux Direct Upload and persists the initial video state
+ * on the current Payload draft.
  */
 export async function createVideoUpload(
   input: CreateVideoUploadInput,
@@ -53,6 +52,7 @@ export async function createVideoUpload(
   const programme = await payload.findByID({
     collection: "programmes",
     id: input.programmeId,
+    draft: true,
     overrideAccess: true,
     depth: 0,
   });
@@ -62,6 +62,7 @@ export async function createVideoUpload(
   }
 
   const workout = findWorkout(programme, input.dayId);
+
   if (!workout) {
     throw new Error("Day workout not found");
   }
@@ -76,12 +77,25 @@ export async function createVideoUpload(
     siteUrl: options.siteUrl,
   });
 
-  await updateWorkoutVideo(
+  const document = await updateWorkoutVideo(
     input.programmeId,
     input.dayId,
-    { uploadId: upload.uploadId, status: "uploading" },
+    {
+      uploadId: upload.uploadId,
+      assetId: null,
+      playbackId: null,
+      status: "uploading",
+    },
     payload,
   );
 
-  return { url: upload.url, uploadId: upload.uploadId };
+  if (!document) {
+    throw new Error("Failed to save workout video state");
+  }
+
+  return {
+    url: upload.url,
+    uploadId: upload.uploadId,
+    document,
+  };
 }
