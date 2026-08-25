@@ -1,12 +1,14 @@
 "use client";
 
-import type { Programme } from "@/payload-types";
+import MuxPlayer from "@mux/mux-player-react";
 import MuxUploader from "@mux/mux-uploader-react";
 import { VideoIcon } from "@phosphor-icons/react/dist/ssr";
 import type { GroupFieldClientComponent } from "payload";
 import { useState } from "react";
 
 import { useDocumentInfo, useField, useForm } from "@payloadcms/ui";
+
+import type { Programme } from "@/payload-types";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,7 +18,7 @@ type VideoValue = {
   uploadId?: string | null;
   assetId?: string | null;
   playbackId?: string | null;
-  status?: "none" | "uploading" | "processing" | "ready" | "errored" | null;
+  status?: "none" | "uploading" | "ready" | "errored" | null;
 };
 
 type UploadResponse = {
@@ -55,6 +57,7 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
 
     setError(null);
     setCreatingUpload(true);
+    setProgress(0);
 
     try {
       const response = await fetch("/api/mux/upload", {
@@ -75,17 +78,22 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
       const result = (await response.json()) as UploadResponse;
 
       /*
-       * The server has already persisted the video state.
+       * IMPORTANT:
        *
-       * Tell Payload's Admin document editor about the new
-       * saved document so it does not consider the server update
-       * an external/untracked document modification.
+       * The server has already persisted:
+       *
+       * status = uploading
+       * uploadId = ...
+       *
+       * Tell Payload Admin that this is now the saved
+       * document state. This prevents the
+       * "Document modified" warning.
        */
       updateSavedDocumentData(result.document);
 
       /*
-       * Keep this field's form state in sync so the uploader
-       * can immediately render using the returned upload ID.
+       * Update the local field immediately so the
+       * Mux uploader appears without waiting for anything.
        */
       setValue({
         ...video,
@@ -170,9 +178,17 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
           <p className="text-sm text-muted-foreground">Preparing upload...</p>
         )}
 
-        {status !== "none" && status !== "uploading" && (
-          <p className="text-sm text-muted-foreground">
-            Video status: {status}
+        {status === "ready" && video.playbackId && (
+          <MuxPlayer
+            playbackId={video.playbackId}
+            streamType="on-demand"
+            controls
+          />
+        )}
+
+        {status === "errored" && (
+          <p className="text-sm text-destructive">
+            Video processing failed. Please upload the video again.
           </p>
         )}
       </CardContent>

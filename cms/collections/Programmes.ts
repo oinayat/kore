@@ -195,7 +195,6 @@ export const Programmes: CollectionConfig = {
                       options: [
                         { label: "No video", value: "none" },
                         { label: "Uploading", value: "uploading" },
-                        { label: "Processing", value: "processing" },
                         { label: "Ready", value: "ready" },
                         { label: "Errored", value: "errored" },
                       ],

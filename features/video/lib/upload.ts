@@ -19,9 +19,6 @@ export type CreateVideoUploadResult = {
   document: Programme;
 };
 
-/**
- * Reads the workout for a day and returns its preview setting.
- */
 function findWorkout(
   programme: Programme,
   dayId: string,
@@ -39,10 +36,6 @@ function findWorkout(
   return null;
 }
 
-/**
- * Creates the Mux Direct Upload and persists the initial video state
- * on the current Payload draft.
- */
 export async function createVideoUpload(
   input: CreateVideoUploadInput,
   options: { siteUrl: string },

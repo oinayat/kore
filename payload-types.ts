@@ -369,15 +369,7 @@ export interface Programme {
                   uploadId?: string | null;
                   assetId?: string | null;
                   playbackId?: string | null;
-                  status?:
-                    | (
-                        | "none"
-                        | "uploading"
-                        | "processing"
-                        | "ready"
-                        | "errored"
-                      )
-                    | null;
+                  status?: ("none" | "uploading" | "ready" | "errored") | null;
                 };
                 /**
                  * Exercises in this workout, in order. Pick from the library and set sets/reps here.
