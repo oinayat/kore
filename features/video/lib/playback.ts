@@ -9,12 +9,12 @@ import type { CurrentUser } from "@/lib/auth/session";
 import { signPlaybackToken } from "@/lib/mux/playback";
 
 export type PlaybackResult =
-  | { ok: true; playbackId: string; token: string | null }
+  | { ok: true; playbackId: string; token: string }
   | { ok: false; reason: "not-found" | "not-ready" | "unauthorized" };
 
 type WorkoutVideoMaybe = {
   playbackId?: string | null;
-  status?: "none" | "uploading" | "processing" | "ready" | "errored" | null;
+  status?: "none" | "uploading" | "ready" | "errored" | null;
 };
 
 /** Reads a day's workout video + isPreview from a programme, or null. */
@@ -36,16 +36,17 @@ function findWorkout(
 }
 
 /**
- * Resolves whether the caller may play a workout's video and, if so, mints the
- * delivery token (docs/video-streaming.md).
+ * Resolves whether the caller may play a workout's video and, if so, mints a
+ * short-lived signed playback token.
  *
- * Kore decides who may watch (entitlement); Mux only securely delivers. Two
- * paths:
- *  - Public preview (`isPreview`): no purchase required, no token (public
- *    Mux playback).
- *  - Purchased programme video: requires an authenticated user with a
- *    completed purchase; then returns a short-lived signed playback token.
+ * Kore decides who may watch:
+ *  - Preview videos (`isPreview`): no purchase required, but playback is still
+ *    protected with a signed Mux token.
+ *  - Admin/coach users: may preview any workout video with a signed token.
+ *  - Purchased programme videos: require an authenticated user with completed
+ *    programme access and return a signed Mux playback token.
  *
+ * Mux securely delivers the video after Kore authorizes access.
  * Access is always decided server-side — the client can never supply a token.
  */
 export async function resolvePlayback(
@@ -79,7 +80,11 @@ export async function resolvePlayback(
 
   // Public preview — no entitlement, no token.
   if (workout.isPreview) {
-    return { ok: true, playbackId, token: null };
+    return {
+      ok: true,
+      playbackId,
+      token: await signPlaybackToken(playbackId, TOKEN_OPTIONS),
+    };
   }
 
   // Content owners (admin/coach) may preview any video in the admin.

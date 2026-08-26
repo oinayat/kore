@@ -1,20 +1,18 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SecureVideoPlayer } from "@/features/video/components/secure-video-player";
 import MuxUploader from "@mux/mux-uploader-react";
-import { VideoIcon } from "@phosphor-icons/react/dist/ssr";
-import type { GroupFieldClientComponent } from "payload";
-import { useEffect, useState } from "react";
-
 import {
   useAllFormFields,
   useDocumentInfo,
   useField,
   useForm,
 } from "@payloadcms/ui";
-
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import MuxPlayer from "@mux/mux-player-react";
+import { VideoIcon } from "@phosphor-icons/react/dist/ssr";
+import type { GroupFieldClientComponent } from "payload";
+import { useEffect, useState } from "react";
 
 type VideoStatus = "none" | "uploading" | "ready" | "errored";
 
@@ -238,16 +236,14 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
           <p className="text-sm text-muted-foreground">Preparing upload...</p>
         )}
 
-        {status === "ready" && (
+        {status === "ready" && video.playbackId && (
           <>
-            <MuxPlayer
-              playbackId={video.playbackId as string}
-              metadata={{
-                video_id: video.assetId || "unknown",
-                video_title: "Workout Video Preview",
-              }}
-              playsInline
+            <SecureVideoPlayer
+              playbackId={video.playbackId}
+              programmeId={Number(programmeId)}
+              dayId={dayId!}
             />
+
             <Button
               type="button"
               variant="outline"

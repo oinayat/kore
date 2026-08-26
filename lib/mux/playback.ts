@@ -4,16 +4,16 @@ import mux from "@/lib/mux/client";
 
 /**
  * Returns the signing key id and private key for playback JWTs. These are
- * server-only secrets (`MUX_SIGNING_KEY` / `MUX_PRIVATE_KEY`) and must never
+ * server-only secrets (`MUX_SIGNING_KEY_ID` / `MUX_SIGNING_PRIVATE_KEY`) and must never
  * be exposed to the client (docs/video-streaming.md + .clinerules/06-security).
  */
 function getPlaybackSigningCredentials() {
-  const keyId = process.env.MUX_SIGNING_KEY;
-  const privateKey = process.env.MUX_PRIVATE_KEY;
+  const keyId = process.env.MUX_SIGNING_KEY_ID;
+  const privateKey = process.env.MUX_SIGNING_PRIVATE_KEY;
 
   if (!keyId || !privateKey) {
     throw new Error(
-      "MUX_SIGNING_KEY and MUX_PRIVATE_KEY must be defined in environment variables",
+      "MUX_SIGNING_KEY_ID and MUX_SIGNING_PRIVATE_KEY must be defined in environment variables",
     );
   }
 

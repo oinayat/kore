@@ -17,7 +17,7 @@ Completed the core Mux video pipeline:
 
 ## Immediate Next Steps
 
-1. Add real Mux credentials to `.env.local` (`MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY`, `MUX_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`).
+1. Add real Mux credentials to `.env.local` (`MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`).
 2. Verify end-to-end with a live upload + webhook (local via a tunnel, or a configured Mux webhook URL).
 3. Confirm the admin VideoField preview path works with real playback under admin auth.
 
