@@ -37,7 +37,6 @@ export async function POST(request: Request) {
     return NextResponse.json({
       url: result.url,
       uploadId: result.uploadId,
-      document: result.document,
     });
   } catch (error) {
     console.error("[mux-upload] Failed to create Direct Upload:", error);

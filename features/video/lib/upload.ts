@@ -1,11 +1,10 @@
 import "server-only";
 
-import { getPayload } from "payload";
 import type { Programme } from "@/payload-types";
+import { getPayload } from "payload";
 
-import config from "@payload-config";
 import { createDirectUpload } from "@/lib/mux/upload";
-import { updateWorkoutVideo } from "./repository";
+import config from "@payload-config";
 import type { VideoPassthrough } from "./types";
 
 export type CreateVideoUploadInput = {
@@ -16,7 +15,6 @@ export type CreateVideoUploadInput = {
 export type CreateVideoUploadResult = {
   url: string;
   uploadId: string;
-  document: Programme;
 };
 
 function findWorkout(
@@ -70,25 +68,8 @@ export async function createVideoUpload(
     siteUrl: options.siteUrl,
   });
 
-  const document = await updateWorkoutVideo(
-    input.programmeId,
-    input.dayId,
-    {
-      uploadId: upload.uploadId,
-      assetId: null,
-      playbackId: null,
-      status: "uploading",
-    },
-    payload,
-  );
-
-  if (!document) {
-    throw new Error("Failed to save workout video state");
-  }
-
   return {
     url: upload.url,
     uploadId: upload.uploadId,
-    document,
   };
 }

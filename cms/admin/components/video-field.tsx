@@ -1,6 +1,5 @@
 "use client";
 
-import MuxPlayer from "@mux/mux-player-react";
 import MuxUploader from "@mux/mux-uploader-react";
 import { VideoIcon } from "@phosphor-icons/react/dist/ssr";
 import type { GroupFieldClientComponent } from "payload";
@@ -8,104 +7,122 @@ import { useState } from "react";
 
 import { useDocumentInfo, useField, useForm } from "@payloadcms/ui";
 
-import type { Programme } from "@/payload-types";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+
+type VideoStatus = "none" | "uploading" | "ready" | "errored";
 
 type VideoValue = {
   uploadId?: string | null;
   assetId?: string | null;
   playbackId?: string | null;
-  status?: "none" | "uploading" | "ready" | "errored" | null;
+  status?: VideoStatus | null;
 };
 
 type UploadResponse = {
   url: string;
   uploadId: string;
-  document: Programme;
 };
 
 const VideoField: GroupFieldClientComponent = ({ path }) => {
+  const { getDataByPath } = useForm();
+
+  const { id: programmeId } = useDocumentInfo();
+
+  const dayId = resolveDayId(path, getDataByPath);
   const { value, setValue, readOnly } = useField<VideoValue>({
     path,
   });
 
-  const { getDataByPath } = useForm();
-
-  const { id: programmeId, updateSavedDocumentData } = useDocumentInfo();
-
   const [creatingUpload, setCreatingUpload] = useState(false);
   const [uploadURL, setUploadURL] = useState<string | null>(null);
-  const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
   const video = value ?? {};
   const status = video.status ?? "none";
 
-  const programmeIdNum = programmeId != null ? Number(programmeId) : undefined;
-
-  const dayId = resolveDayId(path, getDataByPath);
-
-  const canUpload = Boolean(programmeIdNum) && Boolean(dayId);
-
   async function startUpload() {
-    if (readOnly || !programmeIdNum || !dayId) {
+    if (readOnly || !programmeId || !dayId) {
       return;
     }
 
+    console.log("[video-test] ================================");
+    console.log("[video-test] START");
+    console.log("[video-test] field path:", path);
+    console.log("[video-test] current Payload value:", value);
+    console.log("[video-test] programmeId:", programmeId);
+
     setError(null);
     setCreatingUpload(true);
-    setProgress(0);
 
     try {
+      /*
+       * Ask our server to create the Mux Direct Upload.
+       *
+       * IMPORTANT:
+       * The server should only create the Mux upload for this test.
+       * It should NOT update the Programme document.
+       */
       const response = await fetch("/api/mux/upload", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          programmeId: programmeIdNum,
+          programmeId: Number(programmeId),
           dayId,
         }),
       });
 
+      console.log("[video-test] API response:", response.status);
+
       if (!response.ok) {
-        throw new Error("Failed to create upload");
+        throw new Error("Failed to create Mux upload");
       }
 
       const result = (await response.json()) as UploadResponse;
 
-      /*
-       * IMPORTANT:
-       *
-       * The server has already persisted:
-       *
-       * status = uploading
-       * uploadId = ...
-       *
-       * Tell Payload Admin that this is now the saved
-       * document state. This prevents the
-       * "Document modified" warning.
-       */
-      updateSavedDocumentData(result.document);
+      console.log("[video-test] Mux upload created");
+      console.log("[video-test] uploadId:", result.uploadId);
+      console.log("[video-test] uploadURL:", result.url);
 
       /*
-       * Update the local field immediately so the
-       * Mux uploader appears without waiting for anything.
+       * THIS IS THE TEST.
+       *
+       * The component is attached directly to:
+       *
+       * phases.X.days.X.workout.video
+       *
+       * Therefore setValue() updates the ENTIRE video group in
+       * Payload's client-side form state.
        */
-      setValue({
+      const uploadingVideo: VideoValue = {
         ...video,
         uploadId: result.uploadId,
         assetId: null,
         playbackId: null,
         status: "uploading",
-      });
+      };
 
+      console.log("[video-test] BEFORE setValue:", uploadingVideo);
+
+      await setValue(uploadingVideo);
+
+      console.log("[video-test] AFTER setValue");
+      console.log("[video-test] Payload value should now be:", uploadingVideo);
+
+      /*
+       * Store the Direct Upload URL only in local React state.
+       *
+       * We do NOT put the URL into the Payload document.
+       */
       setUploadURL(result.url);
-    } catch {
-      setError("Could not start the upload. Please try again.");
+    } catch (error) {
+      console.error("[video-test] FAILED:", error);
+
+      setError(
+        error instanceof Error ? error.message : "Could not start the upload.",
+      );
     } finally {
       setCreatingUpload(false);
     }
@@ -123,7 +140,7 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
             <Button
               type="button"
               onClick={startUpload}
-              disabled={!canUpload || readOnly || creatingUpload}
+              disabled={readOnly || creatingUpload}
               className="w-full"
             >
               {creatingUpload ? (
@@ -136,39 +153,19 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
               )}
             </Button>
 
-            {!canUpload && (
-              <p className="text-sm text-muted-foreground">
-                Save the programme before uploading a video.
-              </p>
-            )}
-
             {error && <p className="text-sm text-destructive">{error}</p>}
           </>
         )}
 
         {status === "uploading" && uploadURL && (
           <>
-            <div className="flex justify-between text-sm">
-              <span>Uploading video...</span>
-
-              <span className="text-muted-foreground">
-                {Math.round(progress)}%
-              </span>
-            </div>
-
-            <Progress value={progress} />
+            <p className="text-sm text-muted-foreground">Uploading video...</p>
 
             <MuxUploader
               endpoint={uploadURL}
               type="bar"
-              onProgress={(event) => {
-                const detail = (
-                  event as {
-                    detail?: unknown;
-                  }
-                ).detail;
-
-                setProgress(Number(detail ?? 0));
+              onSuccess={() => {
+                console.log("[video-test] MUX FILE UPLOAD COMPLETE");
               }}
             />
           </>
@@ -178,23 +175,19 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
           <p className="text-sm text-muted-foreground">Preparing upload...</p>
         )}
 
-        {status === "ready" && video.playbackId && (
-          <MuxPlayer
-            playbackId={video.playbackId}
-            streamType="on-demand"
-            controls
-          />
+        {status === "ready" && (
+          <p className="text-sm text-muted-foreground">Video ready.</p>
         )}
 
         {status === "errored" && (
-          <p className="text-sm text-destructive">
-            Video processing failed. Please upload the video again.
-          </p>
+          <p className="text-sm text-destructive">Video processing failed.</p>
         )}
       </CardContent>
     </Card>
   );
 };
+
+export default VideoField;
 
 function resolveDayId(
   fieldPath: string,
@@ -213,5 +206,3 @@ function resolveDayId(
 
   return day?.id ?? null;
 }
-
-export default VideoField;

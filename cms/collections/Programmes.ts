@@ -162,6 +162,9 @@ export const Programmes: CollectionConfig = {
                   admin: {
                     description:
                       "Coach-facing video management. Upload and manage the workout video here.",
+                    components: {
+                      Field: "/cms/admin/components/video-field",
+                    },
                   },
                   fields: [
                     {
@@ -198,15 +201,6 @@ export const Programmes: CollectionConfig = {
                         { label: "Ready", value: "ready" },
                         { label: "Errored", value: "errored" },
                       ],
-                    },
-                    {
-                      name: "videoActions",
-                      type: "ui",
-                      admin: {
-                        components: {
-                          Field: "/cms/admin/components/video-field",
-                        },
-                      },
                     },
                   ],
                 },
