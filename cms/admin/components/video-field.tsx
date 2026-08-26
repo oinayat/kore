@@ -5,7 +5,12 @@ import { VideoIcon } from "@phosphor-icons/react/dist/ssr";
 import type { GroupFieldClientComponent } from "payload";
 import { useState } from "react";
 
-import { useDocumentInfo, useField, useForm } from "@payloadcms/ui";
+import {
+  useAllFormFields,
+  useDocumentInfo,
+  useField,
+  useForm,
+} from "@payloadcms/ui";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,13 +30,20 @@ type UploadResponse = {
 };
 
 const VideoField: GroupFieldClientComponent = ({ path }) => {
+  const { value, readOnly, formInitializing } = useField<VideoValue>({
+    path,
+  });
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [fields, dispatchFields] = useAllFormFields();
+  const { id: programmeId } = useDocumentInfo();
   const { getDataByPath } = useForm();
 
-  const { id: programmeId } = useDocumentInfo();
-
   const dayId = resolveDayId(path, getDataByPath);
-  const { value, setValue, readOnly } = useField<VideoValue>({
+
+  console.log("[video-debug]", {
     path,
+    value,
+    formInitializing,
   });
 
   const [creatingUpload, setCreatingUpload] = useState(false);
@@ -42,9 +54,7 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
   const status = video.status ?? "none";
 
   async function startUpload() {
-    if (readOnly || !programmeId || !dayId) {
-      return;
-    }
+    if (readOnly || !programmeId || !dayId) return;
 
     console.log("[video-test] ================================");
     console.log("[video-test] START");
@@ -52,74 +62,39 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
     console.log("[video-test] current Payload value:", value);
     console.log("[video-test] programmeId:", programmeId);
 
-    setError(null);
     setCreatingUpload(true);
+    setError(null);
 
     try {
-      /*
-       * Ask our server to create the Mux Direct Upload.
-       *
-       * IMPORTANT:
-       * The server should only create the Mux upload for this test.
-       * It should NOT update the Programme document.
-       */
       const response = await fetch("/api/mux/upload", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          programmeId: Number(programmeId),
-          dayId,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ programmeId: Number(programmeId), dayId }),
       });
 
-      console.log("[video-test] API response:", response.status);
-
-      if (!response.ok) {
-        throw new Error("Failed to create Mux upload");
-      }
-
+      if (!response.ok) throw new Error("Failed to create Mux upload");
       const result = (await response.json()) as UploadResponse;
 
-      console.log("[video-test] Mux upload created");
-      console.log("[video-test] uploadId:", result.uploadId);
-      console.log("[video-test] uploadURL:", result.url);
-
-      /*
-       * THIS IS THE TEST.
-       *
-       * The component is attached directly to:
-       *
-       * phases.X.days.X.workout.video
-       *
-       * Therefore setValue() updates the ENTIRE video group in
-       * Payload's client-side form state.
-       */
-      const uploadingVideo: VideoValue = {
-        ...video,
+      const newVideoValue: VideoValue = {
         uploadId: result.uploadId,
         assetId: null,
         playbackId: null,
         status: "uploading",
       };
 
-      console.log("[video-test] BEFORE setValue:", uploadingVideo);
+      // ✅ CRITICAL: Use dispatchFields to update BOTH value AND initialValue
+      // This prevents Payload from reverting the field on the next render
+      dispatchFields({
+        type: "UPDATE",
+        path,
+        value: newVideoValue,
+        initialValue: newVideoValue, // ← This is the key fix
+        valid: true,
+      });
 
-      await setValue(uploadingVideo);
-
-      console.log("[video-test] AFTER setValue");
-      console.log("[video-test] Payload value should now be:", uploadingVideo);
-
-      /*
-       * Store the Direct Upload URL only in local React state.
-       *
-       * We do NOT put the URL into the Payload document.
-       */
       setUploadURL(result.url);
     } catch (error) {
       console.error("[video-test] FAILED:", error);
-
       setError(
         error instanceof Error ? error.message : "Could not start the upload.",
       );
