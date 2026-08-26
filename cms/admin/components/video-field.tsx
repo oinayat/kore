@@ -3,7 +3,7 @@
 import MuxUploader from "@mux/mux-uploader-react";
 import { VideoIcon } from "@phosphor-icons/react/dist/ssr";
 import type { GroupFieldClientComponent } from "payload";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   useAllFormFields,
@@ -14,6 +14,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import MuxPlayer from "@mux/mux-player-react";
 
 type VideoStatus = "none" | "uploading" | "ready" | "errored";
 
@@ -36,6 +37,7 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [fields, dispatchFields] = useAllFormFields();
   const { id: programmeId } = useDocumentInfo();
+  const { id, collectionSlug } = useDocumentInfo();
   const { getDataByPath } = useForm();
 
   const dayId = resolveDayId(path, getDataByPath);
@@ -49,9 +51,93 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
   const [creatingUpload, setCreatingUpload] = useState(false);
   const [uploadURL, setUploadURL] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [shouldPoll, setShouldPoll] = useState<boolean>(false);
 
   const video = value ?? {};
   const status = video.status ?? "none";
+
+  // Temporary: Log the full document on mount
+  useEffect(() => {
+    if (!id || !collectionSlug) return;
+
+    fetch(`/api/${collectionSlug}/${id}?draft=true&depth=1`, {
+      credentials: "include",
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(
+          "[video-test] FULL DOCUMENT:",
+          JSON.stringify(data, null, 2),
+        );
+      })
+      .catch((err) => console.error("[video-test] Fetch error:", err));
+  }, [id, collectionSlug]);
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+
+    if (shouldPoll && value?.status === "uploading") {
+      interval = setInterval(async () => {
+        console.log("[video-poll] POLLING TRIGGERED", {
+          path,
+          id,
+          collectionSlug,
+          currentStatus: value?.status,
+          timestamp: new Date().toISOString(),
+        });
+
+        try {
+          // 1. Fetch the latest DRAFT data
+          const res = await fetch(
+            `/api/${collectionSlug}/${id}?draft=true&depth=0`,
+            {
+              credentials: "include",
+            },
+          );
+
+          if (!res.ok) throw new Error("Failed to fetch updates");
+
+          const data = await res.json();
+
+          // 2. Extract video from the nested structure using your path
+          // path = "phases.0.days.0.workout.video"
+          const videoData = getNestedValue(data, path);
+          console.log("[video-poll] RESPONSE", {
+            videoData,
+            status: videoData?.status,
+          });
+
+          // 3. Check if webhook updated the status
+          if (videoData && videoData.status !== "uploading") {
+            console.log("[video-poll] STATUS CHANGED — STOPPING POLL", {
+              oldStatus: value?.status,
+              newStatus: videoData.status,
+            });
+
+            // 4. SYNC: Update BOTH value and initialValue
+            dispatchFields({
+              type: "UPDATE",
+              path,
+              value: videoData,
+              initialValue: videoData,
+              valid: true,
+            });
+
+            setShouldPoll(false);
+            clearInterval(interval);
+          }
+        } catch (err) {
+          console.error("Polling error:", err);
+          setShouldPoll(false);
+          clearInterval(interval);
+        }
+      }, 1000);
+    }
+
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [shouldPoll, value?.status, id, collectionSlug, path, dispatchFields]);
 
   async function startUpload() {
     if (readOnly || !programmeId || !dayId) return;
@@ -141,6 +227,8 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
               type="bar"
               onSuccess={() => {
                 console.log("[video-test] MUX FILE UPLOAD COMPLETE");
+                console.log("[video-poll] STARTING POLLING");
+                setShouldPoll(true);
               }}
             />
           </>
@@ -151,7 +239,24 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
         )}
 
         {status === "ready" && (
-          <p className="text-sm text-muted-foreground">Video ready.</p>
+          <>
+            <MuxPlayer
+              playbackId={video.playbackId as string}
+              metadata={{
+                video_id: video.assetId || "unknown",
+                video_title: "Workout Video Preview",
+              }}
+              playsInline
+            />
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              onClick={startUpload}
+            >
+              Replace Video
+            </Button>
+          </>
         )}
 
         {status === "errored" && (
@@ -163,6 +268,14 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
 };
 
 export default VideoField;
+
+// Helper function to traverse nested paths like "phases.0.days.0.workout.video"
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function getNestedValue(obj: any, path: string): any {
+  return path.split(".").reduce((acc, part) => {
+    return acc?.[part];
+  }, obj);
+}
 
 function resolveDayId(
   fieldPath: string,
