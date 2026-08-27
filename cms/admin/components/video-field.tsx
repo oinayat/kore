@@ -34,9 +34,10 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
   });
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [fields, dispatchFields] = useAllFormFields();
-  const { id: programmeId } = useDocumentInfo();
-  const { id, collectionSlug } = useDocumentInfo();
+  const { id: programmeId, collectionSlug, initialData } = useDocumentInfo();
+  const { id } = useDocumentInfo();
   const { getDataByPath } = useForm();
+  console.log("ORIGINAL DOCUMENT:", initialData);
 
   const dayId = resolveDayId(path, getDataByPath);
 
@@ -51,8 +52,32 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
   const [error, setError] = useState<string | null>(null);
   const [shouldPoll, setShouldPoll] = useState<boolean>(false);
 
-  const video = value ?? {};
+  const initialVideo = getNestedValue(initialData, path) as
+    VideoValue | undefined;
+
+  // A video object is only "meaningful" if it actually carries a status.
+  // An object like { uploadId: undefined, ..., status: undefined } should NOT count.
+  function hasVideoData(
+    candidate?: VideoValue | null,
+  ): candidate is VideoValue {
+    return !!candidate && candidate.status != null;
+  }
+
+  const video = hasVideoData(value)
+    ? value
+    : hasVideoData(initialVideo)
+      ? initialVideo
+      : {};
+
   const status = video.status ?? "none";
+
+  console.log("[video-state]", {
+    path,
+    initialVideo,
+    currentValue: value,
+    resolvedVideo: video,
+    status: video.status,
+  });
 
   // Temporary: Log the full document on mount
   useEffect(() => {
