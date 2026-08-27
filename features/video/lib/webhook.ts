@@ -42,8 +42,8 @@ function getPlaybackId(data: MuxWebhookEvent["data"]): string | null {
 }
 
 function getPassthrough(event: MuxWebhookEvent): VideoPassthrough | null {
-  // For video.upload.asset_created, passthrough is inside new_asset_settings
-  // For all asset events, passthrough is directly on data
+  // For video.upload.asset_created, passthrough is inside new_asset_settings.
+  // For all asset events, passthrough is directly on data.
   const raw =
     typeof event.data.passthrough === "string"
       ? event.data.passthrough
@@ -100,6 +100,12 @@ export async function handleWebhookEvent(
       return;
     }
 
+    // Idempotency: if this exact asset is already being tracked as
+    // "uploading", a redelivered event would write the same state — skip it.
+    if (current.status === "uploading" && current.assetId === assetId) {
+      return;
+    }
+
     const nextVideo = {
       ...current,
       assetId,
@@ -125,6 +131,18 @@ export async function handleWebhookEvent(
       return;
     }
 
+    // Idempotency: if the video is already ready with exactly this asset and
+    // playback id, a redelivered event would write identical state — skip it.
+    // This also prevents a late-arriving duplicate from re-triggering any
+    // side effects added to this branch in future.
+    if (
+      current.status === "ready" &&
+      current.assetId === assetId &&
+      current.playbackId === playbackId
+    ) {
+      return;
+    }
+
     const nextVideo = {
       ...current,
       assetId,
@@ -139,6 +157,12 @@ export async function handleWebhookEvent(
       payload,
     );
 
+    return;
+  }
+
+  // ASSET_ERRORED
+  // Idempotency: already errored — a redelivered event changes nothing.
+  if (current.status === "errored") {
     return;
   }
 
