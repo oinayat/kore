@@ -35,20 +35,6 @@ function findWorkout(
   return null;
 }
 
-/**
- * Resolves whether the caller may play a workout's video and, if so, mints a
- * short-lived signed playback token.
- *
- * Kore decides who may watch:
- *  - Preview videos (`isPreview`): no purchase required, but playback is still
- *    protected with a signed Mux token.
- *  - Admin/coach users: may preview any workout video with a signed token.
- *  - Purchased programme videos: require an authenticated user with completed
- *    programme access and return a signed Mux playback token.
- *
- * Mux securely delivers the video after Kore authorizes access.
- * Access is always decided server-side — the client can never supply a token.
- */
 export async function resolvePlayback(
   programmeId: number,
   dayId: string,
@@ -56,11 +42,20 @@ export async function resolvePlayback(
 ): Promise<PlaybackResult> {
   const payload = await getPayload({ config });
 
+  // Admins/coaches previewing their own unpublished work should see the
+  // draft immediately (no publish required). Everyone else (public preview
+  // viewers and paying customers) must only ever see the published version —
+  // a draft change must never be visible before it's published.
+  const isOwner =
+    !!currentUser &&
+    (currentUser.role === "admin" || currentUser.role === "coach");
+
   const programme = await payload.findByID({
     collection: "programmes",
     id: programmeId,
     overrideAccess: true,
     depth: 0,
+    draft: isOwner,
   });
 
   if (!programme) {
@@ -87,11 +82,9 @@ export async function resolvePlayback(
     };
   }
 
-  // Content owners (admin/coach) may preview any video in the admin.
-  if (
-    currentUser &&
-    (currentUser.role === "admin" || currentUser.role === "coach")
-  ) {
+  // Content owners (admin/coach) may preview any video in the admin,
+  // including unpublished drafts (handled by `draft: isOwner` above).
+  if (isOwner) {
     return {
       ok: true,
       playbackId,
