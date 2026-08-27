@@ -63,12 +63,14 @@ export async function resolvePlayback(
   }
 
   const workout = findWorkout(programme, dayId);
+
   if (!workout) {
     return { ok: false, reason: "not-found" };
   }
 
   const video = workout.video;
   const playbackId = video?.playbackId ?? null;
+
   if (video?.status !== "ready" || !playbackId) {
     return { ok: false, reason: "not-ready" };
   }

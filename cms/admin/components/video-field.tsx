@@ -4,12 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SecureVideoPlayer } from "@/features/video/components/secure-video-player";
 import MuxUploader from "@mux/mux-uploader-react";
-import {
-  useAllFormFields,
-  useDocumentInfo,
-  useField,
-  useForm,
-} from "@payloadcms/ui";
+import { useDocumentInfo, useField, useForm } from "@payloadcms/ui";
 import { VideoIcon } from "@phosphor-icons/react/dist/ssr";
 import type { GroupFieldClientComponent } from "payload";
 import { useEffect, useState } from "react";
@@ -29,23 +24,25 @@ type UploadResponse = {
 };
 
 const VideoField: GroupFieldClientComponent = ({ path }) => {
-  const { value, readOnly, formInitializing } = useField<VideoValue>({
-    path,
+  // Each leaf field is registered independently in Payload's real form
+  // state — these are the fields Save Draft / Publish dirty-checking and
+  // the actual submit payload read from. We read and write these directly
+  // instead of treating the group path itself as the data-bearing unit.
+  const uploadIdField = useField<string | null>({ path: `${path}.uploadId` });
+  const assetIdField = useField<string | null>({ path: `${path}.assetId` });
+  const playbackIdField = useField<string | null>({
+    path: `${path}.playbackId`,
   });
+  const statusField = useField<VideoStatus | null>({ path: `${path}.status` });
+
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [fields, dispatchFields] = useAllFormFields();
+  const { readOnly, formInitializing } = statusField;
+
   const { id: programmeId, collectionSlug, initialData } = useDocumentInfo();
   const { id } = useDocumentInfo();
   const { getDataByPath } = useForm();
-  console.log("ORIGINAL DOCUMENT:", initialData);
 
   const dayId = resolveDayId(path, getDataByPath);
-
-  console.log("[video-debug]", {
-    path,
-    value,
-    formInitializing,
-  });
 
   const [creatingUpload, setCreatingUpload] = useState(false);
   const [uploadURL, setUploadURL] = useState<string | null>(null);
@@ -63,52 +60,39 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
     return !!candidate && candidate.status != null;
   }
 
-  const video = hasVideoData(value)
-    ? value
+  const liveVideo: VideoValue = {
+    uploadId: uploadIdField.value ?? null,
+    assetId: assetIdField.value ?? null,
+    playbackId: playbackIdField.value ?? null,
+    status: statusField.value ?? null,
+  };
+
+  const video = hasVideoData(liveVideo)
+    ? liveVideo
     : hasVideoData(initialVideo)
       ? initialVideo
       : {};
 
   const status = video.status ?? "none";
 
-  console.log("[video-state]", {
-    path,
-    initialVideo,
-    currentValue: value,
-    resolvedVideo: video,
-    status: video.status,
-  });
-
-  // Temporary: Log the full document on mount
-  useEffect(() => {
-    if (!id || !collectionSlug) return;
-
-    fetch(`/api/${collectionSlug}/${id}?draft=true&depth=1`, {
-      credentials: "include",
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(
-          "[video-test] FULL DOCUMENT:",
-          JSON.stringify(data, null, 2),
-        );
-      })
-      .catch((err) => console.error("[video-test] Fetch error:", err));
-  }, [id, collectionSlug]);
+  /**
+   * Writes to the real leaf fields (not a synthetic group value), so
+   * Payload's dirty-checking and submit payload immediately reflect the
+   * change, and no unrelated re-render can silently rebuild this group
+   * from stale children.
+   */
+  function setVideo(next: VideoValue) {
+    uploadIdField.setValue(next.uploadId ?? null);
+    assetIdField.setValue(next.assetId ?? null);
+    playbackIdField.setValue(next.playbackId ?? null);
+    statusField.setValue(next.status ?? null);
+  }
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
 
-    if (shouldPoll && value?.status === "uploading") {
+    if (shouldPoll && statusField.value === "uploading") {
       interval = setInterval(async () => {
-        console.log("[video-poll] POLLING TRIGGERED", {
-          path,
-          id,
-          collectionSlug,
-          currentStatus: value?.status,
-          timestamp: new Date().toISOString(),
-        });
-
         try {
           // 1. Fetch the latest DRAFT data
           const res = await fetch(
@@ -124,27 +108,16 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
 
           // 2. Extract video from the nested structure using your path
           // path = "phases.0.days.0.workout.video"
-          const videoData = getNestedValue(data, path);
-          console.log("[video-poll] RESPONSE", {
-            videoData,
-            status: videoData?.status,
-          });
+          const videoData = getNestedValue(data, path) as
+            VideoValue | undefined;
 
           // 3. Check if webhook updated the status
-          if (videoData && videoData.status !== "uploading") {
-            console.log("[video-poll] STATUS CHANGED — STOPPING POLL", {
-              oldStatus: value?.status,
-              newStatus: videoData.status,
-            });
-
-            // 4. SYNC: Update BOTH value and initialValue
-            dispatchFields({
-              type: "UPDATE",
-              path,
-              value: videoData,
-              initialValue: videoData,
-              valid: true,
-            });
+          if (
+            videoData &&
+            (videoData.status === "ready" || videoData.status === "errored")
+          ) {
+            // 4. SYNC: write straight to the real leaf fields
+            setVideo(videoData);
 
             setShouldPoll(false);
             clearInterval(interval);
@@ -160,16 +133,11 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
     return () => {
       if (interval) clearInterval(interval);
     };
-  }, [shouldPoll, value?.status, id, collectionSlug, path, dispatchFields]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shouldPoll, statusField.value, id, collectionSlug, path]);
 
   async function startUpload() {
     if (readOnly || !programmeId || !dayId) return;
-
-    console.log("[video-test] ================================");
-    console.log("[video-test] START");
-    console.log("[video-test] field path:", path);
-    console.log("[video-test] current Payload value:", value);
-    console.log("[video-test] programmeId:", programmeId);
 
     setCreatingUpload(true);
     setError(null);
@@ -191,15 +159,7 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
         status: "uploading",
       };
 
-      // ✅ CRITICAL: Use dispatchFields to update BOTH value AND initialValue
-      // This prevents Payload from reverting the field on the next render
-      dispatchFields({
-        type: "UPDATE",
-        path,
-        value: newVideoValue,
-        initialValue: newVideoValue, // ← This is the key fix
-        valid: true,
-      });
+      setVideo(newVideoValue);
 
       setUploadURL(result.url);
     } catch (error) {
@@ -249,8 +209,6 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
               endpoint={uploadURL}
               type="bar"
               onSuccess={() => {
-                console.log("[video-test] MUX FILE UPLOAD COMPLETE");
-                console.log("[video-poll] STARTING POLLING");
                 setShouldPoll(true);
               }}
             />

@@ -3,6 +3,4 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {/* config options here */};
 
-export default withPayload(nextConfig, {
-  devBundleServerPackages: false,
-});
+export default withPayload(nextConfig);

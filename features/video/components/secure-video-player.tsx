@@ -1,7 +1,8 @@
 "use client";
 
 import MuxPlayer from "@mux/mux-player-react";
-import { useEffect, useState } from "react";
+
+import { usePlaybackToken } from "@/features/video/hooks/use-playback-token";
 
 type SecureVideoPlayerProps = {
   playbackId: string;
@@ -9,55 +10,21 @@ type SecureVideoPlayerProps = {
   dayId: string;
 };
 
+/**
+ * Admin-facing secure video player.
+ *
+ * Always receives an already-ready playbackId (VideoField only renders this
+ * when status === "ready"). Purely presentational — all token-fetching and
+ * access-checking logic lives in usePlaybackToken.
+ */
 export function SecureVideoPlayer({
   playbackId,
   programmeId,
   dayId,
 }: SecureVideoPlayerProps) {
-  const [token, setToken] = useState<string | undefined>(undefined);
-  const [error, setError] = useState<string | null>(null);
+  const state = usePlaybackToken(programmeId, dayId, playbackId);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function fetchPlayback() {
-      try {
-        const res = await fetch(
-          `/api/mux/playback?programmeId=${programmeId}&dayId=${dayId}`,
-          { credentials: "include" },
-        );
-
-        if (!res.ok) {
-          if (!cancelled) setError("Access denied or video not found");
-          return;
-        }
-
-        const data = await res.json();
-
-        if (!cancelled) {
-          setToken(data.token);
-        }
-      } catch {
-        if (!cancelled) setError("Failed to load video");
-      }
-    }
-
-    fetchPlayback();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [programmeId, dayId]);
-
-  if (error) {
-    return (
-      <div className="flex h-48 items-center justify-center rounded-lg bg-muted">
-        <p className="text-sm text-destructive">{error}</p>
-      </div>
-    );
-  }
-
-  if (token === undefined) {
+  if (state.status === "loading" || state.status === "idle") {
     return (
       <div className="flex h-48 items-center justify-center rounded-lg bg-muted">
         <p className="text-sm text-muted-foreground">Loading player...</p>
@@ -65,10 +32,36 @@ export function SecureVideoPlayer({
     );
   }
 
+  if (state.status === "unauthorized") {
+    return (
+      <div className="flex h-48 items-center justify-center rounded-lg bg-muted">
+        <p className="text-sm text-destructive">
+          You don&apos;t have access to this video.
+        </p>
+      </div>
+    );
+  }
+
+  if (state.status === "not-ready") {
+    return (
+      <div className="flex h-48 items-center justify-center rounded-lg bg-muted">
+        <p className="text-sm text-muted-foreground">Video is not ready yet.</p>
+      </div>
+    );
+  }
+
+  if (state.status === "error") {
+    return (
+      <div className="flex h-48 items-center justify-center rounded-lg bg-muted">
+        <p className="text-sm text-destructive">{state.error}</p>
+      </div>
+    );
+  }
+
   return (
     <MuxPlayer
       playbackId={playbackId}
-      tokens={{ playback: token }}
+      tokens={{ playback: state.token }}
       playsInline
     />
   );

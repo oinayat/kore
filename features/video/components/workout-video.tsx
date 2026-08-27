@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 
+import { usePlaybackToken } from "@/features/video/hooks/use-playback-token";
 import type { VideoStatus } from "@/features/video/lib/types";
 
 // MuxPlayer loads the web component only when mounted (client-only).
@@ -25,16 +25,14 @@ function PlayerSkeleton() {
   );
 }
 
-/** Placeholder shown before a video is ready (or after an error). */
+/** Shown when the video is not yet available or failed to process. */
 function VideoPlaceholder({ status }: { status: VideoStatus }) {
   const label =
     status === "uploading"
       ? "Uploading…"
-      : status === "processing"
-        ? "Processing video…"
-        : status === "errored"
-          ? "This video failed to process and is unavailable."
-          : "No video available yet.";
+      : status === "errored"
+        ? "This video failed to process and is unavailable."
+        : "No video available yet.";
 
   return (
     <div className="flex aspect-video w-full items-center justify-center rounded-lg border border-border bg-muted/40 px-6 text-center">
@@ -44,12 +42,11 @@ function VideoPlaceholder({ status }: { status: VideoStatus }) {
 }
 
 /**
- * Renders a workout's video (Point 13 — a clean application-level interface).
+ * Public-facing workout video player.
  *
- * The rest of the application only ever deals with `workout.video`: this
- * component hides Mux entirely. When the video is ready it requests a
- * playback token (entitlement is enforced server-side) and renders the player;
- * otherwise it shows the appropriate pending/error state.
+ * Handles all video statuses — showing appropriate placeholders for
+ * non-ready states and requesting a signed playback token for ready videos.
+ * All access-checking and token-fetching logic lives in usePlaybackToken.
  */
 export default function WorkoutVideo({
   programmeId,
@@ -57,50 +54,15 @@ export default function WorkoutVideo({
   status,
   playbackId,
 }: WorkoutVideoProps) {
-  const [token, setToken] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    if (status !== "ready" || !playbackId) {
-      return;
-    }
-
-    let cancelled = false;
-
-    const params = new URLSearchParams({
-      programmeId: String(programmeId),
-      dayId,
-    });
-
-    fetch(`/api/mux/playback?${params.toString()}`)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`playback request failed (${res.status})`);
-        }
-        return res.json() as Promise<{ token: string | null }>;
-      })
-      .then((data) => {
-        if (!cancelled) {
-          setToken(data.token);
-          setFailed(false);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setFailed(true);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [programmeId, dayId, status, playbackId]);
+  const tokenState = usePlaybackToken(programmeId, dayId, playbackId, {
+    skip: status !== "ready" || !playbackId,
+  });
 
   if (status !== "ready" || !playbackId) {
     return <VideoPlaceholder status={status} />;
   }
 
-  if (failed) {
+  if (tokenState.status === "unauthorized") {
     return (
       <div className="flex aspect-video w-full items-center justify-center rounded-lg border border-border bg-muted/40 px-6 text-center">
         <p className="text-sm text-muted-foreground">
@@ -110,14 +72,35 @@ export default function WorkoutVideo({
     );
   }
 
-  // Public previews need no token. Purchased videos require a signed token
-  // which the server has already validated entitlement for.
+  if (tokenState.status === "error") {
+    return (
+      <div className="flex aspect-video w-full items-center justify-center rounded-lg border border-border bg-muted/40 px-6 text-center">
+        <p className="text-sm text-muted-foreground">{tokenState.error}</p>
+      </div>
+    );
+  }
+
+  // Show skeleton while token is loading — matches the dynamic import skeleton.
+  if (tokenState.status === "loading" || tokenState.status === "idle") {
+    return <PlayerSkeleton />;
+  }
+
+  // After exhausting unauthorized, error, loading, and idle, the only
+  // remaining states are "ready" and "not-ready". "not-ready" here means
+  // the server returned 404 despite the client seeing status === "ready" —
+  // a transient consistency gap while the webhook catches up. Show the
+  // skeleton rather than an error so the UX stays clean.
+  if (tokenState.status !== "ready") {
+    return <PlayerSkeleton />;
+  }
+
   return (
     <MuxPlayer
       playbackId={playbackId}
-      tokens={token ? { playback: token } : undefined}
+      tokens={{ playback: tokenState.token }}
       accent-color="#7c2d12"
       className="aspect-video w-full overflow-hidden rounded-lg"
+      playsInline
     />
   );
 }
