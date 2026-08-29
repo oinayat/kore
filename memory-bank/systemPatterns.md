@@ -22,7 +22,7 @@
 
 ### CMS Architecture
 
-- **Collections**: Programmes, Phases, Days, Workouts, Exercises, Purchases, Testimonials, FAQs, Pages, NutritionGuides, Enquiries, Users, Media, PrivateMedia.
+- **Collections**: Users, Media, Programmes (contains phases → days → workouts inline), Exercises, Purchases, Testimonials, FAQs, Pages, NutritionGuides, Enquiries. (No separate Phase/Day/Workout/PrivateMedia collections — the programme is a single self-contained document.)
 - **Globals**: SiteSettings (identity), Header (nav), Footer (nav + copyright).
 - **Workflow**: Draft/Publish status filter for public content (`_status: "published"`).
 - **Access Control**: Centralized in `cms/access/` (`isAdminOrCoach`, `isSelf`, `publicRead`).
@@ -45,8 +45,7 @@
 
 - **Stripe**: Singleton pattern; Checkout + Webhook (`checkout.session.completed` → `Purchases`); server-side verified access only.
 - **Storage**: S3-compatible plugin (`@payloadcms/storage-s3`); provider swap via env vars (Supabase → R2).
-  - `media`: Public collection (programme covers, exercise images).
-  - `private-media`: Purchase-gated (admin/coach read; customer delivery via Mux).
+  - `media`: Public collection only (programme covers, exercise images). Private media collection was removed — purchase-gated video is delivered entirely by Mux.
 - **Email**: Resend adapter configured; DNS verified; admin password-reset flow working. Custom application flows (purchase emails) not yet implemented.
 - **Video**: Mux Video (transcoding, HLS/ABR, CDN); app owns auth/entitlement, Mux owns delivery. No DRM/watermarking initially.
 - **Monitoring**: Sentry (planned, not integrated yet).
@@ -61,15 +60,15 @@
 
 - **Layers**: `ui/` (primitives) → `components/` (shared) → `features/` (domain-specific).
 - **Forms**: React Hook Form + Zod (client/server); Server Actions via `useActionState`.
-- **Design System**: shadcn/ui (base UI), Tailwind v4, Geist/JetBrains fonts, dark mode support.
+- **Design System**: shadcn/ui (`base-maia` style, Base UI primitives, custom components in `components/ui/`), Tailwind v4, semantic CSS tokens in `app/(app)/styles/base.css`, Geist/JetBrains fonts, dark mode. The same tokens + Tailwind are scoped into the **Payload admin** via `.twp`/`.no-twp` classes in `app/(payload)/custom.scss`, so admin components (e.g. the VideoField) use the suite's `Button`/`Card`.
 - **Icons**: Mixed stack (`@phosphor-icons/react` + `@hugeicons/react`).
 - **Brand System**: Single source of truth (`components/brand/marks.tsx`); tokens, glyphs, wordmarks, icons.
 
 ### Media Strategy
 
-- **Public Media**: Programme covers, testimonials, exercise images; served via Payload/S3.
-- **Private Media**: Purchase-gated workout videos; delivery via Mux (not S3 signed URLs).
-- **Upload Pipeline**: Admin/coach upload → Mux asset → playback ID → entitlement-gated signed URL.
+- **Public Media**: Programme covers, testimonials, exercise images; served via Payload/S3 (`media` collection only — no `private-media`).
+- **Private Video**: Purchase-gated workout videos; delivered exclusively via Mux (signed playback), never S3/R2 signed URLs.
+- **Upload Pipeline**: Admin/coach upload → Mux Direct Upload → webhook (source of truth) → playback ID → entitlement-gated signed token.
 
 ### Testing Strategy
 
@@ -80,15 +79,16 @@
 
 ## Critical Constraints
 
-- Do not modify `app/(payload)/` except for explicit layout fixes.
+- Do not modify `app/(payload)/` except for admin theme/styling isolation.
 - Use `pnpm` exclusively.
 - Run `pnpm generate:types` after Payload schema changes.
+- Run `pnpm migrate:create` when the schema changes and commit the generated migration (CI applies them against fresh Postgres).
 - Never trust client-side authentication state.
 - Signup must force `role: "customer"`.
-- Public `media` and private `private-media` remain separate collections.
+- Public `media` is the only stored collection — video is Mux-only (no `private-media`, no S3 signed URLs for video).
 - All email flows must use the configured Resend adapter.
-- Video delivery uses Mux (not S3/R2 signed URLs).
 - Mux signing key never exposed client-side.
+- Don't hand-edit generated files (`payload-types.ts`, `migrations/**`, `app/(payload)/admin/importMap.js`) — they're excluded from lint/Prettier.
 
 ## Development Workflow
 
@@ -113,60 +113,65 @@ lib/mux/          ← External service plumbing/config only (Mux client)
   webhook.ts      ← verifyWebhookEvent (signature unwrapping)
 
 features/video/   ← Domain/business logic using lib/mux/ only
-  lib/types.ts    ← VideoStatus + WorkoutVideo + passthrough types
-  lib/state.ts    ← Pure idempotent status state machine (nextVideoStatus)
-  lib/repository.ts ← Find/update workout.video inside a Programme document
-  lib/upload.ts   ← createVideoUpload (server, Point 9/10, uses lib/mux/upload)
-  lib/webhook.ts  ← handleWebhookEvent (source of truth, Point 11, uses lib/mux/webhook)
-  lib/playback.ts ← resolvePlayback (entitlement → token, Point 13)
-  components/workout-video.tsx ← <WorkoutVideo video={...}> (Point 13, client)
+  lib/types.ts    ← VideoStatus + WorkoutVideo + StoredWorkoutVideo + passthrough
+  lib/client.ts   ← fetchPlaybackToken (browser-safe API wrapper)
+  lib/repository.ts ← findWorkoutVideo / updateWorkoutVideo inside a Programme doc
+  lib/upload.ts   ← createVideoUpload (server, uses lib/mux/upload)
+  lib/webhook.ts  ← handleWebhookEvent (source of truth) — idempotency inline
+  lib/playback.ts ← resolvePlayback (entitlement → token, draft-aware)
+  components/workout-video.tsx   ← <WorkoutVideo> (public programmes, client)
+  components/secure-video-player.tsx ← <SecureVideoPlayer> (admin preview, client)
+  hooks/use-playback-token.ts     ← shared token-fetch state hook
 
-cms/admin/components/video-field.tsx   ← Coach-facing Payload field (Point 8)
-  - useField, derives dayId from path, real UX for upload/processing/ready/replace
+cms/admin/components/video-field.tsx   ← Coach-facing Payload field
+  - leaf-level useField writes, derives dayId from path, upload/ready/replace UX
+```
 
 ### Data Model (single source of truth)
 
 `Programme → phases[] → days[] → workout → video { uploadId, assetId, playbackId, status }`
 
 - Mux identifiers (`uploadId`, `assetId`, `playbackId`) are internal details.
-- Application reasoning uses only the `video` group + `status`.
+- Application reasoning uses only the `video` group + `status` (`none | uploading | ready | errored`).
 - The `workout.video` group is the coach-facing source of truth (never Mux IDs).
 
 ### Webhook is Source of Truth (Point 11)
 
-1. POST `/app/api/mux/webhook` verifies signature via `mux.webhooks.verifySignature` over raw body.
-2. Parses event → extracts `data.passthrough = { programmeId, dayId }`.
+1. POST `/app/api/mux/webhook` verifies signature via `mux.webhooks.verifySignature` over the raw body.
+2. Parses event → extracts `passthrough = { programmeId, dayId }` (nested under `new_asset_settings` for `video.upload.asset_created`, directly on `data` for `video.asset.*`).
 3. Loads programme, finds the day's workout.
-4. Applies pure idempotent transition: `nextVideoStatus(current, eventType)` (never downgrades status).
-5. Persists result back to `workout.video` (asset ready → stores playbackId).
+4. **Idempotency guards (replacing the removed `nextVideoStatus` state machine):** if the stored state already matches the event's asset/playback ids, skip the write; only writes when a genuine change occurred.
+5. Persists result back to `workout.video` (ready → stores playbackId; replace video with a new asset id still applies).
 6. The webhook—not the browser—decides when the video is ready.
 
-### Idempotent State Machine (Point 14)
+### Webhook Idempotency (was "Idempotent State Machine")
 
-```
-
-none → uploading → processing → ready
-↘ ↘
-errored errored
-
-```
-
-- Only forward transitions allowed → no race conditions from duplicate/out-of-order webhooks.
-- A late `processing` event cannot override an already-`ready` video.
+- `video.upload.asset_created` → sets status `uploading`, clears playbackId; skipped if already `uploading` with the same `assetId`.
+- `video.asset.ready` → sets status `ready` + playbackId; skipped if already `ready` with the same `assetId` AND `playbackId`.
+- `video.asset.errored` → sets status `errored`; skipped if already `errored`.
+- A genuine "replace" (new asset id from a fresh upload) always applies even when currently `ready`/`uploading` — so replacements are not swallowed by the duplicate guards.
+- Covered by `features/video/lib/webhook.test.ts`.
 
 ### Upload Flow (Points 9 & 10)
 
 1. Coach clicks "Upload workout video" in Payload admin.
-2. Server (`POST /api/mux/upload`) reads `isPreview` from the workout (cannot be spoofed), then:
-   - Creates Mux Direct Upload with `new_asset_settings.passthrough = { programmeId, dayId }`
-   - Persists `workout.video = { uploadId, status: "uploading" }`
-3. Browser receives `{ url, uploadId }` and uploads directly to Mux via `<MuxUploader>`.
+2. Server (`POST /api/mux/upload`) verifies admin/coach, reads `isPreview` from the workout (cannot be spoofed), then:
+   - Creates a Mux Direct Upload with `new_asset_settings.passthrough = { programmeId, dayId }` and the right playback policy (`public` if preview, `signed` otherwise).
+   - Returns `{ url, uploadId }` (does not persist; VideoField writes `status: "uploading"`).
+3. Browser uploads directly to Mux via `<MuxUploader>`; on success VideoField polls through to `ready`.
 
 ### Entitlement-Gated Playback (Points 12 & 13)
 
 `GET /app/api/mux/playback?programmeId=&dayId=`:
-- Public preview (`workout.isPreview === true`) → playback id, no token.
-- Purchased video → authenticated user with a completed `Purchases` record → short-lived signed token.
-- Admin/coach → may preview any video they own (content owners bypass purchase check).
+
+- Resolves the day's workout; returns `not-ready` unless `status === "ready"` with a playbackId.
+- Public preview (`workout.isPreview === true`) → signed token minted for the public playback id.
+- Admin/coach owner → resolves against the **draft** (`draft: isOwner`) and mints a token (bypass purchase check).
+- Purchased customers / anonymous previews → always resolve against the **published** programme; non-owners require an authenticated user with a completed `Purchases` record (`hasProgrammeAccess`) before a token is minted.
 - Kore decides entitlement; Mux only delivers. Client never supplies a token.
-```
+
+### VideoField state handling
+
+- Writes each leaf sub-field (`uploadId`, `assetId`, `playbackId`, `status`) directly via `useField(...).setValue` rather than a synthetic group value, so Payload's dirty-checking/submit payload reflect the change immediately.
+- `dayId` is derived from the field path (`phases.N.days.N.workout.video`) via `resolveDayId`.
+- A video only counts as "meaningful" when `status` is non-null (prioritises live form state over `initialData`).
