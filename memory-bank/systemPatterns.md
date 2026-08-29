@@ -155,8 +155,8 @@ cms/admin/components/video-field.tsx   ← Coach-facing Payload field
 ### Upload Flow (Points 9 & 10)
 
 1. Coach clicks "Upload workout video" in Payload admin.
-2. Server (`POST /api/mux/upload`) verifies admin/coach, reads `isPreview` from the workout (cannot be spoofed), then:
-   - Creates a Mux Direct Upload with `new_asset_settings.passthrough = { programmeId, dayId }` and the right playback policy (`public` if preview, `signed` otherwise).
+2. Server (`POST /api/mux/upload`) verifies admin/coach, then:
+   - Creates a Mux Direct Upload with `new_asset_settings.passthrough = { programmeId, dayId }` and **always `playback_policies: ["signed"]`** (assets are never `public`; `isPreview` is not read at upload time — it is applied later at playback).
    - Returns `{ url, uploadId }` (does not persist; VideoField writes `status: "uploading"`).
 3. Browser uploads directly to Mux via `<MuxUploader>`; on success VideoField polls through to `ready`.
 
@@ -165,9 +165,10 @@ cms/admin/components/video-field.tsx   ← Coach-facing Payload field
 `GET /app/api/mux/playback?programmeId=&dayId=`:
 
 - Resolves the day's workout; returns `not-ready` unless `status === "ready"` with a playbackId.
-- Public preview (`workout.isPreview === true`) → signed token minted for the public playback id.
-- Admin/coach owner → resolves against the **draft** (`draft: isOwner`) and mints a token (bypass purchase check).
-- Purchased customers / anonymous previews → always resolve against the **published** programme; non-owners require an authenticated user with a completed `Purchases` record (`hasProgrammeAccess`) before a token is minted.
+- **Public preview** (`workout.isPreview === true`) → any visitor (authenticated or not) is granted a signed token. Preview determination happens here at request time, not at upload.
+- **Admin/coach owner** (`currentUser.role` is `admin`/`coach`) → resolves against the **draft** (`draft: isOwner`, bypasses purchase check) and mints a token.
+- **Purchased customers** → resolve against the **published** programme; require an authenticated user with a completed `Purchases` record (`hasProgrammeAccess`) before a token is minted. Anonymous/non-entitled users get `unauthorized`.
+- All three grant paths issue the **same short-lived signed token** (1h expiry, 2h duration limit) — the difference is _who_ is granted a token, not the token itself.
 - Kore decides entitlement; Mux only delivers. Client never supplies a token.
 
 ### VideoField state handling

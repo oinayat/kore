@@ -43,14 +43,14 @@ pnpm seed           # Populate demo data (guarded in prod)
 ## Mux Implementation Details
 
 - **Mux Node SDK**: `@mux/mux-node@^15`.
-  - Direct Upload: `mux.video.uploads.create({ cors_origin, new_asset_settings: { playback_policies, passthrough } })`.
+  - Direct Upload: `mux.video.uploads.create({ cors_origin, new_asset_settings: { playback_policies: ["signed"], passthrough } })` — playback policy is **always** `signed`; `isPreview` is never read at upload.
   - Webhook verification: `mux.webhooks.verifySignature(body, headers, secret)` (used via `unwrap` helper in `lib/mux/webhook.ts`).
   - Signed playback: `mux.jwt.signPlaybackId(playbackId, { keyId, keySecret, expiration, playbackDurationLimit })`.
 - **Payload Custom Field**: `cms/admin/components/video-field.tsx`
   - Each leaf sub-field (`uploadId`, `assetId`, `playbackId`, `status`) read/written via `useField`; `dayId` derived from the field path.
   - Real UX: none → uploading (MuxUploader + polling) → ready (SecureVideoPlayer preview + Replace) → errored.
 - **Route Structure** (all under `app/api/mux/`):
-  - `POST /api/mux/upload`: verify admin/coach → create Direct Upload (playback policy from `isPreview`) → return `{ url, uploadId }`.
+  - `POST /api/mux/upload`: verify admin/coach → create Direct Upload (**always `playback_policies: ["signed"]`**) → return `{ url, uploadId }`. Does not read `isPreview` (that's a playback-time decision).
   - `POST /api/mux/webhook`: verify signature → `handleWebhookEvent` with inline idempotency guards → update Payload.
   - `GET /api/mux/playback`: entitlement gate (draft-aware for owners) → short-lived signed token.
 - **Note**: the old pure `nextVideoStatus` state machine (`features/video/lib/state.ts`) was removed; idempotency is now inline in `features/video/lib/webhook.ts`.

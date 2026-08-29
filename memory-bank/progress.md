@@ -15,7 +15,7 @@
 - **Content Management**: Page builder with reusable blocks, Globals (Header/Footer/SiteSettings), Nutrition Guides, Enquiries.
 - **Branding**: Full KORE brand system (components, admin UI, favicons).
 - **Email**: Resend adapter configured and DNS verified (admin password-reset flow working).
-- **Video**: Mux pipeline implemented **and hardened**: coach-facing VideoField (leaf-level state writes), `POST /api/mux/upload`, `POST /api/mux/webhook` (inline idempotency guards + tests, state machine removed), `GET /api/mux/playback` (draft-aware entitlement), `<WorkoutVideo>` + `<SecureVideoPlayer>` + `usePlaybackToken`, webhook test suite.
+- **Video**: Mux pipeline implemented **and hardened**: coach-facing VideoField (leaf-level state writes), `POST /api/mux/upload`, `POST /api/mux/webhook` (inline idempotency guards + tests, state machine removed), `GET /api/mux/playback` (draft-aware entitlement), `<WorkoutVideo>` + `<SecureVideoPlayer>` + `usePlaybackToken`, webhook test suite. **Playback is always-signed** — `isPreview` is decided at playback time, all assets use `playback_policies: ["signed"]`.
 - **Routing**: Single-canonical CMS routing implemented.
 - **Migrations**: First source-controlled migration committed (`migrations/20260827_175841_initial`); CI applies migrations against ephemeral Postgres before building.
 - **CI / env sync**: `.env.example` and `.github/workflows/ci.yml` updated and kept in sync (incl. Mux/Resend/S3/Sentry dummy values); generated files excluded from lint/Prettier.
@@ -56,5 +56,6 @@
 - Authentication must remain server-side; never trust client state.
 - Signup must force `role: "customer"`.
 - Public `media` is the only stored collection — video is Mux-only (no `private-media`).
+- **All Mux assets are always created `signed`** — never create `public` playback policies; `isPreview` is a playback-time entitlement decision only.
 - All email flows must use the configured Resend adapter.
 - Don't hand-edit generated files (`payload-types.ts`, `migrations/**`, `app/(payload)/admin/importMap.js`).
