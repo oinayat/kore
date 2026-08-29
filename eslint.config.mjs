@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "migrations/**",
+    "app/(payload)/admin/importMap.js",
+    "payload-types.ts",
   ]),
 ]);
 
