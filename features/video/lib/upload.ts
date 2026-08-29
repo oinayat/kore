@@ -17,21 +17,23 @@ export type CreateVideoUploadResult = {
   uploadId: string;
 };
 
-function findWorkout(
-  programme: Programme,
-  dayId: string,
-): { isPreview: boolean } | null {
+/**
+ * Checks that the day exists and carries a workout.
+ *
+ * `isPreview` is intentionally NOT read here: assets are always created
+ * `signed`, so the preview flag no longer influences the upload in any way.
+ * It is applied later, at playback time, by `resolvePlayback`.
+ */
+function hasWorkout(programme: Programme, dayId: string): boolean {
   for (const phase of programme.phases ?? []) {
     for (const day of phase.days ?? []) {
       if (day?.id === dayId && day.workout) {
-        return {
-          isPreview: day.workout.isPreview ?? false,
-        };
+        return true;
       }
     }
   }
 
-  return null;
+  return false;
 }
 
 export async function createVideoUpload(
@@ -52,9 +54,7 @@ export async function createVideoUpload(
     throw new Error("Programme not found");
   }
 
-  const workout = findWorkout(programme, input.dayId);
-
-  if (!workout) {
+  if (!hasWorkout(programme, input.dayId)) {
     throw new Error("Day workout not found");
   }
 
@@ -64,7 +64,6 @@ export async function createVideoUpload(
   };
 
   const upload = await createDirectUpload(passthrough, {
-    playbackPolicy: workout.isPreview ? "public" : "signed",
     siteUrl: options.siteUrl,
   });
 

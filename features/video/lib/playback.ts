@@ -1,12 +1,12 @@
 import "server-only";
 
-import { getPayload } from "payload";
 import type { Programme } from "@/payload-types";
+import { getPayload } from "payload";
 
-import config from "@payload-config";
 import { hasProgrammeAccess } from "@/features/billing/access";
 import type { CurrentUser } from "@/lib/auth/session";
 import { signPlaybackToken } from "@/lib/mux/playback";
+import config from "@payload-config";
 
 export type PlaybackResult =
   | { ok: true; playbackId: string; token: string }
@@ -75,7 +75,9 @@ export async function resolvePlayback(
     return { ok: false, reason: "not-ready" };
   }
 
-  // Public preview — no entitlement, no token.
+  // Public preview — no entitlement check. All Mux assets are `signed`
+  // (Option A), so a short-lived token is still required to play the video;
+  // this branch simply grants it to anyone.
   if (workout.isPreview) {
     return {
       ok: true,
@@ -109,7 +111,11 @@ export async function resolvePlayback(
   return { ok: true, playbackId, token };
 }
 
-/** Short-lived playback settings for signed (purchased/owner) videos. */
+/**
+ * Short-lived playback settings. All assets are signed, so these apply to
+ * previews, owners, and purchasers alike — the difference between them is
+ * who this function grants a token to, not the token itself.
+ */
 const TOKEN_OPTIONS = {
   maxAgeSeconds: 60 * 60, // token valid 1 hour
   playbackDurationLimit: 60 * 60 * 2, // playback capped at 2 hours

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { getCurrentUser } from "@/lib/auth/session";
 import { resolvePlayback } from "@/features/video/lib/playback";
+import { getCurrentUser } from "@/lib/auth/session";
 
 export const runtime = "nodejs";
 
@@ -11,9 +11,13 @@ export const runtime = "nodejs";
  * Mints the delivery token for a workout's video after an entitlement check
  * (docs/video-streaming.md — "Kore decides who can watch, Mux delivers").
  *
- *  - Public previews return the playback id with no token.
- *  - Purchased videos require an authenticated, entitled user and return a
- *    short-lived signed token scoped to the single asset.
+ *  All Mux assets are `signed` (Option A), so every response carries a
+ *  short-lived token scoped to the single asset. The difference between
+ *  audience types is the check applied before minting:
+ *
+ *  - Public previews: no auth or entitlement required.
+ *  - Content owners (admin/coach): may view, including unpublished drafts.
+ *  - Purchased videos: require an authenticated, entitled user.
  *
  * Access is decided entirely server-side; the client never supplies a token.
  */

@@ -1,8 +1,8 @@
 import "server-only";
 
-import mux from "@/lib/mux/client";
 import type { VideoPassthrough } from "@/features/video/lib/types";
 import { encodePassthrough } from "@/features/video/lib/types";
+import mux from "@/lib/mux/client";
 
 /** Signed upload URL + upload id returned to the browser for a Direct Upload. */
 export type DirectUploadResult = {
@@ -19,21 +19,28 @@ export type DirectUploadResult = {
  * exact day. The video bytes never pass through Payload — the browser uploads
  * straight to the signed URL Mux returns.
  *
- * `playbackPolicy` is decided server-side (from the workout's `isPreview`) so
- * a client can never influence whether a video is gated behind a purchase.
+ * The playback policy is ALWAYS `signed`. Mux never serves a Kore video
+ * without a valid token, so a `playbackId` leaked through the public
+ * programme API (read access is `() => true`) is useless on its own.
+ *
+ * Who may actually watch — free preview, content owner, or purchaser — is
+ * decided at request time by `resolvePlayback` (features/video/lib/playback.ts)
+ * and minted via /api/mux/playback. `isPreview` is therefore pure application
+ * state: toggling it in Payload takes effect immediately, with no Mux asset
+ * that needs re-syncing.
  *
  * @param siteUrl used to set the CORS origin so a browser can POST to Mux.
  */
 export async function createDirectUpload(
   passthrough: VideoPassthrough,
-  options: { playbackPolicy: "public" | "signed"; siteUrl: string },
+  options: { siteUrl: string },
 ): Promise<DirectUploadResult> {
   const upload = await mux.video.uploads.create({
     cors_origin: new URL(options.siteUrl).origin,
     timeout: 3600,
     new_asset_settings: {
       passthrough: encodePassthrough(passthrough),
-      playback_policies: [options.playbackPolicy],
+      playback_policies: ["signed"],
       mp4_support: "none",
     },
   });
