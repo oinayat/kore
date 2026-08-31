@@ -45,6 +45,7 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
   const dayId = resolveDayId(path, getDataByPath);
 
   const [creatingUpload, setCreatingUpload] = useState(false);
+  const [replacing, setReplacing] = useState(false);
   const [uploadURL, setUploadURL] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [shouldPoll, setShouldPoll] = useState<boolean>(false);
@@ -136,6 +137,10 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldPoll, statusField.value, id, collectionSlug, path]);
 
+  /**
+   * Initial upload — no existing asset to tear down.
+   * Calls POST /api/mux/upload and puts the field into "uploading" state.
+   */
   async function startUpload() {
     if (readOnly || !programmeId || !dayId) return;
 
@@ -152,23 +157,80 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
       if (!response.ok) throw new Error("Failed to create Mux upload");
       const result = (await response.json()) as UploadResponse;
 
-      const newVideoValue: VideoValue = {
+      setVideo({
         uploadId: result.uploadId,
         assetId: null,
         playbackId: null,
         status: "uploading",
-      };
-
-      setVideo(newVideoValue);
+      });
 
       setUploadURL(result.url);
-    } catch (error) {
-      console.error("[video-test] FAILED:", error);
+    } catch (err) {
+      console.error("[video-field] startUpload failed:", err);
       setError(
-        error instanceof Error ? error.message : "Could not start the upload.",
+        err instanceof Error ? err.message : "Could not start the upload.",
       );
     } finally {
       setCreatingUpload(false);
+    }
+  }
+
+  /**
+   * Replace upload — deletes the existing Mux asset server-side before
+   * creating a fresh Direct Upload. Calls POST /api/mux/replace.
+   *
+   * The server resets the stored video state (uploadId, assetId, playbackId,
+   * status) atomically so the Payload document is consistent before the new
+   * webhook fires. We mirror that reset here in the form state so the UI
+   * transitions immediately without waiting for the next poll cycle.
+   */
+  async function replaceVideo() {
+    if (readOnly || !programmeId || !dayId) return;
+
+    setReplacing(true);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/mux/replace", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ programmeId: Number(programmeId), dayId }),
+      });
+
+      if (!response.ok) {
+        const body = (await response.json().catch(() => ({}))) as {
+          error?: string;
+        };
+        throw new Error(body.error ?? "Failed to replace video");
+      }
+
+      const result = (await response.json()) as UploadResponse;
+
+      // Mirror the server-side reset in the form state immediately.
+      // The webhook will write assetId + playbackId + final status once the
+      // new upload completes — polling picks that up as usual.
+      setVideo({
+        uploadId: result.uploadId,
+        assetId: null,
+        playbackId: null,
+        status: "uploading",
+      });
+
+      // Reset the uploader to show a fresh MuxUploader for the new URL.
+      setUploadURL(null);
+      // Small tick to let React flush the null before setting the new URL,
+      // ensuring MuxUploader remounts cleanly rather than reusing its
+      // internal state from the previous upload session.
+      setTimeout(() => {
+        setUploadURL(result.url);
+      }, 0);
+    } catch (err) {
+      console.error("[video-field] replaceVideo failed:", err);
+      setError(
+        err instanceof Error ? err.message : "Could not replace the video.",
+      );
+    } finally {
+      setReplacing(false);
     }
   }
 
@@ -179,6 +241,7 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
       </CardHeader>
 
       <CardContent className="space-y-4 pt-0">
+        {/* ── No video yet ─────────────────────────────────────────────── */}
         {status === "none" && (
           <>
             <Button
@@ -201,6 +264,7 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
           </>
         )}
 
+        {/* ── Uploading — MuxUploader visible ──────────────────────────── */}
         {status === "uploading" && uploadURL && (
           <>
             <p className="text-sm text-muted-foreground">Uploading video...</p>
@@ -215,10 +279,12 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
           </>
         )}
 
+        {/* ── Uploading — waiting for server to return the URL ─────────── */}
         {status === "uploading" && !uploadURL && (
           <p className="text-sm text-muted-foreground">Preparing upload...</p>
         )}
 
+        {/* ── Ready — show player + Replace button ─────────────────────── */}
         {status === "ready" && video.playbackId && (
           <>
             <SecureVideoPlayer
@@ -231,15 +297,33 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
               type="button"
               variant="outline"
               className="w-full"
-              onClick={startUpload}
+              disabled={readOnly || replacing}
+              onClick={replaceVideo}
             >
-              Replace Video
+              {replacing ? "Replacing video..." : "Replace Video"}
             </Button>
+
+            {error && <p className="text-sm text-destructive">{error}</p>}
           </>
         )}
 
+        {/* ── Errored — give the coach a way out ───────────────────────── */}
         {status === "errored" && (
-          <p className="text-sm text-destructive">Video processing failed.</p>
+          <>
+            <p className="text-sm text-destructive">Video processing failed.</p>
+
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={readOnly || replacing}
+              onClick={replaceVideo}
+            >
+              {replacing ? "Replacing video..." : "Try Again"}
+            </Button>
+
+            {error && <p className="text-sm text-destructive">{error}</p>}
+          </>
         )}
       </CardContent>
     </Card>
@@ -247,6 +331,10 @@ const VideoField: GroupFieldClientComponent = ({ path }) => {
 };
 
 export default VideoField;
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
 
 // Helper function to traverse nested paths like "phases.0.days.0.workout.video"
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
