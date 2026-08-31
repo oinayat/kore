@@ -111,12 +111,14 @@ lib/mux/          ← External service plumbing/config only (Mux client)
   upload.ts       ← createDirectUpload (server helper)
   playback.ts     ← signPlaybackToken (signed JWT)
   webhook.ts      ← verifyWebhookEvent (signature unwrapping)
+  asset.ts        ← deleteAsset / deleteUpload (404/400-safe teardown helpers)
 
 features/video/   ← Domain/business logic using lib/mux/ only
   lib/types.ts    ← VideoStatus + WorkoutVideo + StoredWorkoutVideo + passthrough
   lib/client.ts   ← fetchPlaybackToken (browser-safe API wrapper)
   lib/repository.ts ← findWorkoutVideo / updateWorkoutVideo inside a Programme doc
   lib/upload.ts   ← createVideoUpload (server, uses lib/mux/upload)
+  lib/replace.ts  ← replaceVideoUpload (server: teardown old, fresh upload; uses lib/mux/asset + lib/mux/upload)
   lib/webhook.ts  ← handleWebhookEvent (source of truth) — idempotency inline
   lib/playback.ts ← resolvePlayback (entitlement → token, draft-aware)
   components/workout-video.tsx   ← <WorkoutVideo> (public programmes, client)
@@ -125,6 +127,7 @@ features/video/   ← Domain/business logic using lib/mux/ only
 
 cms/admin/components/video-field.tsx   ← Coach-facing Payload field
   - leaf-level useField writes, derives dayId from path, upload/ready/replace UX
+  - "Replace Video" (ready) + "Try Again" (errored) both call POST /api/mux/replace
 ```
 
 ### Data Model (single source of truth)
@@ -159,6 +162,19 @@ cms/admin/components/video-field.tsx   ← Coach-facing Payload field
    - Creates a Mux Direct Upload with `new_asset_settings.passthrough = { programmeId, dayId }` and **always `playback_policies: ["signed"]`** (assets are never `public`; `isPreview` is not read at upload time — it is applied later at playback).
    - Returns `{ url, uploadId }` (does not persist; VideoField writes `status: "uploading"`).
 3. Browser uploads directly to Mux via `<MuxUploader>`; on success VideoField polls through to `ready`.
+
+### Replace Video Flow (Points 14 + `a73a196`)
+
+`POST /app/api/mux/replace` (admin/coach only, Zod-validated `{ programmeId, dayId }`) → `replaceVideoUpload` (`features/video/lib/replace.ts`):
+
+1. Reads the current stored `workout.video` state (assetId, uploadId) from Payload.
+2. **Deletes the old Mux asset** (`lib/mux/asset.ts` `deleteAsset`, 404 = already gone). Deleting the asset also invalidates its playback IDs on Mux, so any in-flight signed tokens for the old video stop working. Done **before** creating the new upload — no window with two live assets for one day.
+3. **Cancels the old upload** only if it never produced an asset (`deleteUpload`, 400/404-safe — an upload that already became an asset is immutable on Mux's side).
+4. **Creates a fresh Direct Upload** (always-signed, same as the initial upload).
+5. **Resets the stored `workout.video`** to `{ newUploadId, assetId: null, playbackId: null, status: "uploading" }` atomically so the Payload doc is consistent before the webhook fires.
+6. Existing idempotent webhook takes over for the new asset — **no webhook changes were needed** (a new asset ID is never swallowed by the duplicate guards).
+
+**VideoField UX**: in the `ready` state a **Replace Video** button calls `/api/mux/replace`; in the `errored` state a **Try Again** button reuses the same path. The form state is mirrored immediately and the MuxUploader is remounted (via a `setTimeout` tick after clearing `uploadURL`) so it doesn't reuse stale internal state from the previous upload session.
 
 ### Entitlement-Gated Playback (Points 12 & 13)
 

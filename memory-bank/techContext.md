@@ -48,11 +48,13 @@ pnpm seed           # Populate demo data (guarded in prod)
   - Signed playback: `mux.jwt.signPlaybackId(playbackId, { keyId, keySecret, expiration, playbackDurationLimit })`.
 - **Payload Custom Field**: `cms/admin/components/video-field.tsx`
   - Each leaf sub-field (`uploadId`, `assetId`, `playbackId`, `status`) read/written via `useField`; `dayId` derived from the field path.
-  - Real UX: none → uploading (MuxUploader + polling) → ready (SecureVideoPlayer preview + Replace) → errored.
+  - Real UX: none → uploading (MuxUploader + polling) → ready (SecureVideoPlayer preview + **Replace Video** button) → errored (with **Try Again** button). Both Replace/Try-Again call `POST /api/mux/replace`.
 - **Route Structure** (all under `app/api/mux/`):
   - `POST /api/mux/upload`: verify admin/coach → create Direct Upload (**always `playback_policies: ["signed"]`**) → return `{ url, uploadId }`. Does not read `isPreview` (that's a playback-time decision).
   - `POST /api/mux/webhook`: verify signature → `handleWebhookEvent` with inline idempotency guards → update Payload.
   - `GET /api/mux/playback`: entitlement gate (draft-aware for owners) → short-lived signed token.
+- `POST /api/mux/replace`: verify admin/coach → `replaceVideoUpload` (`features/video/lib/replace.ts`) → delete old asset/upload, create fresh Direct Upload, reset stored video state → return `{ url, uploadId }`. Used by the VideoField's "Replace Video" / "Try Again" buttons.
+- **Mux asset teardown helpers** (`lib/mux/asset.ts`): `deleteAsset` (404-safe) and `deleteUpload` (400/404-safe, tolerates uploads that already became assets).
 - **Note**: the old pure `nextVideoStatus` state machine (`features/video/lib/state.ts`) was removed; idempotency is now inline in `features/video/lib/webhook.ts`.
 
 ## Lint / Prettier / Generated Files
