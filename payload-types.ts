@@ -13,53 +13,53 @@
  * via the `definition` "supportedTimezones".
  */
 export type SupportedTimezones =
-  | "Pacific/Midway"
-  | "Pacific/Niue"
-  | "Pacific/Honolulu"
-  | "Pacific/Rarotonga"
-  | "America/Anchorage"
-  | "Pacific/Gambier"
-  | "America/Los_Angeles"
-  | "America/Tijuana"
-  | "America/Denver"
-  | "America/Phoenix"
-  | "America/Chicago"
-  | "America/Guatemala"
-  | "America/New_York"
-  | "America/Bogota"
-  | "America/Caracas"
-  | "America/Santiago"
-  | "America/Buenos_Aires"
-  | "America/Sao_Paulo"
-  | "Atlantic/South_Georgia"
-  | "Atlantic/Azores"
-  | "Atlantic/Cape_Verde"
-  | "Europe/London"
-  | "Europe/Berlin"
-  | "Africa/Lagos"
-  | "Europe/Athens"
-  | "Africa/Cairo"
-  | "Europe/Moscow"
-  | "Asia/Riyadh"
-  | "Asia/Dubai"
-  | "Asia/Baku"
-  | "Asia/Karachi"
-  | "Asia/Tashkent"
-  | "Asia/Calcutta"
-  | "Asia/Dhaka"
-  | "Asia/Almaty"
-  | "Asia/Jakarta"
-  | "Asia/Bangkok"
-  | "Asia/Shanghai"
-  | "Asia/Singapore"
-  | "Asia/Tokyo"
-  | "Asia/Seoul"
-  | "Australia/Brisbane"
-  | "Australia/Sydney"
-  | "Pacific/Guam"
-  | "Pacific/Noumea"
-  | "Pacific/Auckland"
-  | "Pacific/Fiji";
+  | 'Pacific/Midway'
+  | 'Pacific/Niue'
+  | 'Pacific/Honolulu'
+  | 'Pacific/Rarotonga'
+  | 'America/Anchorage'
+  | 'Pacific/Gambier'
+  | 'America/Los_Angeles'
+  | 'America/Tijuana'
+  | 'America/Denver'
+  | 'America/Phoenix'
+  | 'America/Chicago'
+  | 'America/Guatemala'
+  | 'America/New_York'
+  | 'America/Bogota'
+  | 'America/Caracas'
+  | 'America/Santiago'
+  | 'America/Buenos_Aires'
+  | 'America/Sao_Paulo'
+  | 'Atlantic/South_Georgia'
+  | 'Atlantic/Azores'
+  | 'Atlantic/Cape_Verde'
+  | 'Europe/London'
+  | 'Europe/Berlin'
+  | 'Africa/Lagos'
+  | 'Europe/Athens'
+  | 'Africa/Cairo'
+  | 'Europe/Moscow'
+  | 'Asia/Riyadh'
+  | 'Asia/Dubai'
+  | 'Asia/Baku'
+  | 'Asia/Karachi'
+  | 'Asia/Tashkent'
+  | 'Asia/Calcutta'
+  | 'Asia/Dhaka'
+  | 'Asia/Almaty'
+  | 'Asia/Jakarta'
+  | 'Asia/Bangkok'
+  | 'Asia/Shanghai'
+  | 'Asia/Singapore'
+  | 'Asia/Tokyo'
+  | 'Asia/Seoul'
+  | 'Australia/Brisbane'
+  | 'Australia/Sydney'
+  | 'Pacific/Guam'
+  | 'Pacific/Noumea'
+  | 'Pacific/Auckland'
+  | 'Pacific/Fiji';
 
 export interface Config {
   auth: {
@@ -74,13 +74,13 @@ export interface Config {
     purchases: Purchase;
     testimonials: Testimonial;
     faqs: Faq;
-    "nutrition-guides": NutritionGuide;
+    'nutrition-guides': NutritionGuide;
     enquiries: Enquiry;
     pages: Page;
-    "payload-kv": PayloadKv;
-    "payload-locked-documents": PayloadLockedDocument;
-    "payload-preferences": PayloadPreference;
-    "payload-migrations": PayloadMigration;
+    'payload-kv': PayloadKv;
+    'payload-locked-documents': PayloadLockedDocument;
+    'payload-preferences': PayloadPreference;
+    'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {};
   collectionsSelect: {
@@ -91,29 +91,25 @@ export interface Config {
     purchases: PurchasesSelect<false> | PurchasesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
-    "nutrition-guides":
-      NutritionGuidesSelect<false> | NutritionGuidesSelect<true>;
+    'nutrition-guides': NutritionGuidesSelect<false> | NutritionGuidesSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
-    "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
-    "payload-locked-documents":
-      PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
-    "payload-preferences":
-      PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
-    "payload-migrations":
-      PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
+    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
     defaultIDType: number;
   };
   fallbackLocale: null;
   globals: {
-    "site-settings": SiteSetting;
+    'site-settings': SiteSetting;
     header: Header;
     footer: Footer;
   };
   globalsSelect: {
-    "site-settings": SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
@@ -151,7 +147,7 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
-  role: "admin" | "coach" | "customer";
+  role: 'admin' | 'coach' | 'customer';
   name?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -170,7 +166,7 @@ export interface User {
       }[]
     | null;
   password?: string | null;
-  collection: "users";
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -244,8 +240,8 @@ export interface Programme {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -279,9 +275,8 @@ export interface Programme {
               version: number;
               [k: string]: unknown;
             }[];
-            direction: ("ltr" | "rtl") | null;
-            format:
-              "left" | "start" | "center" | "right" | "end" | "justify" | "";
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
             indent: number;
             version: number;
           };
@@ -311,15 +306,8 @@ export interface Programme {
                     version: number;
                     [k: string]: unknown;
                   }[];
-                  direction: ("ltr" | "rtl") | null;
-                  format:
-                    | "left"
-                    | "start"
-                    | "center"
-                    | "right"
-                    | "end"
-                    | "justify"
-                    | "";
+                  direction: ('ltr' | 'rtl') | null;
+                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
                   indent: number;
                   version: number;
                 };
@@ -344,15 +332,8 @@ export interface Programme {
                       version: number;
                       [k: string]: unknown;
                     }[];
-                    direction: ("ltr" | "rtl") | null;
-                    format:
-                      | "left"
-                      | "start"
-                      | "center"
-                      | "right"
-                      | "end"
-                      | "justify"
-                      | "";
+                    direction: ('ltr' | 'rtl') | null;
+                    format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
                     indent: number;
                     version: number;
                   };
@@ -366,10 +347,12 @@ export interface Programme {
                  * Coach-facing video management. Upload and manage the workout video here.
                  */
                 video?: {
+                  attemptId?: string | null;
+                  oldAssetId?: string | null;
                   uploadId?: string | null;
                   assetId?: string | null;
                   playbackId?: string | null;
-                  status?: ("none" | "uploading" | "ready" | "errored") | null;
+                  status?: ('none' | 'uploading' | 'ready' | 'errored') | null;
                 };
                 /**
                  * Exercises in this workout, in order. Pick from the library and set sets/reps here.
@@ -404,7 +387,7 @@ export interface Programme {
     | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ("draft" | "published") | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Exercise library — movements used across workouts. Define the exercise once (name, image, technique notes), then prescribe sets/reps per workout.
@@ -429,8 +412,8 @@ export interface Exercise {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -453,7 +436,7 @@ export interface Purchase {
   programme: number | Programme;
   stripePaymentId?: string | null;
   amount: number;
-  status: "pending" | "completed" | "refunded" | "failed";
+  status: 'pending' | 'completed' | 'refunded' | 'failed';
   updatedAt: string;
   createdAt: string;
 }
@@ -511,8 +494,8 @@ export interface Faq {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -553,8 +536,8 @@ export interface NutritionGuide {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -570,7 +553,7 @@ export interface NutritionGuide {
   featured?: boolean | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ("draft" | "published") | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Booking and contact enquiries submitted from the public website. Follow up via email.
@@ -597,7 +580,7 @@ export interface Enquiry {
   /**
    * Track follow-up progress.
    */
-  status: "new" | "contacted" | "closed";
+  status: 'new' | 'contacted' | 'closed';
   updatedAt: string;
   createdAt: string;
 }
@@ -635,7 +618,7 @@ export interface Page {
     | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ("draft" | "published") | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -649,7 +632,7 @@ export interface HeroBlock {
      * The button or link text.
      */
     label?: string | null;
-    type?: ("internal" | "external") | null;
+    type?: ('internal' | 'external') | null;
     /**
      * The page to link to (internal links only).
      */
@@ -665,7 +648,7 @@ export interface HeroBlock {
   backgroundImage?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
-  blockType: "hero";
+  blockType: 'hero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -680,8 +663,8 @@ export interface RichTextBox {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -689,7 +672,7 @@ export interface RichTextBox {
   };
   id?: string | null;
   blockName?: string | null;
-  blockType: "richText";
+  blockType: 'richText';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -705,8 +688,8 @@ export interface ImageWithTextBlock {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -719,7 +702,7 @@ export interface ImageWithTextBlock {
   imageOnRight?: boolean | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: "imageWithText";
+  blockType: 'imageWithText';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -733,7 +716,7 @@ export interface ProgrammeGridBlock {
   limit?: number | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: "programmeGrid";
+  blockType: 'programmeGrid';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -751,7 +734,7 @@ export interface NutritionGuideGridBlock {
   featuredOnly?: boolean | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: "nutritionGuideGrid";
+  blockType: 'nutritionGuideGrid';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -769,7 +752,7 @@ export interface TestimonialGridBlock {
   featuredOnly?: boolean | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: "testimonialGrid";
+  blockType: 'testimonialGrid';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -779,7 +762,7 @@ export interface FaqAccordionBlock {
   heading?: string | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: "faqAccordion";
+  blockType: 'faqAccordion';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -793,7 +776,7 @@ export interface CTABannerBlock {
      * The button or link text.
      */
     label?: string | null;
-    type?: ("internal" | "external") | null;
+    type?: ('internal' | 'external') | null;
     /**
      * The page to link to (internal links only).
      */
@@ -805,7 +788,7 @@ export interface CTABannerBlock {
   };
   id?: string | null;
   blockName?: string | null;
-  blockType: "ctaBanner";
+  blockType: 'ctaBanner';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -834,7 +817,7 @@ export interface ContactFormBlock {
   successMessage?: string | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: "contactForm";
+  blockType: 'contactForm';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -861,48 +844,48 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: "users";
+        relationTo: 'users';
         value: number | User;
       } | null)
     | ({
-        relationTo: "media";
+        relationTo: 'media';
         value: number | Media;
       } | null)
     | ({
-        relationTo: "programmes";
+        relationTo: 'programmes';
         value: number | Programme;
       } | null)
     | ({
-        relationTo: "exercises";
+        relationTo: 'exercises';
         value: number | Exercise;
       } | null)
     | ({
-        relationTo: "purchases";
+        relationTo: 'purchases';
         value: number | Purchase;
       } | null)
     | ({
-        relationTo: "testimonials";
+        relationTo: 'testimonials';
         value: number | Testimonial;
       } | null)
     | ({
-        relationTo: "faqs";
+        relationTo: 'faqs';
         value: number | Faq;
       } | null)
     | ({
-        relationTo: "nutrition-guides";
+        relationTo: 'nutrition-guides';
         value: number | NutritionGuide;
       } | null)
     | ({
-        relationTo: "enquiries";
+        relationTo: 'enquiries';
         value: number | Enquiry;
       } | null)
     | ({
-        relationTo: "pages";
+        relationTo: 'pages';
         value: number | Page;
       } | null);
   globalSlug?: string | null;
   user: {
-    relationTo: "users";
+    relationTo: 'users';
     value: number | User;
   };
   updatedAt: string;
@@ -915,7 +898,7 @@ export interface PayloadLockedDocument {
 export interface PayloadPreference {
   id: number;
   user: {
-    relationTo: "users";
+    relationTo: 'users';
     value: number | User;
   };
   key?: string | null;
@@ -1048,6 +1031,8 @@ export interface ProgrammesSelect<T extends boolean = true> {
                     video?:
                       | T
                       | {
+                          attemptId?: T;
+                          oldAssetId?: T;
                           uploadId?: T;
                           assetId?: T;
                           playbackId?: T;
@@ -1354,14 +1339,7 @@ export interface SiteSetting {
   contactPhone?: string | null;
   socialLinks?:
     | {
-        platform:
-          | "instagram"
-          | "facebook"
-          | "x"
-          | "youtube"
-          | "tiktok"
-          | "linkedin"
-          | "other";
+        platform: 'instagram' | 'facebook' | 'x' | 'youtube' | 'tiktok' | 'linkedin' | 'other';
         /**
          * Full URL, e.g. https://instagram.com/yourcoach
          */
@@ -1386,7 +1364,7 @@ export interface Header {
          * The visible link text.
          */
         label: string;
-        type: "internal" | "external";
+        type: 'internal' | 'external';
         /**
          * The page to link to (internal links only).
          */
@@ -1433,7 +1411,7 @@ export interface Footer {
          * The visible link text.
          */
         label: string;
-        type: "internal" | "external";
+        type: 'internal' | 'external';
         /**
          * The page to link to (internal links only).
          */
@@ -1529,7 +1507,7 @@ export interface CollectionsWidget {
   data?: {
     [k: string]: unknown;
   };
-  width: "full";
+  width: 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1539,6 +1517,7 @@ export interface Auth {
   [k: string]: unknown;
 }
 
-declare module "payload" {
+
+declare module 'payload' {
   export interface GeneratedTypes extends Config {}
 }

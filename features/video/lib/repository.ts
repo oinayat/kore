@@ -29,44 +29,32 @@ export async function updateWorkoutVideo(
   dayId: string,
   video: StoredWorkoutVideo,
   payload: PayloadLike,
+  options: { draft?: boolean } = {},
 ): Promise<Programme | null> {
   const programme = await payload.findByID({
     collection: "programmes",
     id: programmeId,
-    draft: true,
+    draft: true, // always read the latest version to build from
     overrideAccess: true,
     depth: 0,
   });
 
-  if (!programme) {
-    return null;
-  }
+  if (!programme) return null;
 
   const phases = (programme.phases ?? []).map((phase) => ({
     ...phase,
     days: (phase.days ?? []).map((day) => {
-      if (day?.id !== dayId || !day.workout) {
-        return day;
-      }
-
-      return {
-        ...day,
-        workout: {
-          ...day.workout,
-          video,
-        },
-      };
+      if (day?.id !== dayId || !day.workout) return day;
+      return { ...day, workout: { ...day.workout, video } };
     }),
   }));
 
   const updated = await payload.update({
     collection: "programmes",
     id: programmeId,
-    draft: true,
+    draft: options.draft ?? false, // <-- defaults to false now
     overrideAccess: true,
-    data: {
-      phases,
-    },
+    data: { phases },
   });
 
   return updated as Programme;

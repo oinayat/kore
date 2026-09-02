@@ -168,6 +168,16 @@ export const Programmes: CollectionConfig = {
                   },
                   fields: [
                     {
+                      name: "attemptId",
+                      type: "text",
+                      admin: { hidden: true },
+                    },
+                    {
+                      name: "oldAssetId",
+                      type: "text",
+                      admin: { hidden: true },
+                    },
+                    {
                       name: "uploadId",
                       type: "text",
                       admin: {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { createVideoUpload } from "@/features/video/lib/upload";
+import { startVideoUpload } from "@/features/video/lib/upload";
 import { getCurrentUser } from "@/lib/auth/session";
 
 export const runtime = "nodejs";
@@ -11,6 +11,13 @@ const uploadBodySchema = z.object({
   dayId: z.string().min(1),
 });
 
+/**
+ * POST /api/mux/upload
+ *
+ * Starts (or restarts, for a replace) a Mux Direct Upload for a day's
+ * workout video. See features/video/lib/upload.ts — there is a single
+ * server-side code path for both first upload and replace.
+ */
 export async function POST(request: Request) {
   const user = await getCurrentUser();
 
@@ -32,14 +39,14 @@ export async function POST(request: Request) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
   try {
-    const result = await createVideoUpload(input, { siteUrl });
+    const result = await startVideoUpload(input, { siteUrl });
 
     return NextResponse.json({
       url: result.url,
       uploadId: result.uploadId,
     });
   } catch (error) {
-    console.error("[mux-upload] Failed to create Direct Upload:", error);
+    console.error("[mux-upload] Failed to start upload:", error);
 
     return NextResponse.json(
       { error: "Failed to start upload" },

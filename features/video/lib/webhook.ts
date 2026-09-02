@@ -3,6 +3,8 @@ import "server-only";
 import type { Programme } from "@/payload-types";
 import type { Payload } from "payload";
 
+import { withLock } from "@/lib/kv-lock";
+import { deleteAsset } from "@/lib/mux/asset";
 import type { MuxWebhookEvent } from "@/lib/mux/webhook";
 import { findWorkoutVideo, updateWorkoutVideo } from "./repository";
 import { decodePassthrough, type VideoPassthrough } from "./types";
@@ -42,8 +44,6 @@ function getPlaybackId(data: MuxWebhookEvent["data"]): string | null {
 }
 
 function getPassthrough(event: MuxWebhookEvent): VideoPassthrough | null {
-  // For video.upload.asset_created, passthrough is inside new_asset_settings.
-  // For all asset events, passthrough is directly on data.
   const raw =
     typeof event.data.passthrough === "string"
       ? event.data.passthrough
@@ -75,106 +75,122 @@ export async function handleWebhookEvent(
     return;
   }
 
-  const programme = await payload.findByID({
-    collection: "programmes",
-    id: passthrough.programmeId,
-    draft: true,
-    overrideAccess: true,
-    depth: 0,
-  });
-
-  if (!programme) {
-    return;
-  }
-
-  const current = findWorkoutVideo(programme as Programme, passthrough.dayId);
-
-  if (!current) {
-    return;
-  }
-
-  if (event.type === UPLOAD_ASSET_CREATED) {
-    const assetId = getUploadAssetId(event.data);
-
-    if (!assetId) {
-      return;
-    }
-
-    // Idempotency: if this exact asset is already being tracked as
-    // "uploading", a redelivered event would write the same state — skip it.
-    if (current.status === "uploading" && current.assetId === assetId) {
-      return;
-    }
-
-    const nextVideo = {
-      ...current,
-      assetId,
-      playbackId: null,
-      status: "uploading" as const,
-    };
-
-    await updateWorkoutVideo(
-      passthrough.programmeId,
-      passthrough.dayId,
-      nextVideo,
-      payload,
-    );
-
-    return;
-  }
-
-  if (event.type === ASSET_READY) {
-    const assetId = getAssetId(event.data);
-    const playbackId = getPlaybackId(event.data);
-
-    if (!assetId || !playbackId) {
-      return;
-    }
-
-    // Idempotency: if the video is already ready with exactly this asset and
-    // playback id, a redelivered event would write identical state — skip it.
-    // This also prevents a late-arriving duplicate from re-triggering any
-    // side effects added to this branch in future.
-    if (
-      current.status === "ready" &&
-      current.assetId === assetId &&
-      current.playbackId === playbackId
-    ) {
-      return;
-    }
-
-    const nextVideo = {
-      ...current,
-      assetId,
-      playbackId,
-      status: "ready" as const,
-    };
-
-    await updateWorkoutVideo(
-      passthrough.programmeId,
-      passthrough.dayId,
-      nextVideo,
-      payload,
-    );
-
-    return;
-  }
-
-  // ASSET_ERRORED
-  // Idempotency: already errored — a redelivered event changes nothing.
-  if (current.status === "errored") {
-    return;
-  }
-
-  const nextVideo = {
-    ...current,
-    status: "errored" as const,
-  };
-
-  await updateWorkoutVideo(
-    passthrough.programmeId,
-    passthrough.dayId,
-    nextVideo,
+  await withLock(
     payload,
+    `programme-video:${passthrough.programmeId}`,
+    async () => {
+      const programme = await payload.findByID({
+        collection: "programmes",
+        id: passthrough.programmeId,
+        draft: true,
+        overrideAccess: true,
+        depth: 0,
+      });
+
+      if (!programme) return;
+
+      const current = findWorkoutVideo(
+        programme as Programme,
+        passthrough.dayId,
+      );
+
+      if (!current) return;
+
+      // The core correctness guard: this event belongs to whatever attempt
+      // produced it, which may not be the attempt currently on record for
+      // this day (superseded by a later replace, duplicate delivery,
+      // out-of-order delivery — Mux does not guarantee ordering). If it
+      // doesn't match, this event is stale and must not touch state.
+      if (current.attemptId !== passthrough.attemptId) {
+        return;
+      }
+
+      if (event.type === UPLOAD_ASSET_CREATED) {
+        const assetId = getUploadAssetId(event.data);
+        if (!assetId) return;
+
+        if (current.status === "uploading" && current.assetId === assetId) {
+          return;
+        }
+
+        await updateWorkoutVideo(
+          passthrough.programmeId,
+          passthrough.dayId,
+          { ...current, assetId, playbackId: null, status: "uploading" },
+          payload,
+          { draft: true },
+        );
+        return;
+      }
+
+      if (event.type === ASSET_READY) {
+        const assetId = getAssetId(event.data);
+        const playbackId = getPlaybackId(event.data);
+        if (!assetId || !playbackId) return;
+
+        // Idempotent: already settled with exactly this asset+playback pair.
+        if (
+          current.status === "ready" &&
+          current.assetId === assetId &&
+          current.playbackId === playbackId &&
+          !current.oldAssetId // still has a pending cleanup — don't skip
+        ) {
+          return;
+        }
+
+        // The new asset is confirmed good. Attempt to delete the superseded asset
+        // now — this is the only safe moment because we know the new video is
+        // playable and the new playbackId is about to be written to the main
+        // collection.
+        //
+        // If deletion fails (Mux outage, transient error) we keep oldAssetId
+        // non-null in the DB. A redelivered webhook event will retry it because
+        // the idempotency guard above checks !current.oldAssetId — if it's still
+        // set, we don't skip, we fall through and try deleteAsset again.
+        let cleanedOldAssetId: string | null = current.oldAssetId ?? null;
+
+        if (cleanedOldAssetId) {
+          try {
+            await deleteAsset(cleanedOldAssetId);
+            cleanedOldAssetId = null; // deletion confirmed — clear the reference
+          } catch (err) {
+            console.error(
+              "[mux-webhook] failed to delete superseded asset, will retry on next delivery:",
+              current.oldAssetId,
+              err,
+            );
+            // Leave cleanedOldAssetId non-null so the idempotency guard above
+            // does not skip the next redelivery of this event.
+          }
+        }
+
+        await updateWorkoutVideo(
+          passthrough.programmeId,
+          passthrough.dayId,
+          {
+            ...current,
+            assetId,
+            playbackId,
+            status: "ready",
+            oldAssetId: cleanedOldAssetId, // null if deleted, original value if failed
+          },
+          payload,
+          { draft: false },
+        );
+
+        return;
+      }
+
+      // ASSET_ERRORED
+      if (current.status === "errored") return;
+
+      await updateWorkoutVideo(
+        passthrough.programmeId,
+        passthrough.dayId,
+        { ...current, status: "errored" },
+        payload,
+        { draft: false },
+      );
+    },
   );
 }
