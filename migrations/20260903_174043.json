@@ -693,6 +693,18 @@
           "notNull": false,
           "default": false
         },
+        "workout_video_attempt_id": {
+          "name": "workout_video_attempt_id",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "workout_video_old_asset_id": {
+          "name": "workout_video_old_asset_id",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "workout_video_upload_id": {
           "name": "workout_video_upload_id",
           "type": "varchar",
@@ -1194,6 +1206,18 @@
           "primaryKey": false,
           "notNull": false,
           "default": false
+        },
+        "workout_video_attempt_id": {
+          "name": "workout_video_attempt_id",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "workout_video_old_asset_id": {
+          "name": "workout_video_old_asset_id",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
         },
         "workout_video_upload_id": {
           "name": "workout_video_upload_id",
@@ -6848,6 +6872,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "af24d2be-18fc-4fa9-8ff3-441ad240d66e",
+  "id": "e0ba8a42-24e2-49bf-b7eb-992cf3623d5b",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
