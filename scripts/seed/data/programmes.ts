@@ -5,8 +5,12 @@ export type ProgrammeDaySeed = {
   workout?: {
     title: string;
     description: string;
-    exerciseKeys: string[];
-    videoUrl?: string;
+    exercises: {
+      exerciseKey: string;
+      sets: number;
+      reps: number;
+      restTime: number;
+    }[];
   };
 };
 
@@ -22,7 +26,8 @@ export type ProgrammeSeed = {
   slug: string;
   description: string[];
   price: number;
-  coverColor: string;
+  /** Asset filename (relative to scripts/seed/assets/) used as the programme cover. */
+  image: string;
   phases: ProgrammePhaseSeed[];
 };
 
@@ -32,7 +37,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "12-Week Strength Builder",
     slug: "12-week-strength-builder",
     price: 149,
-    coverColor: "#b45309",
+    image: "strength.jpg",
     description: [
       "A comprehensive 12-week strength programme designed to build muscle and increase your major lifts.",
       "Includes full guidance, progressive overload structure, and built-in deload weeks.",
@@ -50,8 +55,11 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Upper Body Strength A",
               description:
                 "A compound-lift focused upper body session targeting chest, back, and shoulders.",
-              exerciseKeys: ["bench", "row", "ohp"],
-              videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+              exercises: [
+                { exerciseKey: "bench", sets: 4, reps: 8, restTime: 90 },
+                { exerciseKey: "row", sets: 4, reps: 8, restTime: 90 },
+                { exerciseKey: "ohp", sets: 3, reps: 10, restTime: 60 },
+              ],
             },
           },
           {
@@ -61,8 +69,11 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Lower Body Strength A",
               description:
                 "Squat and hinge focused session for building lower body strength.",
-              exerciseKeys: ["squat", "rdl", "lunges"],
-              videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+              exercises: [
+                { exerciseKey: "squat", sets: 4, reps: 8, restTime: 90 },
+                { exerciseKey: "rdl", sets: 3, reps: 10, restTime: 90 },
+                { exerciseKey: "lunges", sets: 3, reps: 12, restTime: 60 },
+              ],
             },
           },
           {
@@ -72,7 +83,9 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Mobility & Recovery Flow",
               description:
                 "A gentle mobility session designed for active recovery days.",
-              exerciseKeys: ["plank"],
+              exercises: [
+                { exerciseKey: "plank", sets: 3, reps: 30, restTime: 45 },
+              ],
             },
           },
           {
@@ -82,7 +95,11 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Full Body Conditioning",
               description:
                 "A metabolic conditioning session combining strength and cardio elements.",
-              exerciseKeys: ["kb-swing", "lunges", "plank"],
+              exercises: [
+                { exerciseKey: "kb-swing", sets: 4, reps: 15, restTime: 60 },
+                { exerciseKey: "lunges", sets: 3, reps: 12, restTime: 60 },
+                { exerciseKey: "plank", sets: 3, reps: 30, restTime: 45 },
+              ],
             },
           },
         ],
@@ -94,7 +111,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "8-Week Fat Loss Kickstart",
     slug: "8-week-fat-loss-kickstart",
     price: 99,
-    coverColor: "#a16207",
+    image: "fatloss.jpg",
     description: [
       "A high-intensity 8-week programme combining strength training and metabolic conditioning.",
       "Perfect for anyone looking to build sustainable habits while seeing fast results.",
@@ -112,7 +129,11 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Fat Loss Circuit A",
               description:
                 "High-intensity circuit training designed to maximise calorie burn.",
-              exerciseKeys: ["kb-swing", "lunges", "plank"],
+              exercises: [
+                { exerciseKey: "kb-swing", sets: 4, reps: 15, restTime: 45 },
+                { exerciseKey: "lunges", sets: 3, reps: 15, restTime: 45 },
+                { exerciseKey: "plank", sets: 3, reps: 30, restTime: 45 },
+              ],
             },
           },
           {
@@ -122,7 +143,9 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Active Rest Day",
               description:
                 "Light movement and stretching to support recovery between training days.",
-              exerciseKeys: ["plank"],
+              exercises: [
+                { exerciseKey: "plank", sets: 3, reps: 30, restTime: 45 },
+              ],
             },
           },
         ],
@@ -134,7 +157,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Mobility & Recovery Foundations",
     slug: "mobility-recovery-foundations",
     price: 0,
-    coverColor: "#0f766e",
+    image: "mobility.jpg",
     description: [
       "A gentle, accessible programme focused on improving mobility, reducing injury risk, and supporting recovery.",
       "Ideal as a standalone programme or as a complement to strength training.",
@@ -152,7 +175,9 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Mobility & Recovery Flow",
               description:
                 "A gentle mobility session designed for active recovery days.",
-              exerciseKeys: ["plank"],
+              exercises: [
+                { exerciseKey: "plank", sets: 3, reps: 30, restTime: 45 },
+              ],
             },
           },
         ],
@@ -164,7 +189,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Advanced Powerlifting Prep",
     slug: "advanced-powerlifting-prep",
     price: 199,
-    coverColor: "#1e3a8a",
+    image: "powerlifting.jpg",
     description: [
       "A focused peaking programme for lifters preparing for a powerlifting meet or strength test.",
       "Emphasises the big three lifts with structured intensity progression.",
@@ -182,7 +207,11 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Upper Body Strength B",
               description:
                 "A second upper body variation for programme progression.",
-              exerciseKeys: ["bench", "row", "ohp"],
+              exercises: [
+                { exerciseKey: "bench", sets: 5, reps: 5, restTime: 120 },
+                { exerciseKey: "row", sets: 4, reps: 8, restTime: 90 },
+                { exerciseKey: "ohp", sets: 4, reps: 8, restTime: 90 },
+              ],
             },
           },
           {
@@ -192,7 +221,10 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Lower Body Strength B",
               description:
                 "A second lower body variation emphasising posterior chain.",
-              exerciseKeys: ["squat", "rdl"],
+              exercises: [
+                { exerciseKey: "squat", sets: 5, reps: 5, restTime: 120 },
+                { exerciseKey: "rdl", sets: 4, reps: 8, restTime: 90 },
+              ],
             },
           },
         ],
@@ -204,7 +236,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "4-Week Home Workout Starter",
     slug: "4-week-home-workout-starter",
     price: 39,
-    coverColor: "#4d7c0f",
+    image: "home-workout.jpg",
     description: [
       "A short introductory programme requiring minimal equipment — perfect for building a habit.",
     ],
@@ -221,7 +253,11 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Full Body Conditioning",
               description:
                 "A metabolic conditioning session combining strength and cardio elements.",
-              exerciseKeys: ["kb-swing", "lunges", "plank"],
+              exercises: [
+                { exerciseKey: "kb-swing", sets: 3, reps: 12, restTime: 45 },
+                { exerciseKey: "lunges", sets: 3, reps: 12, restTime: 45 },
+                { exerciseKey: "plank", sets: 2, reps: 30, restTime: 45 },
+              ],
             },
           },
         ],
@@ -233,7 +269,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Beginner Full Body Basics",
     slug: "beginner-full-body-basics",
     price: 59,
-    coverColor: "#a21caf",
+    image: "beginner.jpg",
     description: [
       "An entry-level programme covering the fundamental movement patterns with clear coaching cues.",
     ],
@@ -250,7 +286,11 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Lower Body Strength A",
               description:
                 "Squat and hinge focused session for building lower body strength.",
-              exerciseKeys: ["squat", "rdl", "lunges"],
+              exercises: [
+                { exerciseKey: "squat", sets: 3, reps: 10, restTime: 60 },
+                { exerciseKey: "rdl", sets: 3, reps: 10, restTime: 60 },
+                { exerciseKey: "lunges", sets: 3, reps: 10, restTime: 45 },
+              ],
             },
           },
         ],
@@ -262,7 +302,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Postnatal Return to Fitness",
     slug: "postnatal-return-to-fitness",
     price: 79,
-    coverColor: "#be185d",
+    image: "postnatal.jpg",
     description: [
       "A gentle, progressive programme designed to safely rebuild strength and confidence postpartum.",
     ],
@@ -279,7 +319,9 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Mobility & Recovery Flow",
               description:
                 "A gentle mobility session designed for active recovery days.",
-              exerciseKeys: ["plank"],
+              exercises: [
+                { exerciseKey: "plank", sets: 2, reps: 20, restTime: 45 },
+              ],
             },
           },
         ],
@@ -291,7 +333,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Busy Professional 20-Minute Workouts",
     slug: "busy-professional-20-minute-workouts",
     price: 69,
-    coverColor: "#0e7490",
+    image: "busy-professional-workout.jpg",
     description: [
       "Short, efficient sessions designed to fit into a packed schedule without sacrificing results.",
     ],
@@ -308,7 +350,11 @@ export const programmesData: ProgrammeSeed[] = [
               title: "Full Body Conditioning",
               description:
                 "A metabolic conditioning session combining strength and cardio elements.",
-              exerciseKeys: ["kb-swing", "lunges", "plank"],
+              exercises: [
+                { exerciseKey: "kb-swing", sets: 4, reps: 15, restTime: 45 },
+                { exerciseKey: "lunges", sets: 3, reps: 12, restTime: 45 },
+                { exerciseKey: "plank", sets: 3, reps: 30, restTime: 45 },
+              ],
             },
           },
         ],

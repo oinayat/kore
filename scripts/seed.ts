@@ -94,23 +94,19 @@ async function seed() {
     color: "#7c2d12",
   });
   const heroImage = await createMediaImage(payload, {
-    filename: "athlete-back-squat.jpg",
-    sourcePath: "scripts/seed/assets/athlete-back-squat.jpg",
-    alt: "Athlete performing a heavy barbell back squat under dramatic gym lighting",
+    filename: "hero.jpg",
+    sourcePath: "scripts/seed/assets/hero.jpg",
+    alt: "Kore hero image — athletic training under dynamic gym lighting",
   });
   const aboutImage = await createMediaImage(payload, {
-    filename: "about.png",
+    filename: "coach.jpg",
+    sourcePath: "scripts/seed/assets/coach.jpg",
     alt: "Coach portrait in the gym",
-    width: 1200,
-    height: 1200,
-    color: "#9a3412",
   });
   const exerciseImage = await createMediaImage(payload, {
-    filename: "exercise-generic.png",
-    alt: "Exercise demonstration reference image",
-    width: 800,
-    height: 600,
-    color: "#57534e",
+    filename: "training-community.jpg",
+    sourcePath: "scripts/seed/assets/training-community.jpg",
+    alt: "Training community exercising together in the gym",
   });
 
   // --- Users -----------------------------------------------------------
@@ -152,9 +148,9 @@ async function seed() {
   const programmeMap = new Map<string, { id: number; price: number }>();
   for (const p of programmesData) {
     const cover = await createMediaImage(payload, {
-      filename: `${p.slug}.png`,
+      filename: `${p.slug}.jpg`,
       alt: `${p.title} cover`,
-      color: p.coverColor,
+      sourcePath: `scripts/seed/assets/${p.image}`,
     });
 
     const created = await payload.create({
@@ -180,11 +176,11 @@ async function seed() {
                   description: richText(day.workout.description),
                   isPreview: false,
                   video: { status: "none" },
-                  exercises: day.workout.exerciseKeys.map((key) => ({
-                    exercise: exerciseMap.get(key)!,
-                    sets: 4,
-                    reps: 8,
-                    restTime: 90,
+                  exercises: day.workout.exercises.map((ex) => ({
+                    exercise: exerciseMap.get(ex.exerciseKey)!,
+                    sets: ex.sets,
+                    reps: ex.reps,
+                    restTime: ex.restTime,
                   })),
                 }
               : undefined,
@@ -235,9 +231,9 @@ async function seed() {
   console.log(`Creating ${nutritionGuidesData.length} nutrition guides...`);
   for (const n of nutritionGuidesData) {
     const cover = await createMediaImage(payload, {
-      filename: `${n.slug}.png`,
+      filename: `${n.slug}.jpg`,
       alt: `${n.title} cover`,
-      color: n.color,
+      sourcePath: `scripts/seed/assets/${n.image}`,
     });
     await payload.create({
       collection: "nutrition-guides",

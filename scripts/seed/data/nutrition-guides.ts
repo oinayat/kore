@@ -3,7 +3,8 @@ export type NutritionGuideSeed = {
   slug: string;
   summary: string;
   content: string[];
-  color: string;
+  /** Asset filename (relative to scripts/seed/assets/) used as the guide cover. */
+  image: string;
   featured: boolean;
 };
 
@@ -17,7 +18,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Meal prep doesn't have to be complicated. A few staple proteins and batch-cooked carbs set you up for a full week.",
       "Start with 2-3 protein sources, 2 carb sources, and plenty of vegetables.",
     ],
-    color: "#166534",
+    image: "nutrition-meal-prep.jpg",
     featured: true,
   },
   {
@@ -29,7 +30,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Protein supports muscle repair, carbohydrates fuel training, and fats support hormone health.",
       "Focus on consistent protein intake and adjust carbs based on activity level.",
     ],
-    color: "#b91c1c",
+    image: "nutrition.jpg",
     featured: true,
   },
   {
@@ -41,7 +42,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Even mild dehydration can reduce strength and endurance performance measurably.",
       "Drink a glass of water first thing in the morning and one before each meal.",
     ],
-    color: "#0369a1",
+    image: "nutrition (2).jpg",
     featured: false,
   },
   {
@@ -53,7 +54,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "A balanced pre-workout meal 1-2 hours before training combines carbs and a moderate amount of protein.",
       "Avoid heavy fats and fibre too close to training to prevent discomfort.",
     ],
-    color: "#ca8a04",
+    image: "nutrition (3).jpg",
     featured: false,
   },
   {
@@ -65,7 +66,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Protein and carbs post-workout support glycogen replenishment and muscle repair.",
       "Consistency across the day matters more than hitting a narrow post-workout window.",
     ],
-    color: "#7c3aed",
+    image: "nutrition (4).jpg",
     featured: false,
   },
   {
@@ -77,7 +78,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Meal timing matters less than total daily nutrition — prioritise getting enough protein across the day.",
       "Keep portable, high-protein snacks on hand for unpredictable days.",
     ],
-    color: "#be123c",
+    image: "nutrition-meal-prep.jpg",
     featured: false,
   },
   {
@@ -89,7 +90,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Fill half your plate with vegetables, a quarter with protein, and a quarter with carbohydrates.",
       "Add a small amount of healthy fat and adjust portions based on your goals.",
     ],
-    color: "#059669",
+    image: "nutrition.jpg",
     featured: true,
   },
   {
@@ -101,7 +102,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Pairing protein with fibre helps snacks feel more satisfying and supports appetite control.",
       "Greek yoghurt, cottage cheese, and boiled eggs are simple, versatile options.",
     ],
-    color: "#d97706",
+    image: "nutrition (2).jpg",
     featured: false,
   },
 ];
