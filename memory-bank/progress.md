@@ -20,6 +20,7 @@
 - CI and environment configuration synchronized.
 - Seed script updated to use the real gym/coaching images in `scripts/seed/assets/` (programme covers, nutrition guide covers, branding hero/about/exercise) instead of solid-colour placeholders.
 - Seed programme data re-aligned with the current `programmes` collection: the legacy `videoUrl` field was removed (workouts now use the Mux `video` group) and each workout's `exercises` array now carries explicit `sets`/`reps`/`restTime` prescriptions matching the schema, instead of the old `exerciseKeys` list with hardcoded values.
+- `features/video/lib/webhook.test.ts` re-aligned with the current webhook: mocks `@/lib/mux/asset` (`deleteAsset`), feeds the `withLock`/kv-lock mocks, adds the `attemptId` correlation-guard passthrough, and adds coverage for the `oldAssetId` superseded-asset cleanup (delete success, delete failure + retry on redelivery, attempt mismatch = stale event). Full suite: 53 tests pass.
 
 ## Current Work
 

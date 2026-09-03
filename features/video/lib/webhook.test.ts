@@ -1,10 +1,36 @@
 import type { Payload } from "payload";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { MuxWebhookEvent } from "@/lib/mux/webhook";
+import { deleteAsset } from "@/lib/mux/asset";
 import { handleWebhookEvent } from "./webhook";
 
-const passthroughJson = JSON.stringify({ programmeId: 5, dayId: "day-1" });
+// The current webhook deletes the superseded Mux asset on a successful
+// replacement. Mock this module so tests never touch the real Mux API (and
+// don't need MUX_TOKEN_ID / MUX_TOKEN_SECRET present to load).
+vi.mock("@/lib/mux/asset", () => ({ deleteAsset: vi.fn() }));
+
+const mockedDeleteAsset = vi.mocked(deleteAsset);
+
+// Every event carries the same passthrough, which must include `attemptId`.
+// `attemptId` is the correctness guard added by the replace flow: an event is
+// only applied when it matches the upload attempt on record for the day.
+const passthroughData = {
+  programmeId: 5,
+  dayId: "day-1",
+  attemptId: "attempt-1",
+};
+const passthroughJson = JSON.stringify(passthroughData);
+
+/** Default stored video state. Each test overrides the fields it cares about. */
+const baseVideo = {
+  uploadId: "up-1",
+  assetId: null,
+  playbackId: null,
+  status: "none",
+  attemptId: "attempt-1",
+  oldAssetId: null,
+};
 
 const uploadAssetCreatedEvent = (
   overrides: Partial<MuxWebhookEvent["data"]> = {},
@@ -44,8 +70,13 @@ const assetErroredEvent = (
   },
 });
 
-/** Builds a minimal Payload mock that returns a programme with one day's workout. */
-function mockPayload(dayVideo: Record<string, unknown>) {
+/**
+ * Builds a Payload mock that returns a programme with one day's workout whose
+ * stored video is `dayVideo`. Also satisfies the `withLock` (kv-lock) layer the
+ * webhook wraps its read-modify-write in (find/create/delete on `payload-kv`).
+ */
+function mockPayload(dayVideo: Record<string, unknown> = {}) {
+  const video = { ...baseVideo, ...dayVideo };
   const programme = {
     id: 5,
     phases: [
@@ -54,7 +85,7 @@ function mockPayload(dayVideo: Record<string, unknown>) {
         days: [
           {
             id: "day-1",
-            workout: { title: "W", isPreview: false, video: dayVideo },
+            workout: { title: "W", isPreview: false, video },
           },
         ],
       },
@@ -63,18 +94,33 @@ function mockPayload(dayVideo: Record<string, unknown>) {
 
   const findByID = vi.fn().mockResolvedValue(programme);
   const update = vi.fn().mockResolvedValue(programme);
+  const find = vi.fn().mockResolvedValue({ docs: [] });
+  const create = vi.fn().mockResolvedValue({});
+  const del = vi.fn().mockResolvedValue({});
 
   return {
-    payload: { findByID, update, find: vi.fn() } as unknown as Payload,
+    payload: {
+      findByID,
+      update,
+      find,
+      create,
+      delete: del,
+    } as unknown as Payload,
     findByID,
     update,
+    create,
   };
 }
 
 function updatedVideo(update: ReturnType<typeof vi.fn>) {
-  const phases = update.mock.calls[0][0].data.phases;
+  const call = update.mock.calls[0];
+  const phases = call[0].data.phases;
   return phases[0].days[0].workout.video;
 }
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
 
 // ---------------------------------------------------------------------------
 // video.upload.asset_created
@@ -93,7 +139,7 @@ describe("handleWebhookEvent — video.upload.asset_created", () => {
 
     expect(update).toHaveBeenCalledTimes(1);
     expect(updatedVideo(update)).toEqual({
-      uploadId: "up-1",
+      ...baseVideo,
       assetId: "asset-1",
       playbackId: null,
       status: "uploading",
@@ -183,6 +229,7 @@ describe("handleWebhookEvent — video.asset.ready", () => {
     await handleWebhookEvent(assetReadyEvent(), payload);
 
     expect(updatedVideo(update)).toEqual({
+      ...baseVideo,
       uploadId: null,
       assetId: "asset-1",
       playbackId: "playback-1",
@@ -201,6 +248,93 @@ describe("handleWebhookEvent — video.asset.ready", () => {
     await handleWebhookEvent(assetReadyEvent(), payload);
 
     expect(update).not.toHaveBeenCalled();
+  });
+  it("deletes the superseded asset and clears oldAssetId once the new video is ready", async () => {
+    // A replace has fully completed: the new asset's ready event arrives while
+    // the old asset is still pending cleanup. The handler deletes the old Mux
+    // asset and clears oldAssetId in the same update.
+    const { payload, update } = mockPayload({
+      assetId: "new-asset",
+      status: "uploading",
+      oldAssetId: "old-asset",
+    });
+
+    await handleWebhookEvent(
+      assetReadyEvent({
+        id: "new-asset",
+        playback_ids: [{ id: "new-playback", policy: "signed" }],
+      }),
+      payload,
+    );
+
+    expect(mockedDeleteAsset).toHaveBeenCalledWith("old-asset");
+
+    const video = updatedVideo(update);
+    expect(video).toEqual({
+      ...baseVideo,
+      assetId: "new-asset",
+      playbackId: "new-playback",
+      status: "ready",
+      oldAssetId: null,
+    });
+  });
+
+  it("keeps oldAssetId when deleting the superseded asset fails, so a redelivery can retry", async () => {
+    mockedDeleteAsset.mockRejectedValueOnce(new Error("mux outage"));
+
+    const { payload, update } = mockPayload({
+      assetId: "new-asset",
+      status: "uploading",
+      oldAssetId: "old-asset",
+    });
+
+    await handleWebhookEvent(
+      assetReadyEvent({
+        id: "new-asset",
+        playback_ids: [{ id: "new-playback", policy: "signed" }],
+      }),
+      payload,
+    );
+
+    const video = updatedVideo(update);
+    expect(video).toEqual({
+      ...baseVideo,
+      assetId: "new-asset",
+      playbackId: "new-playback",
+      status: "ready",
+      oldAssetId: "old-asset", // deletion failed — carried forward
+    });
+  });
+
+  it("retries the pending asset cleanup when a duplicate ready event arrives", async () => {
+    // After a failed deletion the doc is status "ready" but oldAssetId is still
+    // set. A redelivered ready event must NOT be skipped (idempotency guard
+    // checks !oldAssetId) and instead retries deleteAsset, finally clearing it.
+    mockedDeleteAsset.mockResolvedValueOnce(undefined);
+
+    const { payload, update } = mockPayload({
+      assetId: "new-asset",
+      playbackId: "new-playback",
+      status: "ready",
+      oldAssetId: "old-asset",
+    });
+
+    await handleWebhookEvent(
+      assetReadyEvent({
+        id: "new-asset",
+        playback_ids: [{ id: "new-playback", policy: "signed" }],
+      }),
+      payload,
+    );
+
+    expect(mockedDeleteAsset).toHaveBeenCalledWith("old-asset");
+    expect(updatedVideo(update)).toEqual({
+      ...baseVideo,
+      assetId: "new-asset",
+      playbackId: "new-playback",
+      status: "ready",
+      oldAssetId: null,
+    });
   });
 
   it("is not idempotent for a different asset id — applies the new ready state", async () => {
@@ -261,9 +395,8 @@ describe("handleWebhookEvent — video.asset.errored", () => {
     await handleWebhookEvent(assetErroredEvent(), payload);
 
     expect(updatedVideo(update)).toEqual({
-      uploadId: "up-1",
+      ...baseVideo,
       assetId: "asset-1",
-      playbackId: null,
       status: "errored",
     });
   });
@@ -280,6 +413,40 @@ describe("handleWebhookEvent — video.asset.errored", () => {
   });
 });
 
+// ---------------------------------------------------------------------------
+// Attempt correlation guard
+// ---------------------------------------------------------------------------
+
+describe("handleWebhookEvent — attempt correlation", () => {
+  it("does nothing when the stored attemptId differs from the event's attemptId (stale event)", async () => {
+    // A replace has begun (new attempt on record) but this event belongs to an
+    // older attempt — it must not touch state even though its asset is "ready".
+    const { payload, update } = mockPayload({
+      assetId: "new-asset",
+      status: "uploading",
+      attemptId: "attempt-2", // newer attempt supersedes this event's
+    });
+
+    await handleWebhookEvent(assetReadyEvent(), payload);
+
+    expect(update).not.toHaveBeenCalled();
+    expect(mockedDeleteAsset).not.toHaveBeenCalled();
+  });
+
+  it("does nothing when the passthrough is missing attemptId", async () => {
+    // decodePassthrough requires attemptId, so the event is dropped entirely.
+    const { payload, update } = mockPayload();
+
+    await handleWebhookEvent(
+      assetReadyEvent({
+        passthrough: JSON.stringify({ programmeId: 5, dayId: "day-1" }),
+      }),
+      payload,
+    );
+
+    expect(update).not.toHaveBeenCalled();
+  });
+});
 // ---------------------------------------------------------------------------
 // Ignored and invalid input
 // ---------------------------------------------------------------------------
@@ -351,7 +518,16 @@ describe("handleWebhookEvent — ignored or invalid input", () => {
 
     const findByID = vi.fn().mockResolvedValue(programme);
     const update = vi.fn();
-    const payload = { findByID, update, find: vi.fn() } as unknown as Payload;
+    const find = vi.fn().mockResolvedValue({ docs: [] });
+    const create = vi.fn().mockResolvedValue({});
+    const del = vi.fn().mockResolvedValue({});
+    const payload = {
+      findByID,
+      update,
+      find,
+      create,
+      delete: del,
+    } as unknown as Payload;
 
     await handleWebhookEvent(assetReadyEvent(), payload);
 
