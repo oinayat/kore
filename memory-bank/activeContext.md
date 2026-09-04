@@ -15,13 +15,13 @@ Mux video pipeline is implemented and admin upload/preview is verified. Current 
 - Seed script updated to use the real images dropped into `scripts/seed/assets/` (programme covers, nutrition guide covers, and branding hero/about/exercise).
 - Seed programme data re-aligned with the `programmes` collection: removed legacy `videoUrl`, moved workout `exercises` to explicit `{ exerciseKey, sets, reps, restTime }` matching the schema.
 - Webhook tests re-aligned with the current video replace flow (attemptId guard, `deleteAsset`/`oldAssetId` cleanup, kv-lock mocks).
+- Purchase/confirmation emails implemented with Resend: `features/billing/email.ts` builds+delivers the email through the configured adapter; `recordCompletedPurchase` in `features/billing/webhook.ts` resolves customer email/name and programme title after creating a verified purchase and sends the confirmation (best-effort, never breaks the webhook ack, and never duplicates on redelivery). Email + webhook unit tests added; full suite 64 tests pass, lint clean, build passes.
 
 ## Next Steps
 
 - Verify paying-member Mux playback.
 - Verify public preview playback.
 - Live-verify Replace Video and Try Again.
-- Implement purchase/confirmation emails.
 - Add loading, error, and empty states.
 - Integrate Sentry.
 - Complete responsive/accessibility polish and README update.
@@ -32,3 +32,4 @@ Mux video pipeline is implemented and admin upload/preview is verified. Current 
 - Replace Video flow still needs live verification.
 - Preview and production currently share the Neon database.
 - Sentry is configured only through environment stubs; integration is not implemented.
+- Purchase confirmation email is implemented but not yet live-verified end-to-end (requires a real Resend key + Stripe webhook invocation).

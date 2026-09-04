@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import type Stripe from "stripe";
 
 import config from "@payload-config";
+import { sendPurchaseConfirmationEmail } from "./email";
 
 /**
  * Dispatches a verified Stripe event to the relevant handler.
@@ -55,6 +56,9 @@ async function recordCompletedPurchase(
   });
 
   if (existing.docs.length > 0) {
+    // Idempotent: this payment was already recorded on a prior delivery, so
+    // we skip creating the purchase AND skip sending the confirmation email
+    // again to avoid duplicating either the record or the message.
     return;
   }
 
@@ -69,4 +73,53 @@ async function recordCompletedPurchase(
       status: "completed",
     },
   });
+
+  // Resolve the recipient and programme details to send the confirmation
+  // email. Lookups and delivery are best-effort: the purchase record is the
+  // source of truth, so a transient lookup or email failure must not break
+  // the webhook acknowledgement (Stripe would otherwise retry and re-fire).
+  const [user, programme] = await Promise.all([
+    payload
+      .findByID({
+        collection: "users",
+        id: Number(userId),
+        overrideAccess: true,
+        depth: 0,
+      })
+      .catch(() => null),
+    payload
+      .findByID({
+        collection: "programmes",
+        id: Number(programmeId),
+        overrideAccess: true,
+        depth: 0,
+      })
+      .catch(() => null),
+  ]);
+
+  // Prefer the resolved customer email; fall back to the Checkout session's.
+  const to =
+    typeof user?.email === "string" && user.email
+      ? user.email
+      : session.customer_email;
+
+  if (!to) {
+    return;
+  }
+
+  try {
+    await sendPurchaseConfirmationEmail(payload, {
+      to,
+      customerName: typeof user?.name === "string" ? user.name : null,
+      programmeTitle: programme?.title ?? "your programme",
+      amount: session.amount_total ? session.amount_total / 100 : 0,
+      siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    });
+  } catch (error) {
+    console.error(
+      "[billing-webhook] failed to send purchase confirmation email:",
+      stripePaymentId,
+      error,
+    );
+  }
 }
