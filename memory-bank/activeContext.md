@@ -10,6 +10,8 @@ Mux video pipeline is implemented and admin upload/preview is verified. Current 
 
 - Mux admin upload → webhook → ready → signed playback verified.
 - Mux Replace Video / Try Again flow implemented.
+- Mux playback live-verified end-to-end against real assets/entitlements: paying-member playback, public preview playback, and the Replace Video / Try Again flow all tested and working as expected.
+- Development database separated from production (infra decision): preview/dev no longer share the same Neon database as production.
 - Initial database migration committed.
 - CI migration and environment configuration updated.
 - Seed script updated to use the real images dropped into `scripts/seed/assets/` (programme covers, nutrition guide covers, and branding hero/about/exercise).
@@ -19,17 +21,11 @@ Mux video pipeline is implemented and admin upload/preview is verified. Current 
 
 ## Next Steps
 
-- Verify paying-member Mux playback.
-- Verify public preview playback.
-- Live-verify Replace Video and Try Again.
 - Add loading, error, and empty states.
 - Integrate Sentry.
 - Complete responsive/accessibility polish and README update.
 
 ## Active Issues
 
-- Member/public Mux playback still needs live verification.
-- Replace Video flow still needs live verification.
-- Preview and production currently share the Neon database.
 - Sentry is configured only through environment stubs; integration is not implemented.
 - Purchase confirmation email is implemented but not yet live-verified end-to-end (requires a real Resend key + Stripe webhook invocation).
