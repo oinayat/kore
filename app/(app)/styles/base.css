@@ -133,7 +133,8 @@
   --sidebar-ring: oklch(55.3% 0.178 128.16);
 }
 
-.dark {
+.dark,
+[data-theme="dark"] {
   /* Brand */
   --volt: oklch(85.7% 0.2337 128.16);
   --volt-dim: oklch(73.2% 0.2105 128.16);

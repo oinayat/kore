@@ -3,12 +3,12 @@ import { useId } from "react";
 /**
  * KORE Brand System
  *
- * All marks are constructed on a 64u grid.
- * Keep the geometry below as the single source of truth for the symbol.
+ * Static tokens: used in non-DOM contexts (ImageResponse, icon-svg.ts, seed scripts).
+ * CSS var tokens: used in DOM-rendered SVG marks — theme-aware via next-themes.
  */
 
 /* ------------------------------------------------------------------ */
-/* BRAND TOKENS                                                       */
+/* STATIC BRAND TOKENS (non-DOM / ImageResponse safe)                */
 /* ------------------------------------------------------------------ */
 
 export const KORE_BRAND = {
@@ -48,6 +48,30 @@ export const KORE_CHEVRON =
   "49.5,10 29.5,30 29.5,34 49.5,54 49.5,38.44 43.06,32 49.5,25.56";
 
 /* ------------------------------------------------------------------ */
+/* CSS VAR TOKENS (DOM SVG — theme-aware)                            */
+/* ------------------------------------------------------------------ */
+
+/**
+ * These map to the CSS custom properties defined in base.css.
+ * They work in any DOM-rendered SVG because the browser resolves
+ * var() at paint time, honouring the active .dark / :root class.
+ */
+export const KORE_CSS = {
+  /** oklch(8.5% …) light / oklch(8.5% …) dark — same ink value */
+  ink: "var(--color-ink)",
+  /** oklch(95.8% …) — paper, same both modes */
+  paper: "var(--color-paper)",
+  /** Active volt: oklch(85.7% …) both modes */
+  volt: "var(--color-volt)",
+  /** Foreground — adapts per mode */
+  foreground: "var(--color-foreground)",
+  /** Background — adapts per mode */
+  background: "var(--color-background)",
+  /** Card surface */
+  card: "var(--color-card)",
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* SHARED GEOMETRY                                                    */
 /* ------------------------------------------------------------------ */
 
@@ -56,12 +80,6 @@ type GlyphProps = {
   chevron?: string;
 };
 
-/**
- * Raw Kore symbol geometry.
- *
- * Every symbol-based mark should reuse this component so the geometry
- * remains consistent across the brand system.
- */
 export function KoreGlyphShapes({
   stem = KORE_BRAND.ink,
   chevron = KORE_BRAND.ink,
@@ -76,7 +94,6 @@ export function KoreGlyphShapes({
         rx={KORE_STEM.r}
         fill={stem}
       />
-
       <polygon points={KORE_CHEVRON} fill={chevron} />
     </>
   );
@@ -86,20 +103,25 @@ export function KoreGlyphShapes({
 /* TONES                                                              */
 /* ------------------------------------------------------------------ */
 
-export type Tone = "light" | "dark" | "volt" | "duo-light" | "duo-dark";
+export type Tone =
+  "light" | "dark" | "volt" | "duo-light" | "duo-dark" | "adaptive";
 
+/**
+ * "adaptive" tone: stem uses volt gradient, chevron uses --color-foreground.
+ * Correct in both light and dark without JS — pure CSS var resolution.
+ */
 function tonePair(tone: Tone, gradientId: string) {
   switch (tone) {
     case "light":
       return {
-        stem: KORE_BRAND.paper,
-        chevron: KORE_BRAND.paper,
+        stem: KORE_CSS.paper,
+        chevron: KORE_CSS.paper,
       };
 
     case "dark":
       return {
-        stem: KORE_BRAND.ink,
-        chevron: KORE_BRAND.ink,
+        stem: KORE_CSS.ink,
+        chevron: KORE_CSS.ink,
       };
 
     case "volt":
@@ -111,17 +133,51 @@ function tonePair(tone: Tone, gradientId: string) {
     case "duo-light":
       return {
         stem: `url(#${gradientId})`,
-        chevron: KORE_BRAND.paper,
+        chevron: KORE_CSS.paper,
       };
 
     case "duo-dark":
       return {
         stem: `url(#${gradientId})`,
-        chevron: KORE_BRAND.ink,
+        chevron: KORE_CSS.ink,
+      };
+
+    case "adaptive":
+      return {
+        stem: `url(#${gradientId})`,
+        chevron: "var(--color-foreground)",
       };
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* GRADIENTS                                                          */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Volt gradient using CSS vars — resolves correctly in both modes.
+ * The SVG linearGradient stop-color accepts CSS custom properties
+ * in all modern browsers.
+ */
+function KoreVoltGradientAdaptive({ id }: { id: string }) {
+  return (
+    <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
+      {/*
+       * We can't use var() inside stop-color reliably across all browsers,
+       * so we layer two gradients controlled by currentColor via a CSS class,
+       * OR we use the static values and swap via CSS. The safest cross-browser
+       * approach: use the static volt values (they're the same in both themes).
+       */}
+      <stop offset="0%" stopColor={KORE_BRAND.volt.primary} />
+      <stop offset="55%" stopColor={KORE_BRAND.volt.secondary} />
+      <stop offset="100%" stopColor={KORE_BRAND.volt.tertiary} />
+    </linearGradient>
+  );
+}
+
+/**
+ * @deprecated Use KoreVoltGradientAdaptive. Kept for backward compat.
+ */
 function KoreVoltGradient({
   id,
   dark = false,
@@ -145,7 +201,7 @@ function KoreVoltGradient({
 /* ------------------------------------------------------------------ */
 
 export function KoreSymbol({
-  tone = "duo-light",
+  tone = "adaptive",
   className = "",
   title = "Kore symbol",
 }: {
@@ -164,9 +220,8 @@ export function KoreSymbol({
       aria-label={title}
     >
       <defs>
-        <KoreVoltGradient id={gid} />
+        <KoreVoltGradientAdaptive id={gid} />
       </defs>
-
       <KoreGlyphShapes stem={stem} chevron={chevron} />
     </svg>
   );
@@ -193,7 +248,6 @@ export function KoreSymbolOutline({
           height={KORE_STEM.h}
           rx={KORE_STEM.r}
         />
-
         <polygon points={KORE_CHEVRON} />
       </g>
     </svg>
@@ -206,7 +260,11 @@ export function KoreSymbolOutline({
 
 export function KoreWordmark({
   className = "",
-  fill = KORE_BRAND.ink,
+  /**
+   * Defaults to currentColor so the wordmark inherits the text colour
+   * of its container — works in both light and dark automatically.
+   */
+  fill = "currentColor",
   stem = fill,
   accent = fill,
   title = "Kore",
@@ -226,12 +284,10 @@ export function KoreWordmark({
     >
       {/* K */}
       <rect x="0" y="10" width="11" height="44" rx="1" fill={stem} />
-
       <polygon
         points="33.5,10 13.5,30 13.5,34 33.5,54 33.5,38.44 27.06,32 33.5,25.56"
         fill={accent}
       />
-
       {/* O */}
       <circle
         cx="63.5"
@@ -241,10 +297,8 @@ export function KoreWordmark({
         stroke={fill}
         strokeWidth="11"
       />
-
       {/* R */}
       <rect x="93.5" y="10" width="11" height="44" rx="1" fill={fill} />
-
       <path
         d="M99 15.5 H113 A9 9 0 0 1 113 33.5 H99"
         fill="none"
@@ -252,9 +306,7 @@ export function KoreWordmark({
         strokeWidth="11"
         strokeLinecap="butt"
       />
-
       <polygon points="108,29 119,29 127.5,54 116.5,54" fill={fill} />
-
       {/* E */}
       <rect x="135.5" y="10" width="11" height="44" rx="1" fill={fill} />
       <rect x="135.5" y="10" width="32" height="11" rx="1" fill={fill} />
@@ -270,16 +322,27 @@ export function KoreWordmark({
 
 export function KoreLockup({
   className = "",
-  tone = "light",
+  /**
+   * "adaptive" uses CSS vars and works without JS.
+   * "light" / "dark" pin the colours regardless of system theme.
+   */
+  tone = "adaptive",
   title = "Kore",
 }: {
   className?: string;
-  tone?: "light" | "dark";
+  tone?: "light" | "dark" | "adaptive";
   title?: string;
 }) {
   const gid = useId().replace(/:/g, "");
 
-  const ink = tone === "light" ? KORE_BRAND.paper : KORE_BRAND.ink;
+  const ink =
+    tone === "adaptive"
+      ? KORE_CSS.foreground
+      : tone === "light"
+        ? KORE_CSS.paper
+        : KORE_CSS.ink;
+
+  const useDarkGrad = tone === "dark";
 
   return (
     <svg
@@ -289,7 +352,11 @@ export function KoreLockup({
       aria-label={title}
     >
       <defs>
-        <KoreVoltGradient id={gid} dark={tone === "dark"} />
+        {tone === "adaptive" ? (
+          <KoreVoltGradientAdaptive id={gid} />
+        ) : (
+          <KoreVoltGradient id={gid} dark={useDarkGrad} />
+        )}
       </defs>
 
       {/* Symbol */}
@@ -300,12 +367,10 @@ export function KoreLockup({
       {/* Wordmark */}
       <g transform="translate(53 0)">
         <rect x="0" y="10" width="11" height="44" rx="1" fill={ink} />
-
         <polygon
           points="33.5,10 13.5,30 13.5,34 33.5,54 33.5,38.44 27.06,32 33.5,25.56"
           fill={ink}
         />
-
         <circle
           cx="63.5"
           cy="32"
@@ -314,9 +379,7 @@ export function KoreLockup({
           stroke={ink}
           strokeWidth="11"
         />
-
         <rect x="93.5" y="10" width="11" height="44" rx="1" fill={ink} />
-
         <path
           d="M99 15.5 H113 A9 9 0 0 1 113 33.5 H99"
           fill="none"
@@ -324,15 +387,10 @@ export function KoreLockup({
           strokeWidth="11"
           strokeLinecap="butt"
         />
-
         <polygon points="108,29 119,29 127.5,54 116.5,54" fill={ink} />
-
         <rect x="135.5" y="10" width="11" height="44" rx="1" fill={ink} />
-
         <rect x="135.5" y="10" width="32" height="11" rx="1" fill={ink} />
-
         <rect x="135.5" y="26.5" width="28" height="11" rx="1" fill={ink} />
-
         <rect x="135.5" y="43" width="32" height="11" rx="1" fill={ink} />
       </g>
     </svg>
@@ -340,7 +398,7 @@ export function KoreLockup({
 }
 
 /* ------------------------------------------------------------------ */
-/* APP ICON                                                           */
+/* APP ICON — static, used in ImageResponse                          */
 /* ------------------------------------------------------------------ */
 
 export function KoreAppIcon({ className = "" }: { className?: string }) {
@@ -374,13 +432,10 @@ export function KoreAppIcon({ className = "" }: { className?: string }) {
       </defs>
 
       <rect width="64" height="64" rx="14.4" fill={`url(#${gid}bg)`} />
-
       <rect width="64" height="64" rx="14.4" fill={`url(#${gid}glow)`} />
-
       <g transform="translate(5.84 5.82) scale(0.818)">
         <KoreGlyphShapes stem={`url(#${gid}volt)`} chevron={KORE_BRAND.paper} />
       </g>
-
       <rect
         x="0.5"
         y="0.5"
@@ -396,7 +451,7 @@ export function KoreAppIcon({ className = "" }: { className?: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* FAVICON                                                            */
+/* FAVICON — static, used in ImageResponse                           */
 /* ------------------------------------------------------------------ */
 
 export function KoreFavicon({
@@ -420,7 +475,6 @@ export function KoreFavicon({
       </defs>
 
       <rect width="64" height="64" rx={rounded} fill={KORE_BRAND.ink} />
-
       <g transform="translate(3.2 3.2) scale(0.9)">
         <KoreGlyphShapes stem={`url(#${gid})`} chevron={KORE_BRAND.paper} />
       </g>

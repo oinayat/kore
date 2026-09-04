@@ -3,7 +3,7 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
-import { KORE_BRAND, KoreWordmark } from "@/components/brand/marks";
+import { KoreWordmark } from "@/components/brand/marks";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import MobileNav from "./mobile-nav";
@@ -29,9 +29,9 @@ export default function SiteHeaderClient({
         <Link href="/" aria-label="Kore home" className="shrink-0">
           <KoreWordmark
             className="h-7 w-auto"
-            fill={KORE_BRAND.paper}
-            stem={KORE_BRAND.volt.primary}
-            accent={KORE_BRAND.paper}
+            fill="var(--color-foreground)"
+            stem="var(--color-volt)"
+            accent="var(--color-foreground)"
           />
         </Link>
 

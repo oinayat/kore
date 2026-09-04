@@ -13,7 +13,7 @@ export default function Icon() {
         top: "1px",
       }}
     >
-      <KoreSymbol tone="duo-light" className="w-full h-full" title="Kore" />
+      <KoreSymbol tone="adaptive" className="w-full h-full" title="Kore" />
     </span>
   );
 }

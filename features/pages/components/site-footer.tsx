@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   FacebookLogoIcon,
   InstagramLogoIcon,
@@ -8,8 +7,9 @@ import {
   XLogoIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react/ssr";
+import Link from "next/link";
 
-import { KORE_BRAND, KoreWordmark } from "@/components/brand/marks";
+import { KoreWordmark } from "@/components/brand/marks";
 import { getFooterData } from "@/features/pages/lib/globals";
 import { pageHref } from "@/features/pages/lib/pages";
 
@@ -74,9 +74,9 @@ export default async function SiteFooter() {
             <Link href="/" aria-label="Home" className="inline-flex">
               <KoreWordmark
                 className="h-7 w-auto"
-                fill={KORE_BRAND.paper}
-                stem={KORE_BRAND.volt.primary}
-                accent={KORE_BRAND.paper}
+                fill="var(--color-foreground)"
+                stem="var(--color-volt)"
+                accent="var(--color-foreground)"
               />
             </Link>
 

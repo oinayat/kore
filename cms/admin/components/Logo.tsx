@@ -3,8 +3,8 @@ import { KoreWordmark } from "@/components/brand/marks";
 export default function Logo() {
   return (
     <KoreWordmark
-      fill="#0B0D0E"
-      accent="#A6E30C"
+      fill="var(--color-foreground)"
+      accent="var(--color-volt)"
       className="h-auto w-45"
       title="Kore"
     />
