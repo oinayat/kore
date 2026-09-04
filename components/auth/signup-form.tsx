@@ -1,14 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { startTransition, useActionState } from "react";
+import { useForm } from "react-hook-form";
 
-import { signupSchema, type SignupValues } from "@/lib/auth/schemas";
-import { signupAction, type ActionState } from "@/lib/auth/actions";
 import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Field, FieldLabel, FieldError } from "@/components/ui/field";
+import { signupAction, type ActionState } from "@/lib/auth/actions";
+import { signupSchema, type SignupValues } from "@/lib/auth/schemas";
 
 const initialState: ActionState = {};
 
@@ -20,6 +20,7 @@ export function SignupForm() {
 
   const {
     register,
+    handleSubmit,
     formState: { errors },
   } = useForm<SignupValues>({
     resolver: zodResolver(signupSchema),
@@ -31,8 +32,25 @@ export function SignupForm() {
     },
   });
 
+  const onSubmit = (data: SignupValues) => {
+    const formData = new FormData();
+
+    formData.set("name", data.name);
+    formData.set("email", data.email);
+    formData.set("password", data.password);
+    formData.set("confirmPassword", data.confirmPassword);
+
+    startTransition(() => {
+      formAction(formData);
+    });
+  };
+
   return (
-    <form action={formAction} className="flex flex-col gap-5" noValidate>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-5"
+      noValidate
+    >
       <Field>
         <FieldLabel htmlFor="name">Name</FieldLabel>
         <Input
@@ -86,6 +104,12 @@ export function SignupForm() {
           {state.message}
         </p>
       )}
+
+      <FieldError
+        errors={Object.values(state.errors ?? {})
+          .flat()
+          .map((message) => ({ message }))}
+      />
 
       <Button type="submit" disabled={pending} size="lg" className="w-full">
         {pending ? "Creating account…" : "Create Account"}

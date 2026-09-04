@@ -1,11 +1,12 @@
 "use server";
 
+import config from "@payload-config";
 import { login, logout } from "@payloadcms/next/auth";
 import { redirect } from "next/navigation";
-import config from "@payload-config";
 import { getPayload } from "payload";
 
 import { loginSchema, signupSchema } from "@/lib/auth/schemas";
+import { z } from "zod";
 
 export type ActionState = {
   errors?: Record<string, string[] | undefined>;
@@ -15,6 +16,7 @@ export type ActionState = {
 /**
  * Authenticates an existing user and sets the Payload HTTP-only session cookie.
  */
+
 export async function loginAction(
   _prevState: ActionState,
   formData: FormData,
@@ -26,7 +28,7 @@ export async function loginAction(
 
   if (!parsed.success) {
     return {
-      errors: parsed.error.flatten().fieldErrors,
+      errors: z.flattenError(parsed.error).fieldErrors,
     };
   }
 
@@ -65,7 +67,7 @@ export async function signupAction(
 
   if (!parsed.success) {
     return {
-      errors: parsed.error.flatten().fieldErrors,
+      errors: z.flattenError(parsed.error).fieldErrors,
     };
   }
 
