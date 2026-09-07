@@ -51,6 +51,35 @@
 - `features/` → domain-specific functionality.
 - Follow existing patterns before introducing new abstractions.
 
+## Presentation Layer Pattern
+
+- Marketing sections stay manageable through dedicated presentation mapper modules (e.g. `features/programmes/lib/programme-presentation.ts`) that convert CMS docs into display-only card/detail shapes.
+- Where CMS content lacks fields needed purely for presentation (e.g. marketing category/level/tags), enrichment lives in the presentation layer keyed by document slug — kept separate from CMS/content fields and clearly marked as a presentation-layer concern to be replaced once richer CMS fields exist.
+- Client-interactive variants of markup (e.g. `ProgrammeGridClient`) separate client-only state (filter selection) from the Server-Rendered block it composes.
+
+## Homepage Marketing Sections
+
+- Built as CmsPage blocks consumed via `render-blocks.tsx`; content stays admin-managed while presentation logic lives in `features/`.
+- Reusable primitives support the sections without custom styling:
+  - `Stat` (client) — IntersectionObserver-triggered count-up, honours `prefers-reduced-motion`.
+  - `Rating` (client) — SVG star rating, supports partial fill via gradient, display value, and editable mode.
+  - `Avatar`/`AvatarGroup`/`AvatarImage`/`AvatarFallback` — avatar cluster with graceful fallback.
+  - `Trust` — shared avatar group + rating row used in the hero.
+  - `AccentHeading` — renders a heading with a colour-accented leading/trailing word group.
+  - `ArrowButtonLink` — arrow link primitive.
+- These primitives are colour-token driven (semantic tokens, no hardcoded colors).
+
+## Brand & Theming
+
+- Theming variables in `app/(app)/styles/base.css` support **both** next-themes and Payload theme selectors.
+- Brand marks derive their tone from `--color-foreground` so wordmark/symbol stay adaptive across light/dark without per-context overrides.
+- `ImageResponse`-based static icon assets cannot resolve DOM/CSS custom properties and remain static/theme-agnostic.
+
+## Forms & Validation
+
+- Login/signup forms run Zod validation **client-side** (React Hook Form submit handler) before invoking the Server Action; server-side validation and form-level errors remain intact.
+- Server Actions are configured with allowed origins and a body size limit in `next.config.ts`.
+
 ## Rules
 
 - Keep responsibilities separated.

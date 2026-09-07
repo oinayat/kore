@@ -24,6 +24,12 @@
 - Purchase/confirmation emails implemented with Resend: `features/billing/email.ts` (pure, escapable, unit-tested builder + `sendPurchaseConfirmationEmail` via the configured adapter) and `features/billing/webhook.ts` `recordCompletedPurchase` now resolves the customer email/name + programme title after creating a **verified** purchase, then sends the confirmation. Delivery is best-effort (swallowed + logged so a failure never breaks the webhook ack; Stripe redelivery never duplicates the email thanks to the existing idempotency guard). New tests in `features/billing/email.test.ts` and expanded `features/billing/webhook.test.ts`. Full suite: 64 tests pass.
 - Mux playback live-verified end-to-end against real assets/entitlements: paying-member playback, public preview playback, and the Replace Video / Try Again flow all tested and working as expected.
 - Development database separated from production (infra decision): preview/dev no longer share the same Neon database as production.
+- Homepage hero enhanced with an animated `Stat` count-up component and a trust row (avatar group + star `Rating`).
+- Homepage programme section implemented (marketing front-end, admin-managed content via CmsPage blocks): new `features/programmes/` feature area with `programme-presentation.ts` (enrichment + card data mapping), `ProgrammeCard`, and a client `ProgrammeGridClient` with category filter and empty state. Includes a reusable `AccentHeading` component.
+- Brand marks made theme-aware across site and admin: unified next-themes + Payload theme variables in `base.css`, adaptive mark tone via `--color-foreground`; site header/footer and Payload admin Logo/Icon components updated.
+- Login/signup forms wired through React Hook Form's submit handler so Zod validation runs client-side before invoking the Server Action (server-side validation + form-level errors retained).
+- Server Action origins (`localhost:3000`, `127.0.0.1:3000`) and body size limit (`2mb`) configured in `next.config.ts`.
+- Workspace skills relocated from `.agents` to `.cline/skills`.
 
 ## Current Work
 
@@ -31,10 +37,10 @@
 
 ## Remaining — Phase 4B
 
-- Add loading, error, and empty states.
+- Add remaining loading, error, and empty states.
 - Responsive and accessibility polish.
 - Integrate Sentry.
-- Update and verify README.
+- Update and verify README (still the default `create-next-app` template).
 
 ## Future
 

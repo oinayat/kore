@@ -39,12 +39,17 @@ pnpm migrate:create
 
 - Next.js 16: consult `node_modules/next/dist/docs/` before implementing Next.js features.
 - Use `pnpm` exclusively.
+- Server Actions are configured in `next.config.ts` with allowed origins (`localhost:3000`, `127.0.0.1:3000`) and a `2mb` body size limit.
 - Never manually edit generated files:
   - `payload-types.ts`
   - `migrations/**`
   - `app/(payload)/admin/importMap.js`
 - ESLint uses flat config with `eslint-config-next`.
 - Generated files are excluded from lint/Prettier.
+
+## Tooling
+
+- Workspace skills (Stripe, Supabase, Supabase Postgres best practices) live in `.cline/skills/`.
 
 ## Styling
 
