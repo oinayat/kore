@@ -115,7 +115,7 @@ export function Stat({
       >
         {formatted}
         {suffix && (
-          <span className="text-volt" aria-hidden="true">
+          <span className="text-primary" aria-hidden="true">
             {suffix}
           </span>
         )}

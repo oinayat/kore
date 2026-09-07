@@ -66,7 +66,7 @@ function Star({ fill, className }: { fill: number; className?: string }) {
     >
       <defs>
         <linearGradient id={gradientId}>
-          <stop offset={`${fill}%`} stopColor="var(--volt)" />
+          <stop offset={`${fill}%`} stopColor="var(--primary)" />
           <stop offset={`${fill}%`} stopColor="transparent" />
         </linearGradient>
       </defs>

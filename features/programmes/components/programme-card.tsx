@@ -17,7 +17,7 @@ export function ProgrammeCard({ programme }: ProgrammeCardProps) {
         className={cn(
           "flex h-full overflow-hidden rounded-3xl border-border/70 bg-card p-0",
           "transition-all duration-500",
-          "hover:-translate-y-1.5 hover:border-volt/40 hover:shadow-2xl hover:shadow-black/20",
+          "hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-2xl hover:shadow-black/20",
         )}
       >
         <div className="relative overflow-hidden">
@@ -41,7 +41,7 @@ export function ProgrammeCard({ programme }: ProgrammeCardProps) {
             </span>
 
             {programme.popular && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-volt px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-volt-foreground">
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-primary-foreground">
                 <FlameIcon weight="fill" className="size-3" />
                 Popular
               </span>
@@ -55,7 +55,7 @@ export function ProgrammeCard({ programme }: ProgrammeCardProps) {
           </h3>
 
           <div className="mt-2.5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <ClockIcon className="size-3.5 text-volt" />
+            <ClockIcon className="size-3.5 text-primary" />
             {programme.sessions}
             <span className="text-border">•</span>
             {programme.level}
@@ -89,7 +89,7 @@ export function ProgrammeCard({ programme }: ProgrammeCardProps) {
               )}
             </div>
 
-            <span className="grid size-10 place-items-center rounded-full border border-border text-foreground transition-all duration-300 group-hover:border-volt group-hover:bg-volt group-hover:text-volt-foreground">
+            <span className="grid size-10 place-items-center rounded-full border border-border text-foreground transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
               <ArrowUpRightIcon className="size-4" />
             </span>
           </div>

@@ -36,7 +36,7 @@ export function ProgrammeGridClient({
     <>
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <Reveal className="max-w-2xl flex-1">
-          <div className="text-xs font-bold uppercase tracking-[0.18em] text-volt">
+          <div className="eyebrow text-xs font-bold uppercase tracking-[0.18em] text-primary">
             Training programmes
           </div>
 
@@ -47,7 +47,8 @@ export function ProgrammeGridClient({
               <>
                 Find the programme
                 <br />
-                that fits <span className="italic text-volt">your life.</span>
+                that fits{" "}
+                <span className="italic text-primary">your life.</span>
               </>
             )}
           </h2>
@@ -73,8 +74,8 @@ export function ProgrammeGridClient({
                   className={cn(
                     "rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-300",
                     active
-                      ? "border-volt bg-volt text-volt-foreground"
-                      : "border-border bg-card text-muted-foreground hover:border-volt/50 hover:text-foreground",
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-card text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {category.label}

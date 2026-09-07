@@ -18,7 +18,9 @@ export function AccentHeading({
       {words.slice(0, splitIndex).join(" ")}
       {splitIndex > 0 && count > 0 && " "}
       {count > 0 && (
-        <span className="text-volt">{words.slice(splitIndex).join(" ")}</span>
+        <span className="text-primary">
+          {words.slice(splitIndex).join(" ")}
+        </span>
       )}
     </span>
   );
