@@ -1,20 +1,15 @@
-import Link from "next/link";
-
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import type { ProgrammeGridBlock } from "@/payload-types";
 
+import { AccentHeading } from "@/components/accent-heading";
+import { Reveal } from "@/components/reveal";
+import { ProgrammeGridClient } from "@/features/programmes/components/programme-grid-client";
+import { toProgrammeCardData } from "@/features/programmes/lib/programme-presentation";
 import { getPublishedProgrammes } from "../../lib/pages";
 
 type ProgrammeGridProps = {
   block: ProgrammeGridBlock;
 };
 
-/** A grid of programmes pulled live from the `programmes` collection. */
 export default async function ProgrammeGrid({ block }: ProgrammeGridProps) {
   const programmes = await getPublishedProgrammes(block.limit ?? undefined);
 
@@ -22,46 +17,39 @@ export default async function ProgrammeGrid({ block }: ProgrammeGridProps) {
     return null;
   }
 
+  const programmeCards = programmes.map(toProgrammeCardData);
+
   return (
-    <section className="container mx-auto px-4 py-16">
-      {block.heading && (
-        <h2 className="text-3xl font-bold tracking-tight">{block.heading}</h2>
-      )}
-      <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {programmes.map((programme) => {
-          const cover =
-            typeof programme.coverImage === "object"
-              ? programme.coverImage
-              : null;
-          return (
-            <Link
-              key={programme.id}
-              href={`/programmes/${programme.slug}`}
-              className="group block"
-            >
-              <Card className="h-full">
-                {cover?.url && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={cover.url}
-                    alt={cover.alt}
-                    className="h-48 w-full rounded-md object-cover"
-                  />
-                )}
-                <CardHeader>
-                  <CardTitle className="text-lg font-semibold group-hover:underline">
-                    {programme.title}
-                  </CardTitle>
-                  <CardDescription>
-                    {programme.price > 0
-                      ? `$${programme.price.toFixed(2)}`
-                      : "Free"}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-          );
-        })}
+    <section id="programmes" className="relative scroll-mt-24 py-24 md:py-32">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <Reveal className="max-w-2xl">
+            <div className="text-xs font-bold uppercase tracking-[0.18em] text-volt">
+              Training programmes
+            </div>
+
+            <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,3.6rem)] font-black uppercase leading-[0.95] tracking-tight">
+              {block.heading ? (
+                <AccentHeading accentWords={2}>{block.heading}</AccentHeading>
+              ) : (
+                <>
+                  Find the programme
+                  <br />
+                  that fits <span className="italic text-volt">your life.</span>
+                </>
+              )}
+            </h2>
+
+            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
+              Structured programmes designed for real progress, with clear
+              training guidance and a plan you can actually follow.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mt-10">
+          <ProgrammeGridClient programmes={programmeCards} />
+        </div>
       </div>
     </section>
   );

@@ -9,7 +9,7 @@ import type {
   Testimonial,
 } from "@/payload-types";
 
-const DEFAULT_LIMIT = 10;
+const DEFAULT_LIMIT = 8;
 
 async function getPayloadClient() {
   return getPayload({ config });
@@ -19,6 +19,7 @@ export async function getPublishedProgrammes(
   limit?: number,
 ): Promise<Programme[]> {
   const payload = await getPayloadClient();
+
   const { docs } = await payload.find({
     collection: "programmes",
     draft: false,
@@ -26,6 +27,7 @@ export async function getPublishedProgrammes(
     depth: 1,
     limit: limit ?? DEFAULT_LIMIT,
   });
+
   return docs;
 }
 

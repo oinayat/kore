@@ -1,5 +1,6 @@
 import type { Page } from "@/payload-types";
 
+import { ContactForm } from "./blocks/contact-form";
 import CTABanner from "./blocks/cta-banner";
 import FaqAccordion from "./blocks/faq-accordion";
 import Hero from "./blocks/hero";
@@ -8,7 +9,6 @@ import NutritionGuideGrid from "./blocks/nutrition-guide-grid";
 import ProgrammeGrid from "./blocks/programme-grid";
 import RichText from "./blocks/rich-text";
 import TestimonialGrid from "./blocks/testimonial-grid";
-import { ContactForm } from "./blocks/contact-form";
 
 type RenderBlocksProps = {
   layout?: Page["layout"] | null;

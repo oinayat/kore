@@ -2,6 +2,7 @@ import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 import type { HeroBlock } from "@/payload-types";
 
+import { AccentHeading } from "@/components/accent-heading";
 import Trust from "@/components/trust";
 import { ArrowButtonLink } from "@/components/ui/arrow-button-link";
 import { resolveHref } from "../../lib/pages";
@@ -57,17 +58,7 @@ export default async function Hero({ block }: HeroProps) {
 
             <Reveal delay={90}>
               <h1 className="mt-7 max-w-3xl text-[clamp(2.9rem,7.2vw,5.6rem)] font-black uppercase leading-[0.92] tracking-[-0.02em]">
-                {block.heading.split(" ").map((word, index, words) => (
-                  <span
-                    key={`${word}-${index}`}
-                    className={
-                      index === words.length - 1 ? "text-volt" : undefined
-                    }
-                  >
-                    {word}
-                    {index < words.length - 1 && " "}
-                  </span>
-                ))}
+                <AccentHeading>{block.heading}</AccentHeading>
               </h1>
             </Reveal>
 
