@@ -406,12 +406,16 @@ async function seed() {
             "Kore designed for those who refuse to settle. Custom training, precision nutrition, and unwavering support to unlock your true potential.",
           backgroundImage: heroImage.id,
           link: {
-            label: "Get In Touch",
+            label: "find yout porgramme",
             type: "internal",
             page: contactPage.id,
           },
         },
-        { blockType: "programmeGrid", heading: "Our Programmes", limit: 3 },
+        {
+          blockType: "programmeGrid",
+          heading: "find the programme that fits your life",
+          limit: 8,
+        },
         {
           blockType: "imageWithText",
           heading: "Coaching That Actually Fits Your Life",
