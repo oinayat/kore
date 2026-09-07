@@ -1,20 +1,29 @@
 import { Reveal } from "@/components/reveal";
+import { Stat } from "@/components/ui/stat";
 
 const stats = [
   {
-    value: "12,400+",
+    target: 12_400,
+    decimals: 0,
+    suffix: "+",
     label: "Athletes coached on Kore",
   },
   {
-    value: "4.9/5",
+    target: 4.9,
+    decimals: 1,
+    suffix: "/5",
     label: "Average coach rating",
   },
   {
-    value: "320+",
+    target: 320,
+    decimals: 0,
+    suffix: "+",
     label: "Expert-led programmes",
   },
   {
-    value: "92%",
+    target: 92,
+    decimals: 0,
+    suffix: "%",
     label: "Hit their goal within 12 weeks",
   },
 ] as const;
@@ -24,15 +33,13 @@ export function HeroStats() {
     <Reveal delay={150}>
       <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label}>
-            <div className="text-3xl font-black tracking-tight md:text-4xl">
-              {stat.value}
-            </div>
-
-            <div className="mt-1.5 text-[13px] font-medium text-muted-foreground">
-              {stat.label}
-            </div>
-          </div>
+          <Stat
+            key={stat.label}
+            target={stat.target}
+            decimals={stat.decimals}
+            suffix={stat.suffix}
+            label={stat.label}
+          />
         ))}
       </div>
     </Reveal>
