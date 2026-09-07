@@ -1,8 +1,9 @@
 import { Reveal } from "@/components/reveal";
-import { ButtonLink } from "@/components/ui/button-link";
 import { cn } from "@/lib/utils";
 import type { HeroBlock } from "@/payload-types";
 
+import Trust from "@/components/trust";
+import { ArrowButtonLink } from "@/components/ui/arrow-button-link";
 import { resolveHref } from "../../lib/pages";
 import { HeroStats } from "../hero/hero-stats";
 import { HeroVisual } from "../hero/hero-visual";
@@ -56,7 +57,17 @@ export default async function Hero({ block }: HeroProps) {
 
             <Reveal delay={90}>
               <h1 className="mt-7 max-w-3xl text-[clamp(2.9rem,7.2vw,5.6rem)] font-black uppercase leading-[0.92] tracking-[-0.02em]">
-                {block.heading}
+                {block.heading.split(" ").map((word, index, words) => (
+                  <span
+                    key={`${word}-${index}`}
+                    className={
+                      index === words.length - 1 ? "text-volt" : undefined
+                    }
+                  >
+                    {word}
+                    {index < words.length - 1 && " "}
+                  </span>
+                ))}
               </h1>
             </Reveal>
 
@@ -71,12 +82,16 @@ export default async function Hero({ block }: HeroProps) {
             {href && block.link?.label && (
               <Reveal delay={270}>
                 <div className="mt-9 flex justify-start">
-                  <ButtonLink href={href} size="lg">
+                  <ArrowButtonLink href={href} className="p-6 pr-6!">
                     {block.link.label}
-                  </ButtonLink>
+                  </ArrowButtonLink>
                 </div>
               </Reveal>
             )}
+
+            <Reveal delay={360} className="mt-9">
+              <Trust />
+            </Reveal>
           </div>
 
           {/* Visual */}

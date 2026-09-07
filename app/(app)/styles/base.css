@@ -57,15 +57,7 @@
   --animate-float-late: kore-float 7s ease-in-out 1.2s infinite;
 
   /* Radius */
-  --radius: 0.375rem;
-  --radius-sm: calc(var(--radius) * 0.667);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) * 1.75);
-  --radius-xl: calc(var(--radius) * 3);
-  --radius-2xl: calc(var(--radius) * 4.5);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-  --radius-full: 9999px;
+  --radius: 0.875rem;
 
   /* Charts */
   --color-chart-1: var(--chart-1);
