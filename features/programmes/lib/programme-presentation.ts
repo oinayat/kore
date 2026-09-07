@@ -3,10 +3,13 @@ import type { Programme } from "@/payload-types";
 export const PROGRAMME_CATEGORIES = [
   { key: "all", label: "All programmes" },
   { key: "strength", label: "Strength" },
-  { key: "fat-loss", label: "Fat loss" },
+  { key: "fatloss", label: "Fat loss" },
   { key: "mobility", label: "Mobility" },
-  { key: "beginner", label: "Beginner" },
+  { key: "powerlifting", label: "Powerlifting" },
   { key: "home", label: "Home" },
+  { key: "beginner", label: "Beginner" },
+  { key: "postnatal", label: "Postnatal" },
+  { key: "busy", label: "Busy pro" },
 ] as const;
 
 export type ProgrammeCategory = (typeof PROGRAMME_CATEGORIES)[number]["key"];
@@ -26,7 +29,7 @@ const PROGRAMME_ENRICHMENT: Record<string, ProgrammeEnrichment> = {
     popular: true,
   },
   "8-week-fat-loss-kickstart": {
-    category: "fat-loss",
+    category: "fatloss",
     level: "Intermediate",
     tags: ["Fat loss", "Conditioning"],
     popular: true,
@@ -37,7 +40,7 @@ const PROGRAMME_ENRICHMENT: Record<string, ProgrammeEnrichment> = {
     tags: ["Mobility", "Recovery"],
   },
   "advanced-powerlifting-prep": {
-    category: "strength",
+    category: "powerlifting",
     level: "Advanced",
     tags: ["Powerlifting", "Strength"],
   },
@@ -52,12 +55,12 @@ const PROGRAMME_ENRICHMENT: Record<string, ProgrammeEnrichment> = {
     tags: ["Beginner", "Full body"],
   },
   "postnatal-return-to-fitness": {
-    category: "mobility",
+    category: "postnatal",
     level: "Beginner",
     tags: ["Low impact", "Recovery"],
   },
   "busy-professional-20-minute-workouts": {
-    category: "home",
+    category: "busy",
     level: "All levels",
     tags: ["20 minutes", "Full body"],
   },
