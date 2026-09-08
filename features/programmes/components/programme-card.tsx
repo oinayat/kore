@@ -20,7 +20,7 @@ export function ProgrammeCard({ programme }: ProgrammeCardProps) {
           "hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-2xl hover:shadow-black/20",
         )}
       >
-        <div className="relative overflow-hidden">
+        <div className="relative overflow-visible">
           {programme.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -34,6 +34,7 @@ export function ProgrammeCard({ programme }: ProgrammeCardProps) {
           )}
 
           <div className="absolute inset-0 bg-linear-to-t from-card via-transparent to-transparent" />
+          <div className="bg-card absolute left-0 w-full h-3 -bottom-2.5" />
 
           <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-2">
             <span className="rounded-full bg-background/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-foreground backdrop-blur">
