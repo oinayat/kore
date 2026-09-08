@@ -9,7 +9,7 @@ description: Migrate a component from the reference app (simple React + Tailwind
 
 - User provides the source component path in the reference app. Read it before doing anything.
 
-> **Version check:** Before writing any utility class or API call, check `package.json` for the project's actual dependency versions. If unsure of correct syntax for the installed version, query the `grounded-docs` MCP server.
+> **Version check:** Before implementing, check `package.json` for the target repo's installed versions. Do not copy version-sensitive syntax or APIs from the reference app without verifying compatibility. For patterns already used throughout this repo, follow local conventions. For potentially version-sensitive APIs, query `grounded-docs` before implementing.
 
 ## Product Context
 
