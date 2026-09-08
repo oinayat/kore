@@ -22,7 +22,7 @@ Homepage marketing sections (hero + programme section) and supporting reusable U
 - Brand marks made theme-aware across site and admin (unified next-themes + Payload theme variables; adaptive tone via `--color-foreground`).
 - Login/signup forms wired through React Hook Form's submit handler so Zod validation runs client-side before invoking the Server Action.
 - Homepage hero enhanced with a reusable animated `Stat` count-up component and a trust row (avatar group + star `Rating`).
-- Homepage programme section implemented: new `features/programmes/` feature area with `programme-presentation.ts`, `ProgrammeCard`, `ProgrammeGridClient` (category filter + empty state), and a reusable `AccentHeading`. Aligned with semantic color tokens and real seed assets.
+- Homepage programme section implemented: new `features/programmes/` feature area with `programme-presentation.ts`, `ProgrammeCard`, `ProgrammeGridClient` (category filter + empty state), and an admin-managed `accentWord` heading highlight. Aligned with semantic color tokens and real seed assets.
 
 ## Next Steps
 

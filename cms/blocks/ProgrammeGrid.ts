@@ -13,6 +13,13 @@ export const ProgrammeGrid: Block = {
       type: "text",
     },
     {
+      name: "accentWord",
+      type: "text",
+      admin: {
+        description: "Optional word to highlight in the heading.",
+      },
+    },
+    {
       name: "limit",
       type: "number",
       min: 1,

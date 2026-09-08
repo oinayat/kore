@@ -65,8 +65,8 @@
   - `Rating` (client) — SVG star rating, supports partial fill via gradient, display value, and editable mode.
   - `Avatar`/`AvatarGroup`/`AvatarImage`/`AvatarFallback` — avatar cluster with graceful fallback.
   - `Trust` — shared avatar group + rating row used in the hero.
-  - `AccentHeading` — renders a heading with a colour-accented leading/trailing word group.
   - `ArrowButtonLink` — arrow link primitive.
+- Heading accent words are driven by an optional `accentWord` block field (rendered in `text-primary`) instead of a shared word-split component.
 - These primitives are colour-token driven (semantic tokens, no hardcoded colors).
 
 ## Brand & Theming

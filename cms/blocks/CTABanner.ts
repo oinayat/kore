@@ -15,6 +15,13 @@ export const CTABanner: Block = {
       required: true,
     },
     {
+      name: "accentWord",
+      type: "text",
+      admin: {
+        description: "Optional word to highlight in the heading.",
+      },
+    },
+    {
       name: "description",
       type: "text",
     },

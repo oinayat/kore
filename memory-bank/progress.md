@@ -25,11 +25,13 @@
 - Mux playback live-verified end-to-end against real assets/entitlements: paying-member playback, public preview playback, and the Replace Video / Try Again flow all tested and working as expected.
 - Development database separated from production (infra decision): preview/dev no longer share the same Neon database as production.
 - Homepage hero enhanced with an animated `Stat` count-up component and a trust row (avatar group + star `Rating`).
-- Homepage programme section implemented (marketing front-end, admin-managed content via CmsPage blocks): new `features/programmes/` feature area with `programme-presentation.ts` (enrichment + card data mapping), `ProgrammeCard`, and a client `ProgrammeGridClient` with category filter and empty state. Includes a reusable `AccentHeading` component.
+- Homepage programme section implemented (marketing front-end, admin-managed content via CmsPage blocks): new `features/programmes/` feature area with `programme-presentation.ts` (enrichment + card data mapping), `ProgrammeCard`, and a client `ProgrammeGridClient` with category filter and empty state.
 - Brand marks made theme-aware across site and admin: unified next-themes + Payload theme variables in `base.css`, adaptive mark tone via `--color-foreground`; site header/footer and Payload admin Logo/Icon components updated.
 - Login/signup forms wired through React Hook Form's submit handler so Zod validation runs client-side before invoking the Server Action (server-side validation + form-level errors retained).
 - Server Action origins (`localhost:3000`, `127.0.0.1:3000`) and body size limit (`2mb`) configured in `next.config.ts`.
 - Workspace skills relocated from `.agents` to `.cline/skills`.
+- `ctaBanner` block renderer refreshed to match the reference Kore CTA brand design (volt chip, decorative mark, eyebrow badge, Reveal animation, ink ArrowButtonLink) while staying admin-driven via the existing `CTABannerBlock` fields.
+- Replaced the reusable `AccentHeading` word-split component with an admin-managed `accentWord` block field (type `text`) on the `hero`, `programmeGrid`, and `ctaBanner` blocks. Renderers highlight `block.accentWord` in `text-primary` within the heading; the old `headingWords`/`headingTail` split and `components/accent-heading.tsx` were removed.
 
 ## Current Work
 

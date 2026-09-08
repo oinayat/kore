@@ -626,6 +626,10 @@ export interface Page {
  */
 export interface HeroBlock {
   heading: string;
+  /**
+   * Optional word to highlight in the heading.
+   */
+  accentWord?: string | null;
   subtitle?: string | null;
   link?: {
     /**
@@ -711,6 +715,10 @@ export interface ImageWithTextBlock {
 export interface ProgrammeGridBlock {
   heading?: string | null;
   /**
+   * Optional word to highlight in the heading.
+   */
+  accentWord?: string | null;
+  /**
    * Maximum number of programmes to show (blank = default).
    */
   limit?: number | null;
@@ -770,6 +778,10 @@ export interface FaqAccordionBlock {
  */
 export interface CTABannerBlock {
   heading: string;
+  /**
+   * Optional word to highlight in the heading.
+   */
+  accentWord?: string | null;
   description?: string | null;
   link?: {
     /**
@@ -1163,6 +1175,7 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface HeroBlockSelect<T extends boolean = true> {
   heading?: T;
+  accentWord?: T;
   subtitle?: T;
   link?:
     | T
@@ -1203,6 +1216,7 @@ export interface ImageWithTextBlockSelect<T extends boolean = true> {
  */
 export interface ProgrammeGridBlockSelect<T extends boolean = true> {
   heading?: T;
+  accentWord?: T;
   limit?: T;
   id?: T;
   blockName?: T;
@@ -1244,6 +1258,7 @@ export interface FaqAccordionBlockSelect<T extends boolean = true> {
  */
 export interface CTABannerBlockSelect<T extends boolean = true> {
   heading?: T;
+  accentWord?: T;
   description?: T;
   link?:
     | T

@@ -15,6 +15,13 @@ export const Hero: Block = {
       required: true,
     },
     {
+      name: "accentWord",
+      type: "text",
+      admin: {
+        description: "Optional word to highlight in the heading.",
+      },
+    },
+    {
       name: "subtitle",
       type: "text",
     },
