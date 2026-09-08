@@ -2,9 +2,9 @@ import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 import type { HeroBlock } from "@/payload-types";
 
-import { AccentHeading } from "@/components/accent-heading";
 import Trust from "@/components/trust";
 import { ArrowButtonLink } from "@/components/ui/arrow-button-link";
+import { accentWord } from "@/lib/accent-word";
 import { resolveHref } from "../../lib/pages";
 import { HeroStats } from "../hero/hero-stats";
 import { HeroVisual } from "../hero/hero-visual";
@@ -58,7 +58,7 @@ export default async function Hero({ block }: HeroProps) {
 
             <Reveal delay={90}>
               <h1 className="mt-7 max-w-3xl text-[clamp(2.9rem,7.2vw,5.6rem)] font-black uppercase leading-[0.92] tracking-[-0.02em]">
-                <AccentHeading>{block.heading}</AccentHeading>
+                {accentWord(block.heading, block.accentWord)}
               </h1>
             </Reveal>
 

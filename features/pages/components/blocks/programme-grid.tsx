@@ -23,6 +23,7 @@ export default async function ProgrammeGrid({ block }: ProgrammeGridProps) {
         <ProgrammeGridClient
           programmes={programmeCards}
           heading={block.heading}
+          accent={block.accentWord}
         />
       </div>
     </section>

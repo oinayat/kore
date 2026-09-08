@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 
-import { AccentHeading } from "@/components/accent-heading";
 import { Reveal } from "@/components/reveal";
+import { accentWord } from "@/lib/accent-word";
 import { cn } from "@/lib/utils";
 
 import {
@@ -16,11 +16,13 @@ import { ProgrammeCard } from "./programme-card";
 type ProgrammeGridClientProps = {
   programmes: ProgrammeCardData[];
   heading?: string | null;
+  accent?: string | null;
 };
 
 export function ProgrammeGridClient({
   programmes,
   heading,
+  accent,
 }: ProgrammeGridClientProps) {
   const [filter, setFilter] = useState<ProgrammeCategory>("all");
 
@@ -41,16 +43,7 @@ export function ProgrammeGridClient({
           </div>
 
           <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,3.6rem)] font-black uppercase leading-[0.95] tracking-tight">
-            {heading ? (
-              <AccentHeading accentWords={2}>{heading}</AccentHeading>
-            ) : (
-              <>
-                Find the programme
-                <br />
-                that fits{" "}
-                <span className="italic text-primary">your life.</span>
-              </>
-            )}
+            {heading ? accentWord(heading, accent) : null}
           </h2>
 
           <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
