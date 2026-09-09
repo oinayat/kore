@@ -95,13 +95,13 @@ export function FaqAccordionClient({
                     )}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <p className="px-6 pb-6 leading-relaxed text-muted-foreground md:px-7">
+                      <div className="px-6 pb-6 leading-relaxed text-muted-foreground md:px-7">
                         {faq.answer ? (
                           <RichText data={faq.answer} />
                         ) : (
                           "Answer coming soon."
                         )}
-                      </p>
+                      </div>
                     </div>
                   </div>
                 </div>
