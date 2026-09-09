@@ -416,6 +416,21 @@ async function seed() {
           },
         },
         {
+          blockType: "marquee",
+          items: [
+            { text: "Strength training" },
+            { text: "Fat loss & conditioning" },
+            { text: "Mobility & recovery" },
+            { text: "Powerlifting" },
+            { text: "Home workouts" },
+            { text: "Beginner fitness" },
+            { text: "Postnatal fitness" },
+            { text: "20-minute sessions" },
+            { text: "Nutrition coaching" },
+            { text: "Sustainable habits" },
+          ],
+        },
+        {
           blockType: "programmeGrid",
           heading: "find the programme that fits your life",
           limit: 8,

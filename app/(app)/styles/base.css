@@ -55,6 +55,7 @@
   /* Motion */
   --animate-float: kore-float 6s ease-in-out infinite;
   --animate-float-late: kore-float 7s ease-in-out 1.2s infinite;
+  --animate-marquee: marquee 68s linear infinite;
 
   /* Radius */
   --radius: 0.875rem;

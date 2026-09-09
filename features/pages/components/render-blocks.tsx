@@ -5,6 +5,7 @@ import CTABanner from "./blocks/cta-banner";
 import FaqAccordion from "./blocks/faq-accordion";
 import Hero from "./blocks/hero";
 import ImageWithText from "./blocks/image-with-text";
+import Marquee from "./blocks/marquee";
 import Nutrition from "./blocks/nutrition";
 import NutritionGuideGrid from "./blocks/nutrition-guide-grid";
 import Outcomes from "./blocks/outcomes";
@@ -28,6 +29,8 @@ export default function RenderBlocks({ layout }: RenderBlocksProps) {
         switch (block.blockType) {
           case "hero":
             return <Hero key={block.id ?? index} block={block} />;
+          case "marquee":
+            return <Marquee key={block.id ?? index} block={block} />;
           case "richText":
             return <RichText key={block.id ?? index} block={block} />;
           case "imageWithText":

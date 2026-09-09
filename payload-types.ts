@@ -608,6 +608,7 @@ export interface Page {
         | HeroBlock
         | RichTextBox
         | ImageWithTextBlock
+        | MarqueeBlock
         | ProgrammeGridBlock
         | NutritionGuideGridBlock
         | NutritionBlock
@@ -709,6 +710,21 @@ export interface ImageWithTextBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'imageWithText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MarqueeBlock".
+ */
+export interface MarqueeBlock {
+  items?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'marquee';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1331,6 +1347,7 @@ export interface PagesSelect<T extends boolean = true> {
         hero?: T | HeroBlockSelect<T>;
         richText?: T | RichTextBoxSelect<T>;
         imageWithText?: T | ImageWithTextBlockSelect<T>;
+        marquee?: T | MarqueeBlockSelect<T>;
         programmeGrid?: T | ProgrammeGridBlockSelect<T>;
         nutritionGuideGrid?: T | NutritionGuideGridBlockSelect<T>;
         nutrition?: T | NutritionBlockSelect<T>;
@@ -1382,6 +1399,20 @@ export interface ImageWithTextBlockSelect<T extends boolean = true> {
   content?: T;
   image?: T;
   imageOnRight?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MarqueeBlock_select".
+ */
+export interface MarqueeBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

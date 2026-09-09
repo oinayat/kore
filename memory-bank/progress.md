@@ -23,7 +23,7 @@
 ## Current Work
 
 - Live-verify the purchase confirmation email end-to-end (real Resend key + Stripe webhook).
-- Outcomes CMS block migrated from reference app (sticky intro + staggered outcome tiles + movement library strip).
+- Outcomes + Marquee CMS blocks migrated from reference app.
 
 ## Remaining — Phase 4B
 

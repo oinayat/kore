@@ -112,7 +112,7 @@ Use only these semantic tokens (defined in `app/(app)/styles/base.css`) as Tailw
 
 Fonts: `font-sans`, `font-mono`, `font-heading`. Radius: `rounded-*`.
 
-Custom utilities (from `globals.css`) are used as-is, not redefined: `text-volt-gradient`, `glow-volt`, `glow-card`, `section-y`, `container-kore`, `bg-grain`, `eyebrow`, `volt-dot`, `animate-float`.
+Custom utilities (from `globals.css`) are used as-is, not redefined: `text-volt-gradient`, `glow-volt`, `glow-card`, `section-y`, `container-kore`, `bg-grain`, `eyebrow`, `volt-dot`, `animate-float`, `animate-marquee`.
 
 > `@layer base` in `globals.css` already applies `border-border outline-ring/50` and `bg-background text-foreground font-sans` globally — don't re-apply these per element.
 

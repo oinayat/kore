@@ -4,6 +4,7 @@ import { ContactForm } from "./ContactForm";
 import { FaqAccordion } from "./FaqAccordion";
 import { Hero } from "./Hero";
 import { ImageWithText } from "./ImageWithText";
+import { Marquee } from "./Marquee";
 import { Nutrition } from "./Nutrition";
 import { NutritionGuideGrid } from "./NutritionGuideGrid";
 import { Outcomes } from "./Outcomes";
@@ -20,6 +21,7 @@ export const blocks: Block[] = [
   Hero,
   RichTextBlock,
   ImageWithText,
+  Marquee,
   ProgrammeGrid,
   NutritionGuideGrid,
   Nutrition,
