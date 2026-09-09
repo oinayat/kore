@@ -1,14 +1,15 @@
 import type { Block } from "payload";
-import { Hero } from "./Hero";
-import { RichTextBlock } from "./RichText";
-import { ImageWithText } from "./ImageWithText";
-import { ProgrammeGrid } from "./ProgrammeGrid";
-import { NutritionGuideGrid } from "./NutritionGuideGrid";
-import { Nutrition } from "./Nutrition";
-import { TestimonialGrid } from "./TestimonialGrid";
-import { FaqAccordion } from "./FaqAccordion";
 import { CTABanner } from "./CTABanner";
 import { ContactForm } from "./ContactForm";
+import { FaqAccordion } from "./FaqAccordion";
+import { Hero } from "./Hero";
+import { ImageWithText } from "./ImageWithText";
+import { Nutrition } from "./Nutrition";
+import { NutritionGuideGrid } from "./NutritionGuideGrid";
+import { Outcomes } from "./Outcomes";
+import { ProgrammeGrid } from "./ProgrammeGrid";
+import { RichTextBlock } from "./RichText";
+import { TestimonialGrid } from "./TestimonialGrid";
 
 /**
  * The complete set of blocks available to the `Pages.layout` page builder.
@@ -22,6 +23,7 @@ export const blocks: Block[] = [
   ProgrammeGrid,
   NutritionGuideGrid,
   Nutrition,
+  Outcomes,
   TestimonialGrid,
   FaqAccordion,
   CTABanner,

@@ -7,6 +7,7 @@ import Hero from "./blocks/hero";
 import ImageWithText from "./blocks/image-with-text";
 import Nutrition from "./blocks/nutrition";
 import NutritionGuideGrid from "./blocks/nutrition-guide-grid";
+import Outcomes from "./blocks/outcomes";
 import ProgrammeGrid from "./blocks/programme-grid";
 import RichText from "./blocks/rich-text";
 import TestimonialGrid from "./blocks/testimonial-grid";
@@ -33,6 +34,8 @@ export default function RenderBlocks({ layout }: RenderBlocksProps) {
             return <ImageWithText key={block.id ?? index} block={block} />;
           case "programmeGrid":
             return <ProgrammeGrid key={block.id ?? index} block={block} />;
+          case "outcomes":
+            return <Outcomes key={block.id ?? index} block={block} />;
           case "nutritionGuideGrid":
             return <NutritionGuideGrid key={block.id ?? index} block={block} />;
           case "nutrition":

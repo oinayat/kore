@@ -611,6 +611,7 @@ export interface Page {
         | ProgrammeGridBlock
         | NutritionGuideGridBlock
         | NutritionBlock
+        | OutcomesBlock
         | TestimonialGridBlock
         | FaqAccordionBlock
         | CTABannerBlock
@@ -804,6 +805,63 @@ export interface NutritionBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'nutrition';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OutcomesBlock".
+ */
+export interface OutcomesBlock {
+  eyebrow?: string | null;
+  heading?: string | null;
+  /**
+   * Optional word placed on its own line and highlighted (italic) in the heading.
+   */
+  accentWord?: string | null;
+  /**
+   * Short paragraph shown under the heading.
+   */
+  intro?: string | null;
+  /**
+   * The bold stat number, e.g. "82". The % suffix is added automatically.
+   */
+  statValue?: string | null;
+  /**
+   * Caption shown beneath the stat number.
+   */
+  statLabel?: string | null;
+  link?: {
+    /**
+     * The button or link text.
+     */
+    label?: string | null;
+    type?: ('internal' | 'external') | null;
+    /**
+     * The page to link to (internal links only).
+     */
+    page?: (number | null) | Page;
+    /**
+     * Full external URL, e.g. https://example.com (external links only).
+     */
+    url?: string | null;
+  };
+  outcomes?:
+    | {
+        title: string;
+        description?: string | null;
+        icon?: ('dumbbell' | 'flame' | 'footprints' | 'shieldCheck' | 'repeat' | 'timer') | null;
+        id?: string | null;
+      }[]
+    | null;
+  libraryLabel?: string | null;
+  exercises?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'outcomes';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1276,6 +1334,7 @@ export interface PagesSelect<T extends boolean = true> {
         programmeGrid?: T | ProgrammeGridBlockSelect<T>;
         nutritionGuideGrid?: T | NutritionGuideGridBlockSelect<T>;
         nutrition?: T | NutritionBlockSelect<T>;
+        outcomes?: T | OutcomesBlockSelect<T>;
         testimonialGrid?: T | TestimonialGridBlockSelect<T>;
         faqAccordion?: T | FaqAccordionBlockSelect<T>;
         ctaBanner?: T | CTABannerBlockSelect<T>;
@@ -1387,6 +1446,43 @@ export interface NutritionBlockSelect<T extends boolean = true> {
         meal?: T;
         item?: T;
         macro?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OutcomesBlock_select".
+ */
+export interface OutcomesBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  accentWord?: T;
+  intro?: T;
+  statValue?: T;
+  statLabel?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+      };
+  outcomes?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        icon?: T;
+        id?: T;
+      };
+  libraryLabel?: T;
+  exercises?:
+    | T
+    | {
+        name?: T;
         id?: T;
       };
   id?: T;

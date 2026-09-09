@@ -421,13 +421,69 @@ async function seed() {
           limit: 8,
         },
         {
-          blockType: "imageWithText",
-          heading: "Coaching That Actually Fits Your Life",
-          content: richText(
-            "Every programme is built around real-world consistency — not perfection.",
-          ),
-          image: aboutImage.id,
-          imageOnRight: true,
+          blockType: "outcomes",
+          eyebrow: "Why Kore",
+          heading: "Results you can measure. Habits that stick.",
+          accentWord: "stick.",
+          intro:
+            "Anyone can sell you a workout PDF. Kore gives you a coach who watches your lifts, adapts your plan and keeps you honest — until the results speak for themselves.",
+          statValue: "82",
+          statLabel:
+            "of Kore members are still training 3+ days per week after six months — because the plan fits their life, not the other way around.",
+          link: {
+            label: "Start your first block",
+            type: "internal",
+            page: contactPage.id,
+          },
+          outcomes: [
+            {
+              title: "Progressive overload programming",
+              description:
+                "Every phase builds on the last so you keep getting stronger — no random workouts.",
+              icon: "dumbbell",
+            },
+            {
+              title: "Movement quality first",
+              description:
+                "Clean mechanics before heavy loads means fewer injuries and better long-term progress.",
+              icon: "footprints",
+            },
+            {
+              title: "Nutrition built into training",
+              description:
+                "Macro targets, meal prep and hydration are part of the programme — not an afterthought.",
+              icon: "flame",
+            },
+            {
+              title: "Built around your schedule",
+              description:
+                "Short on time? Your coach adapts the plan to the days and minutes you actually have.",
+              icon: "timer",
+            },
+            {
+              title: "Form checks and feedback",
+              description:
+                "Video-guided lifts with coach review to catch issues before they become injuries.",
+              icon: "shieldCheck",
+            },
+            {
+              title: "Periodised recovery weeks",
+              description:
+                "Deloads are programmed in so you absorb the work instead of grinding yourself down.",
+              icon: "repeat",
+            },
+          ],
+          libraryLabel: "The Kore movement library",
+          exercises: [
+            { name: "Back squat" },
+            { name: "Conventional deadlift" },
+            { name: "Bench press" },
+            { name: "Overhead press" },
+            { name: "Barbell row" },
+            { name: "Romanian deadlift" },
+            { name: "Front squat" },
+            { name: "Trap bar deadlift" },
+          ],
         },
         {
           blockType: "testimonialGrid",
