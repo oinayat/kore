@@ -749,7 +749,15 @@ export interface NutritionGuideGridBlock {
  * via the `definition` "TestimonialGridBlock".
  */
 export interface TestimonialGridBlock {
+  /**
+   * Small label shown above the heading, e.g. "Member stories".
+   */
+  eyebrow?: string | null;
   heading?: string | null;
+  /**
+   * Optional word placed on its own line and highlighted in the heading.
+   */
+  accentWord?: string | null;
   /**
    * Maximum number of testimonials to show (blank = default).
    */
@@ -758,6 +766,29 @@ export interface TestimonialGridBlock {
    * Only show testimonials marked as featured.
    */
   featuredOnly?: boolean | null;
+  /**
+   * Small label above the result stat, e.g. "The Kore outcome".
+   */
+  resultLabel?: string | null;
+  /**
+   * The bold outcome stat shown in the volt banner, e.g. "92% of members hit their goal within 12 weeks".
+   */
+  resultTitle?: string | null;
+  link?: {
+    /**
+     * The button or link text.
+     */
+    label?: string | null;
+    type?: ('internal' | 'external') | null;
+    /**
+     * The page to link to (internal links only).
+     */
+    page?: (number | null) | Page;
+    /**
+     * Full external URL, e.g. https://example.com (external links only).
+     */
+    url?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'testimonialGrid';
@@ -1260,9 +1291,21 @@ export interface NutritionGuideGridBlockSelect<T extends boolean = true> {
  * via the `definition` "TestimonialGridBlock_select".
  */
 export interface TestimonialGridBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
+  accentWord?: T;
   limit?: T;
   featuredOnly?: T;
+  resultLabel?: T;
+  resultTitle?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+      };
   id?: T;
   blockName?: T;
 }

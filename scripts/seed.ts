@@ -333,7 +333,11 @@ async function seed() {
           image: aboutImage.id,
           imageOnRight: false,
         },
-        { blockType: "testimonialGrid", heading: "Client Results" },
+        {
+          blockType: "testimonialGrid",
+          eyebrow: "Member stories",
+          heading: "Client Results",
+        },
         {
           blockType: "ctaBanner",
           heading: "Want to work together?",
@@ -427,8 +431,17 @@ async function seed() {
         },
         {
           blockType: "testimonialGrid",
-          heading: "What Our Clients Say",
+          eyebrow: "Member stories",
+          heading: "Real people. Real progress.",
+          accentWord: "progress.",
           featuredOnly: true,
+          resultLabel: "The Kore outcome",
+          resultTitle: "92% of members hit their goal within 12 weeks",
+          link: {
+            label: "Start yours today",
+            type: "internal",
+            page: contactPage.id,
+          },
         },
         {
           blockType: "faqAccordion",

@@ -2,8 +2,9 @@
 
 import { PlusIcon } from "@phosphor-icons/react/ssr";
 import { RichText } from "@payloadcms/richtext-lexical/react";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 
+import { accentHeading } from "@/lib/accent-heading";
 import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 import type { Faq } from "@/payload-types";
@@ -16,33 +17,6 @@ type FaqAccordionClientProps = {
   supportHref?: string | null;
   supportLabel?: string | null;
 };
-
-/**
- * Splits a heading at the accent word, placing the accent on its own line
- * in italic `text-primary`. Deliberately diverges from the shared
- * `accentWord()` inline-highlight helper to match the reference FAQ heading,
- * where the accent word sits on its own line and is italicised.
- */
-function accentHeading(text: string, accent?: string | null): ReactNode {
-  if (text && accent) {
-    const idx = text.toLowerCase().indexOf(accent.toLowerCase());
-    if (idx !== -1) {
-      const before = text.slice(0, idx).trimEnd();
-      const matched = text.slice(idx, idx + accent.length);
-      const after = text.slice(idx + accent.length);
-      return (
-        <>
-          {before}
-          <br />
-          <span className="italic text-primary">{matched}</span>
-          {after}
-        </>
-      );
-    }
-  }
-
-  return text;
-}
 
 /**
  * Single-open FAQ accordion owned by `FaqAccordion` (the server block
