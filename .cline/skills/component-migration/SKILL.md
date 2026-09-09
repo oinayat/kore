@@ -19,7 +19,7 @@ Every step below exists to keep you between these two failure modes.
 ## Input
 
 - User provides the source component path in the reference app. Read it in full before doing anything else.
-- Check `package.json` for Kore's installed versions (Next.js, React, Shadcn, Tailwind, Payload, etc.) before implementing. Never copy version-sensitive syntax/APIs from the reference without verifying Kore's version supports it. For anything version-sensitive or unfamiliar in Kore's stack, query `grounded-docs` before implementing rather than guessing from training knowledge.
+- Check `package.json` for Kore's installed versions (Next.js, React, Tailwind, Payload, etc.) before implementing. Never copy version-sensitive syntax/APIs from the reference without verifying Kore's version supports it. For anything version-sensitive or unfamiliar in Kore's stack, query `grounded-docs` before implementing rather than guessing from training knowledge.
 
 ## Product Context
 
@@ -33,7 +33,7 @@ The reference app is a **multi-coach platform** (many coaches, categories, "find
 
 ## 1. Read the reference and catalog its design contract
 
-Read the referenced file fully. Before writing any code, write out a short checklist of every **distinctive** visual and interactive detail — not "what it renders" but _how it behaves and looks in a way a generic implementation wouldn't_. This checklist is what you diff your final output against in Step 8 — never skip it, even for components that look simple.
+Read the referenced file fully. Before writing any code, write out a short checklist of every **distinctive** visual and interactive detail — not "what it renders" but _how it behaves and looks in a way a generic implementation wouldn't_. This checklist is what you diff your final output against in Step 10 (Verify) — never skip it, even for components that look simple.
 
 Distinctive details include (non-exhaustive):
 
@@ -44,7 +44,7 @@ Distinctive details include (non-exhaustive):
 - Animation/transition specifics (durations, easing, grid-rows tricks, stagger delays like `i * 60`)
 - Layout dimensions that differ from Kore defaults (custom `max-w-*`, custom `clamp()` sizes)
 
-Also identify whether it needs data fetching, state, effects, or browser APIs — this determines the server/client split (Step 6).
+Also identify whether it needs data fetching, state, effects, or browser APIs — this determines the server/client split (Step 8).
 
 ## 2. Decide placement
 
@@ -55,9 +55,31 @@ From `.clinerules/00-architecture.md`'s placement table:
 - Feature-only component (one feature) → `features/<f>/components/x.tsx`
 - If it doesn't clearly fit a row, STOP and ask. Never create a new top-level folder.
 
-If it's a CMS block, also read Step 7 now — block work has several interlocking pieces that are easy to do out of order.
+If it's a CMS block, also read Step 9 now — block work has several interlocking pieces that are easy to do out of order.
 
-## 3. Reproduce the design using Kore's tokens — exact mapping table
+## 3. Search for an existing similar pattern before building anything new — mandatory
+
+This is a required search step, not a judgment call to skip when you feel confident. Before writing any new markup for a recurring UI shape (section header, card grid, icon tile, badge, stat block, CTA banner, etc.), search the codebase for something structurally similar that already exists — even if it isn't named anywhere in this skill. A hardcoded list goes stale the moment a new pattern gets extracted; a search doesn't.
+
+- Search `components/ui/`, `components/`, `features/*/components/`, and existing block renderers in `features/pages/components/blocks/` for a component that does the same job, even under a different name than what the reference calls it.
+- If one exists: reuse or extend it. Do not rebuild the same shape inline in the new component "just for this migration."
+- If a close match exists but doesn't quite fit: extend it (add a prop/variant) rather than forking a near-duplicate next to it.
+- If nothing exists and the shape is likely to recur (a section header, a stat card, an icon-tile grid): after building it, extract it into a shared component rather than leaving it inline. Don't wait for a third repetition before noticing the duplication — that's how `Eyebrow`/`SectionHeading` ended up getting extracted only after three separate blocks had already rebuilt the same "eyebrow + Reveal + heading" markup from scratch.
+
+Known reusable patterns as of this skill's last update (check these first, but the search above is what catches anything added since):
+
+- `components/ui/eyebrow.tsx` — `Eyebrow` (with a `compact` variant) for the small uppercase label above a heading.
+- `features/pages/components/section-heading.tsx` — `SectionHeading`, combining `Reveal` + `Eyebrow` + a styled `h2`. Use this for any "eyebrow + heading" section intro instead of hand-assembling the three pieces again.
+- `components/reveal.tsx` — `Reveal` scroll-in animation.
+- `components/ui/stat.tsx` — `Stat` animated count-up.
+- `components/ui/arrow-button-link.tsx` — `ArrowButtonLink` CTA-with-arrow.
+- `components/trust.tsx` — `Trust` avatar group + rating row.
+- `lib/accent-word.tsx` — `accentWord` inline accent-highlight helper.
+- `components/brand/marks.tsx` — Kore brand marks/icon system.
+
+Treat this list as a starting point, not a substitute for actually searching — it will go stale.
+
+## 4. Reproduce the design using Kore's tokens — exact mapping table
 
 Kore's brand and semantic tokens live in `app/(app)/styles/base.css`. The mappings below are **verified against the actual oklch values**, not guessed from names — use them as ground truth rather than re-deriving from scratch each time.
 
@@ -95,7 +117,7 @@ Kore's brand and semantic tokens live in `app/(app)/styles/base.css`. The mappin
 - Radius: use `rounded-sm`/`md`/`lg`/`xl` (Kore's `--radius` token scale). Never `rounded-[12px]` or a raw pixel value.
 - If truly no token matches something, use the closest one and add `// TODO: verify token`.
 
-## 4. Typography and heading conventions
+## 5. Typography and heading conventions
 
 - Headings get `font-heading` globally via `@layer base` (maps to JetBrains Mono) — don't re-apply it manually on `h1`–`h6`, but do apply `font-heading` explicitly on non-heading elements that need the same typeface (e.g. a `<span>` styled to look like a heading).
 - Kore has a shared `lib/accent-word.tsx` helper (`accentWord(text, accent?)`) that wraps a matched substring in a plain inline `text-primary` span. **This is the default** for admin-driven accent highlighting (used by hero, programmeGrid, ctaBanner blocks) — reach for it first.
@@ -103,9 +125,9 @@ Kore's brand and semantic tokens live in `app/(app)/styles/base.css`. The mappin
   - Extend `accentWord` with an options param if the treatment is likely to recur, or
   - Implement it locally in the component if it's a one-off, with a comment noting it deliberately diverges from the shared helper and why.
     Line breaks, italics, and casing from the reference are part of its design and must show up in the migrated output one way or the other.
-- Eyebrow/label text → use the existing `eyebrow` utility class (defined in `globals.css`) rather than hand-rolling `text-[11px] uppercase tracking-[...]` again.
+- Eyebrow/label text → use the `Eyebrow` component (`components/ui/eyebrow.tsx`), or `SectionHeading` (`features/pages/components/section-heading.tsx`) if you also need the paired `Reveal` + heading — don't hand-roll `text-[11px] uppercase tracking-[...]` again.
 
-## 5. Icons and animation primitives
+## 6. Icons and animation primitives
 
 - Kore's icon set is **Phosphor** (`@phosphor-icons/react`, or `@phosphor-icons/react/ssr` for server components — used even inside `"use client"` files per existing convention, e.g. `mobile-nav.tsx`). The reference app uses `lucide-react`. Map by concept (`Plus` → `PlusIcon`, `ArrowRight` → `ArrowRightIcon`, etc.) — never introduce `lucide-react` into Kore.
 - Kore has an existing `hugeicons` dependency too, but Phosphor is the dominant, established convention — default to Phosphor unless the user says otherwise.
@@ -113,9 +135,9 @@ Kore's brand and semantic tokens live in `app/(app)/styles/base.css`. The mappin
 - For animated count-up numbers, use `components/ui/stat.tsx` `Stat` rather than a custom animation loop.
 - Any hand-built animation must respect `prefers-reduced-motion` (Tailwind `motion-reduce:*`), matching the convention in `Reveal` and `Stat`.
 
-## 6. Component and primitive rules
+## 7. Component and primitive rules
 
-### 6a. Primitives vs. bespoke design — the actual boundary
+### 7a. Primitives vs. bespoke design — the actual boundary
 
 "Prefer existing primitives" applies to **generic, interchangeable UI elements** where the reference has no meaningfully different design from what the Kore primitive already provides — a plain button, a plain text input, a plain link, a plain card-as-container.
 
@@ -128,25 +150,25 @@ Decision rule: _if I swap in the existing primitive with its default behavior, d
   - Non-navigating action → `<Button variant="...">`
   - Only raw `<Link>`/`<a>` when no variant fits (inline text link, no padding) — e.g. Kore's `ArrowButtonLink` is the canonical CTA-with-arrow primitive; check it before hand-building an arrow link.
 - When using a primitive, do NOT override its colors or sizing via `className` — use the closest existing variant. Only override layout (`flex`, `gap`, `justify-*`, `items-*`, `w-*`, `max-w-*`) via `className`.
-- Check `components/ui/` (button, arrow-button-link, avatar, rating, field, card, etc.) and shared app components (`components/trust.tsx`, `components/brand/marks.tsx`) before building anything from scratch — several homepage patterns (avatar clusters, star ratings, animated stats) already exist.
+- Check `components/ui/` (button, arrow-button-link, avatar, rating, field, card, eyebrow, etc.) and shared app components (`components/trust.tsx`, `components/brand/marks.tsx`, `features/pages/components/section-heading.tsx`) before building anything from scratch — this is the same search required in Step 3; don't skip it just because you're deep into implementation.
 - Named export (default export for CMS block renderers — match `render-blocks.tsx` imports).
 - Typed props interface above the component. No `any`.
 - Use `cn(...)` from `lib/utils.ts` for conditional/merged class names, not manual string concatenation.
 
-### 6b. Forms
+### 7b. Forms
 
 If the migrated component includes a form, follow the established pattern in `components/auth/login-form.tsx`: `"use client"`, React Hook Form `useForm` + `zodResolver`, client-side Zod validation before dispatching a Server Action via `useActionState`/`startTransition`, and the `Field`/`FieldLabel`/`FieldError` primitives from `components/ui/field.tsx` — don't hand-roll form state or error display.
 
-## 7. Server/client split for interactive blocks
+## 8. Server/client split for interactive blocks
 
 If the component needs `useState`/effects/browser APIs (per Step 1) **and** it's a CMS block renderer that fetches Payload data, do not put `"use client"` on the file that fetches data. Split it, following the existing `programme-grid.tsx` (server) + `programme-grid-client.tsx` (client) pair as the literal template:
 
-- `<name>.tsx` — server component. Fetches data (`getPublished...`, `resolveHref`, etc.), shapes it into a presentation-ready form (see Step 8 on presentation mappers), and renders `<NameClient ... />` with plain serializable props (rich text JSON from Payload passes through fine).
+- `<name>.tsx` — server component. Fetches data (`getPublished...`, `resolveHref`, etc.), shapes it into a presentation-ready form (see Step 9 on presentation mappers), and renders `<NameClient ... />` with plain serializable props (rich text JSON from Payload passes through fine).
 - `<name>-client.tsx` (`<Name>Client`) — `"use client"`. Owns all interactive state, animation, and the bespoke markup identified in Step 1.
 
 - Server component by default (no `"use client"`) everywhere else.
 
-## 8. CMS block work — the full path, in order
+## 9. CMS block work — the full path, in order
 
 If Step 2 placed this as a CMS block, all of the following need to happen, in this order, not just the renderer file:
 
@@ -155,14 +177,14 @@ If Step 2 placed this as a CMS block, all of the following need to happen, in th
    - `fields/nav-link-fields.ts` is for nav _arrays_ only (Header/Footer globals) — don't reuse it for a single in-content link.
    - Follow the recurring `heading` + optional `accentWord` (with an `admin.description`) pattern already used by other section blocks if the migrated component has a heading.
 2. **Register the block** — add it to the `blocks` array in `cms/blocks/index.ts`.
-3. **Renderer** — in `features/pages/components/blocks/x.tsx`: default export, props typed `{ block: XBlock }` (from `@/payload-types`), server component, fetches its own data, returns `null` on empty data. If interactive, this is the _server_ half of the Step 7 split.
+3. **Renderer** — in `features/pages/components/blocks/x.tsx`: default export, props typed `{ block: XBlock }` (from `@/payload-types`), server component, fetches its own data, returns `null` on empty data. If interactive, this is the _server_ half of the Step 8 split.
 4. **Wire the switch** — add the new `blockType` case in `features/pages/components/render-blocks.tsx`.
 5. **Presentation mapper (if the CMS shape needs reshaping for display)** — put conversion logic in a `features/<f>/lib/*-presentation.ts` module (see `features/programmes/lib/programme-presentation.ts` as the template), not inline in the renderer or client component. If the reference needs presentation-only fields the CMS doesn't have (category tags, computed labels), follow the existing "enrichment keyed by slug, clearly flagged as a presentation-layer stopgap" pattern rather than inventing a new one.
 6. **Access control** — public-read content blocks should use the shared `publicRead` helper from `cms/access/` (public sees only `_status: "published"`, staff see everything) rather than reimplementing per-block access logic.
 7. **Regenerate types and migration** — after any Payload schema change: run `pnpm generate:types` then `pnpm migrate:create`. Never hand-edit `payload-types.ts` or files in `migrations/` — they're generated.
 8. **Seed data** — if the block needs demo content, add it to the relevant file in `scripts/seed/data/` and wire it into `scripts/seed.ts` following the existing dependency-order + in-memory key→id lookup pattern. Don't insert content in an order that breaks relationship resolution.
 
-## 9. Verify
+## 10. Verify
 
 - Run `pnpm build`. Fix any type errors until it passes.
 - If the component has meaningful logic (data mapping, access rules, non-trivial state transitions), add or update tests following existing co-located `*.test.ts` conventions (see `features/billing/email.test.ts`, `features/video/lib/webhook.test.ts` for the pattern) rather than skipping tests because "it's just UI."
