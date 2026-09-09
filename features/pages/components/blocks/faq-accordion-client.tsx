@@ -4,8 +4,8 @@ import { PlusIcon } from "@phosphor-icons/react/ssr";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { useState } from "react";
 
-import { accentHeading } from "@/lib/accent-heading";
 import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/features/pages/components/section-heading";
 import { cn } from "@/lib/utils";
 import type { Faq } from "@/payload-types";
 
@@ -40,14 +40,12 @@ export function FaqAccordionClient({
       className="scroll-mt-24 border-t border-border py-24 md:py-32"
     >
       <div className="mx-auto max-w-225 px-5 md:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          {eyebrow && <div className="eyebrow justify-center">{eyebrow}</div>}
-          {heading && (
-            <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,3.6rem)] font-black uppercase leading-[0.95] tracking-tight">
-              {accentHeading(heading, accent)}
-            </h2>
-          )}
-        </Reveal>
+        <SectionHeading
+          eyebrow={eyebrow}
+          heading={heading}
+          accent={accent}
+          align="center"
+        />
 
         <div className="mt-14 space-y-3">
           {faqs.map((faq, i) => {

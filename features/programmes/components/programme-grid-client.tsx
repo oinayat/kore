@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Reveal } from "@/components/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { accentWord } from "@/lib/accent-word";
 import { cn } from "@/lib/utils";
 
@@ -38,9 +39,7 @@ export function ProgrammeGridClient({
     <>
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <Reveal className="max-w-2xl flex-1">
-          <div className="eyebrow text-xs font-bold uppercase tracking-[0.18em] text-primary">
-            Training programmes
-          </div>
+          <Eyebrow variant="compact">Training programmes</Eyebrow>
 
           <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,3.6rem)] font-black uppercase leading-[0.95] tracking-tight">
             {heading ? accentWord(heading, accent) : null}

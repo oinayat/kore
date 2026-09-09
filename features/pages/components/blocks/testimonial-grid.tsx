@@ -2,7 +2,7 @@ import type { TestimonialGridBlock } from "@/payload-types";
 import { QuotesIcon, StarIcon, TrendUpIcon } from "@phosphor-icons/react/ssr";
 
 import { Reveal } from "@/components/reveal";
-import { accentHeading } from "@/lib/accent-heading";
+import { SectionHeading } from "@/features/pages/components/section-heading";
 import { cn } from "@/lib/utils";
 
 import { getPublishedTestimonials, resolveHref } from "../../lib/pages";
@@ -49,16 +49,12 @@ export default async function TestimonialGrid({ block }: TestimonialGridProps) {
   return (
     <section className="relative border-y border-border bg-surface/40 py-24 md:py-32">
       <div className="mx-auto max-w-310 px-5 md:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          {block.eyebrow && (
-            <div className="eyebrow justify-center">{block.eyebrow}</div>
-          )}
-          {block.heading && (
-            <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,3.6rem)] font-black uppercase leading-[0.95] tracking-tight">
-              {accentHeading(block.heading, block.accentWord)}
-            </h2>
-          )}
-        </Reveal>
+        <SectionHeading
+          eyebrow={block.eyebrow}
+          heading={block.heading}
+          accent={block.accentWord}
+          align="center"
+        />
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {testimonials.map((t, i) => {
