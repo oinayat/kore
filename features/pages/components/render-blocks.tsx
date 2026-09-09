@@ -5,6 +5,7 @@ import CTABanner from "./blocks/cta-banner";
 import FaqAccordion from "./blocks/faq-accordion";
 import Hero from "./blocks/hero";
 import ImageWithText from "./blocks/image-with-text";
+import Nutrition from "./blocks/nutrition";
 import NutritionGuideGrid from "./blocks/nutrition-guide-grid";
 import ProgrammeGrid from "./blocks/programme-grid";
 import RichText from "./blocks/rich-text";
@@ -34,6 +35,8 @@ export default function RenderBlocks({ layout }: RenderBlocksProps) {
             return <ProgrammeGrid key={block.id ?? index} block={block} />;
           case "nutritionGuideGrid":
             return <NutritionGuideGrid key={block.id ?? index} block={block} />;
+          case "nutrition":
+            return <Nutrition key={block.id ?? index} block={block} />;
           case "testimonialGrid":
             return <TestimonialGrid key={block.id ?? index} block={block} />;
           case "faqAccordion":

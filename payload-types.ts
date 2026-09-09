@@ -610,6 +610,7 @@ export interface Page {
         | ImageWithTextBlock
         | ProgrammeGridBlock
         | NutritionGuideGridBlock
+        | NutritionBlock
         | TestimonialGridBlock
         | FaqAccordionBlock
         | CTABannerBlock
@@ -743,6 +744,66 @@ export interface NutritionGuideGridBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'nutritionGuideGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NutritionBlock".
+ */
+export interface NutritionBlock {
+  eyebrow?: string | null;
+  heading?: string | null;
+  /**
+   * Optional word placed on its own line and highlighted (italic) in the heading.
+   */
+  accentWord?: string | null;
+  /**
+   * Short paragraph shown under the heading.
+   */
+  intro?: string | null;
+  /**
+   * Nutrition editorial image (portrait crop).
+   */
+  image?: (number | null) | Media;
+  /**
+   * Accessible description of the nutrition image.
+   */
+  imageAlt?: string | null;
+  targetsLabel?: string | null;
+  targetsMeta?: string | null;
+  targets?:
+    | {
+        label: string;
+        value: string;
+        /**
+         * Progress bar width (0-100).
+         */
+        percent?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  topics?:
+    | {
+        title: string;
+        description?: string | null;
+        icon?: ('knife' | 'bowl' | 'drop' | 'flame' | 'recovery' | 'timer' | 'bread' | 'egg') | null;
+        id?: string | null;
+      }[]
+    | null;
+  sampleLabel?: string | null;
+  sampleTitle?: string | null;
+  sampleIntro?: string | null;
+  sampleMeals?:
+    | {
+        time: string;
+        meal: string;
+        item: string;
+        macro?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'nutrition';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1214,6 +1275,7 @@ export interface PagesSelect<T extends boolean = true> {
         imageWithText?: T | ImageWithTextBlockSelect<T>;
         programmeGrid?: T | ProgrammeGridBlockSelect<T>;
         nutritionGuideGrid?: T | NutritionGuideGridBlockSelect<T>;
+        nutrition?: T | NutritionBlockSelect<T>;
         testimonialGrid?: T | TestimonialGridBlockSelect<T>;
         faqAccordion?: T | FaqAccordionBlockSelect<T>;
         ctaBanner?: T | CTABannerBlockSelect<T>;
@@ -1283,6 +1345,50 @@ export interface NutritionGuideGridBlockSelect<T extends boolean = true> {
   heading?: T;
   limit?: T;
   featuredOnly?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NutritionBlock_select".
+ */
+export interface NutritionBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  accentWord?: T;
+  intro?: T;
+  image?: T;
+  imageAlt?: T;
+  targetsLabel?: T;
+  targetsMeta?: T;
+  targets?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        percent?: T;
+        id?: T;
+      };
+  topics?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        icon?: T;
+        id?: T;
+      };
+  sampleLabel?: T;
+  sampleTitle?: T;
+  sampleIntro?: T;
+  sampleMeals?:
+    | T
+    | {
+        time?: T;
+        meal?: T;
+        item?: T;
+        macro?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

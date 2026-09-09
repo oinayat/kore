@@ -95,7 +95,7 @@ async function seed() {
   });
   const heroImage = await createMediaImage(payload, {
     filename: "hero.jpg",
-    sourcePath: "scripts/seed/assets/hero.jpg",
+    sourcePath: "scripts/seed/assets/athlete-back-squat.jpg",
     alt: "Kore hero image — athletic training under dynamic gym lighting",
   });
   const aboutImage = await createMediaImage(payload, {
@@ -442,6 +442,103 @@ async function seed() {
             type: "internal",
             page: contactPage.id,
           },
+        },
+        {
+          blockType: "nutrition",
+          eyebrow: "Nutrition guidance",
+          heading: "Eat to perform.",
+          accentWord: "No fad diets.",
+          intro:
+            "Training is only half the equation. Every coach builds your nutrition around how you actually live — real food, clear targets, zero guesswork.",
+          image: aboutImage.id,
+          imageAlt:
+            "High-protein meal prep bowls with grilled chicken, quinoa and greens",
+          targetsLabel: "Today's targets",
+          targetsMeta: "Set by coach",
+          targets: [
+            { label: "Energy", value: "2,400 kcal", percent: 62 },
+            { label: "Protein", value: "165g protein", percent: 78 },
+          ],
+          topics: [
+            {
+              title: "Meal prep made simple",
+              description:
+                "Batch-cook templates you can rotate weekly — no boring chicken and rice every day.",
+              icon: "knife",
+            },
+            {
+              title: "Macros without the maths",
+              description:
+                "Clear protein, carb and fat targets your coach adjusts as you progress.",
+              icon: "bowl",
+            },
+            {
+              title: "Hydration & electrolytes",
+              description:
+                "Daily fluid and sodium guidelines to keep energy and cramps in check.",
+              icon: "drop",
+            },
+            {
+              title: "Pre-workout fuel",
+              description:
+                "What to eat 60-90 minutes before training to maximise output.",
+              icon: "flame",
+            },
+            {
+              title: "Recovery nutrition",
+              description:
+                "Post-training protein and carb windows that actually matter.",
+              icon: "recovery",
+            },
+            {
+              title: "Meal timing",
+              description:
+                "Distribute intake across the day so you're never dragging by 3pm.",
+              icon: "timer",
+            },
+            {
+              title: "Balanced indulgence",
+              description:
+                "Built-in flexibility so social weekends don't derail your results.",
+              icon: "bread",
+            },
+            {
+              title: "Smart snacking",
+              description:
+                "High-protein, low-effort snacks to hit targets without cooking more.",
+              icon: "egg",
+            },
+          ],
+          sampleLabel: "A day on Kore",
+          sampleTitle: "Fuel, timed to your training",
+          sampleIntro:
+            "Example day from the 8-Week Fat Loss Kickstart — a coach-built template, adjusted to your macros and schedule.",
+          sampleMeals: [
+            {
+              time: "07:00",
+              meal: "Breakfast",
+              item: "Oats, whey, banana & almond butter",
+              macro: "520 kcal · 38g P",
+            },
+            {
+              time: "13:00",
+              meal: "Lunch",
+              item: "Chicken thigh, jasmine rice & greens",
+              macro: "610 kcal · 45g P",
+            },
+            {
+              time: "16:30",
+              meal: "Pre-workout",
+              item: "Rice cakes, honey & whey isolate",
+              macro: "310 kcal · 28g P",
+            },
+            {
+              time: "20:00",
+              meal: "Dinner",
+              item: "Salmon, sweet potato & broccoli",
+              macro: "640 kcal · 42g P",
+            },
+          ],
         },
         {
           blockType: "faqAccordion",

@@ -4,6 +4,7 @@ import { RichTextBlock } from "./RichText";
 import { ImageWithText } from "./ImageWithText";
 import { ProgrammeGrid } from "./ProgrammeGrid";
 import { NutritionGuideGrid } from "./NutritionGuideGrid";
+import { Nutrition } from "./Nutrition";
 import { TestimonialGrid } from "./TestimonialGrid";
 import { FaqAccordion } from "./FaqAccordion";
 import { CTABanner } from "./CTABanner";
@@ -20,6 +21,7 @@ export const blocks: Block[] = [
   ImageWithText,
   ProgrammeGrid,
   NutritionGuideGrid,
+  Nutrition,
   TestimonialGrid,
   FaqAccordion,
   CTABanner,
