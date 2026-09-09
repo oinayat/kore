@@ -430,7 +430,17 @@ async function seed() {
           heading: "What Our Clients Say",
           featuredOnly: true,
         },
-        { blockType: "faqAccordion", heading: "Frequently Asked Questions" },
+        {
+          blockType: "faqAccordion",
+          eyebrow: "Questions",
+          heading: "Everything you're wondering.",
+          accentWord: "wondering.",
+          link: {
+            label: "Talk to a real human",
+            type: "internal",
+            page: contactPage.id,
+          },
+        },
         {
           blockType: "ctaBanner",
           heading: "Ready to start your journey?",

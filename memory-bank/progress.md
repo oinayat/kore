@@ -32,6 +32,7 @@
 - Workspace skills relocated from `.agents` to `.cline/skills`.
 - `ctaBanner` block renderer refreshed to match the reference Kore CTA brand design (volt chip, decorative mark, eyebrow badge, Reveal animation, ink ArrowButtonLink) while staying admin-driven via the existing `CTABannerBlock` fields.
 - Replaced the reusable `AccentHeading` word-split component with an admin-managed `accentWord` block field (type `text`) on the `hero`, `programmeGrid`, and `ctaBanner` blocks. Renderers highlight `block.accentWord` in `text-primary` within the heading; the old `headingWords`/`headingTail` split and `components/accent-heading.tsx` were removed.
+- Migrated `faqAccordion` block to match the reference Kore FAQ design (single-open accordion with a rotating plus-icon badge). Splits the old flat stock-`Accordion` renderer into a server `faq-accordion.tsx` (fetches FAQs + resolves support link) and a `"use client"` `faq-accordion-client.tsx` (owns the single-open `openIndex` state, the `grid-rows` expand animation, and staggered `Reveal delay={i*60}`). Added `eyebrow`, `accentWord`, and a `link` (shared `fields/link`) to `FaqAccordion` block config so the heading and "Talk to a real human" support CTA are admin-driven; heading accent renders on its own line in italic `text-primary` (deliberate one-off divergence from the inline `accentWord()` helper to match the reference). New migration `20260909_015159` + regenerated types. Build + lint pass.
 
 ## Current Work
 

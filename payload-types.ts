@@ -767,7 +767,30 @@ export interface TestimonialGridBlock {
  * via the `definition` "FaqAccordionBlock".
  */
 export interface FaqAccordionBlock {
+  /**
+   * Small label shown above the heading, e.g. "Questions".
+   */
+  eyebrow?: string | null;
   heading?: string | null;
+  /**
+   * Optional word placed on its own line and highlighted (italic) in the heading.
+   */
+  accentWord?: string | null;
+  link?: {
+    /**
+     * The button or link text.
+     */
+    label?: string | null;
+    type?: ('internal' | 'external') | null;
+    /**
+     * The page to link to (internal links only).
+     */
+    page?: (number | null) | Page;
+    /**
+     * Full external URL, e.g. https://example.com (external links only).
+     */
+    url?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'faqAccordion';
@@ -1248,7 +1271,17 @@ export interface TestimonialGridBlockSelect<T extends boolean = true> {
  * via the `definition` "FaqAccordionBlock_select".
  */
 export interface FaqAccordionBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
+  accentWord?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+      };
   id?: T;
   blockName?: T;
 }
