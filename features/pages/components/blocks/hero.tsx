@@ -42,7 +42,7 @@ export default async function Hero({ block }: HeroProps) {
         />
       </div>
 
-      <div className="container relative mx-auto px-4 py-24 md:py-32 lg:py-36">
+      <div className="container relative mx-auto px-4 py-22">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
           {/* Copy */}
           <div className={cn("lg:col-span-6", media?.url && "lg:text-left")}>
