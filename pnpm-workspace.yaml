@@ -3,6 +3,7 @@ allowBuilds:
   unrs-resolver: true
   esbuild: true
   workerd: true
+  "@sentry/cli": false
 ignoredBuiltDependencies: []
 
 overrides:
