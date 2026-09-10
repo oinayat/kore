@@ -21,6 +21,7 @@
 - Workspace skills relocated to `.cline/skills`.
 - Loading/error/empty state audit: added route-level `loading.tsx` skeletons (site, programmes, programme detail, dashboard), a shared `(app)/error.tsx` boundary, and a global branded `not-found.tsx`; existing empty/error states in forms, programme content, and the marketing blocks were confirmed/kept.
 - AGENTS.md extended with a Sentry agent-rules block following the existing block pattern.
+- Sentry integrated: `@sentry/nextjs` via wizard; client/server/edge init files, `instrumentation.ts` (`onRequestError`), `global-error.tsx`, and `(app)/error.tsx` capture; all gated on `SENTRY_ENABLED`/DSN so local dev & CI send nothing.
 
 ## Current Work
 
@@ -30,7 +31,6 @@
 ## Remaining — Phase 4B
 
 - Responsive and accessibility polish.
-- Integrate Sentry.
 - Update and verify README (still the default `create-next-app` template).
 
 ## Future
@@ -39,5 +39,4 @@
 
 ## Known Issues
 
-- Sentry is not integrated.
 - No custom admin dashboard welcome view (intentional).

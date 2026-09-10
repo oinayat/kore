@@ -1,5 +1,8 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
+import { useEffect } from "react";
+
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 
@@ -10,6 +13,9 @@ import { ButtonLink } from "@/components/ui/button-link";
  * CMS/DB fetch failure) and shows a clear message with a recovery action
  * instead of the raw Next.js error screen. `reset` re-renders the route
  * segment; a link back home provides a fallback path.
+ *
+ * The error is also forwarded to Sentry for monitoring. This does not change
+ * the recovery UI — it only records the exception.
  */
 export default function ErrorBoundary({
   error,
@@ -18,6 +24,10 @@ export default function ErrorBoundary({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
+
   return (
     <div className="container mx-auto flex max-w-xl flex-col items-center px-4 py-24 text-center">
       <p className="eyebrow">Something went wrong</p>
