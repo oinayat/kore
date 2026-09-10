@@ -4,11 +4,10 @@
 
 **Phase 4B — Infrastructure & Polish.**
 
-Homepage marketing sections (hero + programme section) and supporting reusable UI primitives have been implemented. The remaining Phase 4B work is loading/error/empty states, responsive/accessibility polish, Sentry integration, and README replacement.
+Homepage marketing sections (hero + programme section) and supporting reusable UI primitives have been implemented. The loading/error/empty state audit is complete (route-level skeletons, shared error boundary, branded 404 added). Remaining Phase 4B work is responsive/accessibility polish, Sentry integration, and README replacement.
 
 ## Next Steps
 
-- Add remaining loading, error, and empty states.
 - Integrate Sentry.
 - Complete responsive/accessibility polish and replace the default README with project documentation.
 

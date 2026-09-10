@@ -57,8 +57,14 @@
   }
 
   ::selection {
-    background-color: oklch(85.7% 0.2337 128.16 / 25%);
-    color: oklch(95.8% 0.006 109.7);
+    background-color: oklch(70% 0.18 128.16 / 35%);
+    color: var(--foreground);
+  }
+
+  .dark ::selection,
+  [data-theme="dark"] ::selection {
+    background-color: oklch(45% 0.14 128.16 / 70%);
+    color: var(--paper);
   }
 }
 

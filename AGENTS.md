@@ -71,3 +71,11 @@ Mux APIs and integration patterns may differ from your training data. Before wri
 This project uses Tailwind CSS v4. APIs, utility syntax, configuration, and conventions differ from v3. Before writing Tailwind classes or config, query the official Tailwind documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
 
 <!-- END:tailwind-agent-rules -->
+
+<!-- BEGIN:sentry-agent-rules -->
+
+# This is NOT the Sentry you know
+
+Sentry APIs and integration patterns may differ from your training data. Before writing Sentry code, query the official Sentry documentation using the `grounded-docs` MCP server. Use the docs as the source of truth.
+
+<!-- END:sentry-agent-rules -->

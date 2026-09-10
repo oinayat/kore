@@ -19,6 +19,8 @@
 - Homepage marketing sections built as CMS blocks, admin-driven, matching reference Kore designs: hero (animated stat + trust row), programme grid (category filter), CTA banner, FAQ accordion, testimonial grid, nutrition editorial.
 - Shared `Eyebrow`/`SectionHeading` components extracted from repeated block patterns; `accentWord` block field replaces the old `AccentHeading` component across all section headings.
 - Workspace skills relocated to `.cline/skills`.
+- Loading/error/empty state audit: added route-level `loading.tsx` skeletons (site, programmes, programme detail, dashboard), a shared `(app)/error.tsx` boundary, and a global branded `not-found.tsx`; existing empty/error states in forms, programme content, and the marketing blocks were confirmed/kept.
+- AGENTS.md extended with a Sentry agent-rules block following the existing block pattern.
 
 ## Current Work
 
@@ -27,7 +29,6 @@
 
 ## Remaining — Phase 4B
 
-- Add remaining loading, error, and empty states.
 - Responsive and accessibility polish.
 - Integrate Sentry.
 - Update and verify README (still the default `create-next-app` template).
