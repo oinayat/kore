@@ -1,4 +1,8 @@
-import { ArrowUpRightIcon, ClockIcon, FlameIcon } from "@phosphor-icons/react";
+import {
+  ArrowUpRightIcon,
+  ClockIcon,
+  FlameIcon,
+} from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
 import { Card } from "@/components/ui/card";

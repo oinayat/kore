@@ -44,6 +44,14 @@
 - Mux webhooks are the source of truth for video processing state.
 - Webhook handlers must be idempotent.
 
+## Progress Tracking
+
+- The `programme-progress` collection stores one record per customer + programme: an ordered jsonb array of completed workout day IDs.
+- "Current" is never stored — it derives from the first incomplete workout in programme sequence, so content reordering cannot desync state.
+- Access uses `isSelf`: customers read/update only their own record; staff see all; `create` is staff-only.
+- Customer writes go exclusively through the `completeWorkoutAction` Server Action, which re-verifies authentication and purchase entitlement server-side before mutating.
+- Completed IDs are normalized against the live programme structure before use — stale IDs from removed workouts cannot inflate progress.
+
 ## Components
 
 - `ui/` → reusable primitives.

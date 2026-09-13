@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     programmes: Programme;
+    'programme-progress': ProgrammeProgress;
     exercises: Exercise;
     purchases: Purchase;
     testimonials: Testimonial;
@@ -87,6 +88,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     programmes: ProgrammesSelect<false> | ProgrammesSelect<true>;
+    'programme-progress': ProgrammeProgressSelect<false> | ProgrammeProgressSelect<true>;
     exercises: ExercisesSelect<false> | ExercisesSelect<true>;
     purchases: PurchasesSelect<false> | PurchasesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
@@ -423,6 +425,37 @@ export interface Exercise {
    * Optional image showing exercise starting position or form.
    */
   image?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Per-customer completion state for purchased programmes. One record per customer + programme; completed workout day IDs are stored and 'current' is derived as the first incomplete workout.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programme-progress".
+ */
+export interface ProgrammeProgress {
+  id: number;
+  /**
+   * The customer this progress record belongs to.
+   */
+  user: number | User;
+  /**
+   * The purchased programme this progress refers to.
+   */
+  programme: number | Programme;
+  /**
+   * Workout day IDs the customer has completed, in completion order. 'Current' is derived as the first incomplete workout in sequence.
+   */
+  completedWorkoutIds?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1057,6 +1090,10 @@ export interface PayloadLockedDocument {
         value: number | Programme;
       } | null)
     | ({
+        relationTo: 'programme-progress';
+        value: number | ProgrammeProgress;
+      } | null)
+    | ({
         relationTo: 'exercises';
         value: number | Exercise;
       } | null)
@@ -1256,6 +1293,17 @@ export interface ProgrammesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programme-progress_select".
+ */
+export interface ProgrammeProgressSelect<T extends boolean = true> {
+  user?: T;
+  programme?: T;
+  completedWorkoutIds?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

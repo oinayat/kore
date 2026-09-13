@@ -2,7 +2,8 @@
 
 ## Current Focus
 
-Phase 4B (Infrastructure & Polish) is functionally complete — loading/error/empty states, Sentry integration, and the README replacement are all done. Active work has moved to migrating additional homepage CMS blocks from the reference app and closing out remaining polish.
+Phase 4B is complete. The member program experience
+is built end-to-end on the new `programme-progress` collection — see progress.md. Active work returns to the Outcomes/Marquee block migration and final polish.
 
 ## Next Steps
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 
 import { KoreWordmark } from "@/components/brand/marks";

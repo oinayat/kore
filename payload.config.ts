@@ -13,6 +13,7 @@ import { Faqs } from "./cms/collections/Faqs";
 import { Media } from "./cms/collections/Media";
 import { NutritionGuides } from "./cms/collections/NutritionGuides";
 import { Pages } from "./cms/collections/Pages";
+import { ProgrammeProgress } from "./cms/collections/ProgrammeProgress";
 import { Programmes } from "./cms/collections/Programmes";
 import { Purchases } from "./cms/collections/Purchases";
 import { Testimonials } from "./cms/collections/Testimonials";
@@ -63,6 +64,7 @@ export default buildConfig({
     Users,
     Media,
     Programmes,
+    ProgrammeProgress,
     Exercises,
     Purchases,
     Testimonials,

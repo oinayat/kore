@@ -1,0 +1,116 @@
+"use server";
+
+import { getPayload } from "payload";
+
+import config from "@payload-config";
+import { hasProgrammeAccess } from "@/features/billing/access";
+import { getCurrentUser } from "@/lib/auth/session";
+
+import type { ProgrammeProgressStats, WorkoutDayRef } from "./types";
+import {
+  computeProgressStats,
+  getWorkoutDays,
+  markWorkoutComplete,
+} from "./lib/progress";
+
+export type CompleteWorkoutState = {
+  completedWorkoutIds: string[];
+  stats: ProgrammeProgressStats;
+  error: string | null;
+};
+
+const initialState: CompleteWorkoutState = {
+  completedWorkoutIds: [],
+  stats: {
+    totalWorkouts: 0,
+    completedWorkouts: 0,
+    percent: 0,
+    complete: false,
+  },
+  error: null,
+};
+
+/**
+ * Marks a workout day as complete for the authenticated customer, persisting
+ * the result to the `programme-progress` collection.
+ *
+ * This is the only write path for customer progress: it verifies the caller is
+ * an authenticated customer with a completed purchase for the programme, and
+ * that the day is a real workout day within it. It never trusts
+ * client-supplied ownership or entitlement state.
+ *
+ * Action-state contract for `useActionState`:
+ *   prevState — the previous result (ignored; completion is idempotent)
+ *   formData  — must contain `programmeId` and `dayId`
+ */
+export async function completeWorkoutAction(
+  _prevState: CompleteWorkoutState,
+  formData: FormData,
+): Promise<CompleteWorkoutState> {
+  const rawProgrammeId = Number(formData.get("programmeId"));
+  const rawDayId = formData.get("dayId");
+
+  if (
+    !Number.isInteger(rawProgrammeId) ||
+    rawProgrammeId <= 0 ||
+    typeof rawDayId !== "string" ||
+    rawDayId.length === 0
+  ) {
+    return { ...initialState, error: "Missing workout details." };
+  }
+
+  const programmeId = rawProgrammeId;
+  const dayId = rawDayId;
+
+  const user = await getCurrentUser();
+  if (!user) {
+    return { ...initialState, error: "You must be signed in." };
+  }
+
+  const entitled = await hasProgrammeAccess(user.id, programmeId);
+  if (!entitled) {
+    return {
+      ...initialState,
+      error: "You don't have access to this programme.",
+    };
+  }
+
+  const payload = await getPayload({ config });
+
+  // Re-read the programme so the day is validated against the live structure
+  // (never trust a stale client dayId).
+  const { docs } = await payload.find({
+    collection: "programmes",
+    limit: 1,
+    draft: false,
+    depth: 1,
+    where: {
+      id: { equals: programmeId },
+    },
+  });
+  const programme = docs[0];
+
+  if (!programme) {
+    return { ...initialState, error: "Programme not found." };
+  }
+
+  const workoutDays = getWorkoutDays(programme);
+  if (!workoutDays.some((day: WorkoutDayRef) => day.dayId === dayId)) {
+    return { ...initialState, error: "Workout not found." };
+  }
+
+  const completedWorkoutIds = await markWorkoutComplete(
+    payload,
+    user.id,
+    programmeId,
+    dayId,
+  );
+
+  const stats = computeProgressStats(workoutDays, completedWorkoutIds);
+
+  return {
+    completedWorkoutIds,
+    stats,
+    error: null,
+  };
+}

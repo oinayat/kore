@@ -22,6 +22,8 @@
 - Loading/error/empty state audit: route-level `loading.tsx` skeletons, a shared `(app)/error.tsx` boundary, and a global branded `not-found.tsx`.
 - Sentry integrated (client/server/edge, `instrumentation.ts`, error boundaries), gated on `SENTRY_ENABLED`/DSN so local dev and CI send nothing.
 - README replaced with a concise project front door linking to `memory-bank/` for detail.
+- Progress tracking: new `programme-progress` collection (isSelf access, one record per customer + programme, derived current state) with a single server-action write path re-verifying entitlement; types + migration generated (CI applies).
+- Member program experience: Udemy-style overview + workout learning pages (Mux video, exercises with sets/reps/rest, mark complete, prev/next nav), desktop curriculum sidebar, mobile contents drawer, resume/continue CTA, per-programme progress on dashboard My Programmes cards.
 
 ## In Progress
 

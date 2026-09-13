@@ -38,6 +38,8 @@ pnpm generate:types
 pnpm migrate:create
 ```
 
+Migrations are applied by CI only (`payload migrate` in GitHub Actions); local dev uses the postgres adapter's default push mode — never run `pnpm migrate` locally.
+
 ## Technical Constraints
 
 - Next.js 16: consult `node_modules/next/dist/docs/` before implementing Next.js features.
