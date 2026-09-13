@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kore
 
-## Getting Started
+A single fitness coach's platform: sell programmes (Stripe), deliver purchase-gated video (Mux), and manage all site content from a self-serve Payload admin — no developer required.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · React 19 · Payload CMS 3.86 + PostgreSQL (Neon) · Tailwind CSS v4 + shadcn/ui · Stripe 22 · Mux · Resend · S3-compatible storage (Supabase dev / R2 prod) · Sentry · Vitest. **Package manager: `pnpm` only.**
+
+## Layout
+
+| Path              | What it holds                                                    |
+| ----------------- | ---------------------------------------------------------------- |
+| `app/(app)/`      | Public pages, dashboard, loading/error/not-found states          |
+| `app/api/`        | Thin handlers: Stripe + Mux webhooks, playback tokens, uploads   |
+| `app/(payload)/`  | Payload admin + REST/GraphQL API mount                           |
+| `cms/`            | Payload config: `collections/`, `globals/`, `blocks/`, `access/` |
+| `features/`       | Domain logic: billing, video, pages, programmes, enquiries       |
+| `components/`     | Shared components; `components/ui/` = primitives                 |
+| `lib/`            | `auth/`, `mux/`, `stripe/` (server-only SDK singletons)          |
+| `scripts/seed.ts` | Seed entrypoint; data in `scripts/seed/data/`                    |
+| `migrations/`     | Generated Payload migrations — never hand-edit                   |
+| `memory-bank/`    | Living project documentation                                     |
+
+Conventions: block config in `cms/blocks/` with renderers in `features/pages/components/blocks/`; business logic in `features/` and Server Actions, never in CMS config or components; public reads go through the shared `publicRead` access helper. Full file-placement rules: `.clinerules/00-architecture.md`.
+
+## Quick start
+
+Requires Node <!-- TODO: verify against package.json "engines" / .nvmrc -->, pnpm, and a PostgreSQL database.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # then fill in the values below
+pnpm seed                    # populate demo content + accounts (skips in production)
+pnpm dev                     # http://localhost:3000 — admin at /admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Demo login** (password `Password123!` for every seed account):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Role     | Email             |
+| -------- | ----------------- |
+| Admin    | `admin@kore.demo` |
+| Coach    | `coach@kore.demo` |
+| Customer | `sam@kore.demo`   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`sam@kore.demo` already owns a purchased programme, so the member dashboard has content to view without a real checkout.
 
-## Learn More
+### Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+| Group   | Keys                                                                                                       |
+| ------- | ---------------------------------------------------------------------------------------------------------- |
+| Payload | `PAYLOAD_SECRET`, `DATABASE_URL`                                                                           |
+| Stripe  | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`                         |
+| Media   | `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT`, `S3_REGION`, `S3_FORCE_PATH_STYLE` |
+| Email   | `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`                                                                     |
+| Mux     | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`  |
+| Sentry  | `SENTRY_AUTH_TOKEN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENABLED`                                            |
+| Site    | `NEXT_PUBLIC_SITE_URL`                                                                                     |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dev                # dev server
+pnpm build / start      # production build / serve
+pnpm lint / lint:fix
+pnpm test                    # Vitest single run (watch: pnpm test:watch)
+pnpm exec tsc --noEmit  # type check (same command CI runs)
+pnpm seed               # seed demo content (reads .env.local)
+```
 
-## Deploy on Vercel
+After any Payload schema change — never hand-edit `payload-types.ts`, `migrations/**`, or `app/(payload)/admin/importMap.js`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm generate:types
+pnpm migrate:create
+pnpm migrate
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Integrations
+
+Webhook handlers are idempotent; entitlements and processing state are decided server-side only.
+
+| Route                      | Purpose                                                   |
+| -------------------------- | --------------------------------------------------------- |
+| `POST /api/stripe/webhook` | Stripe events → purchase records and entitlements         |
+| `POST /api/mux/webhook`    | Mux asset state machine (safe upload + replace flow)      |
+| `GET /api/mux/playback`    | Signed playback token after server-side entitlement check |
+| `POST /api/mux/upload`     | Mux direct uploads (staff only; admin video field)        |
+
+Forward webhooks locally with the Stripe/Mux CLIs. Purchase confirmation email (Resend) and Sentry are inert without real credentials — keep `SENTRY_ENABLED=false` in dev and CI.
+
+## CI & testing
+
+GitHub Actions runs lint, type-check, tests, and a production build (PostgreSQL 16). CI env mirrors `.env.example` in `.github/workflows/ci.yml`. Tests are co-located `*.test.ts` files run by Vitest in Node.
+
+## Documentation
+
+Living project docs live in [`memory-bank/`](./memory-bank): project brief, product context, system patterns, tech context, active context, and progress.

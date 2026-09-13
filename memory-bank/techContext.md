@@ -12,6 +12,7 @@
 - Stripe 22
 - Mux
 - Resend
+- Sentry (`@sentry/nextjs`, opt-in via `SENTRY_ENABLED`)
 - S3-compatible storage: Supabase (dev), Cloudflare R2 (prod)
 - Vitest 4 (Node)
 
@@ -23,6 +24,8 @@
 - `pnpm lint`
 - `pnpm lint:fix`
 - `pnpm test`
+- `pnpm test:watch`
+- `pnpm exec tsc --noEmit`
 - `pnpm generate:types`
 - `pnpm migrate:create`
 - `pnpm migrate`

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A fitness coaching platform enabling professionals to build and manage online businesses independently—presenting services, selling programmes, delivering content, and managing customers without developer intervention.
+A single fitness coach's platform for building and managing an online business independently—presenting their services, selling their programmes, delivering content, and managing customers without developer intervention.
 
 ## The Problem Solved
 
