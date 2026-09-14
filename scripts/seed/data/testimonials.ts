@@ -12,7 +12,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Strength Builder graduate",
     content:
       "I never thought I'd enjoy strength training this much. Hit a 20kg squat PR by week 10.",
-    color: "#be185d",
+    color: "var(--color-volt)",
     featured: true,
   },
   {
@@ -20,7 +20,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Fat Loss Kickstart graduate",
     content:
       "Lost 8kg in 8 weeks and actually kept it off. The coaching support made all the difference.",
-    color: "#1e40af",
+    color: "var(--color-accent)",
     featured: true,
   },
   {
@@ -28,7 +28,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Mobility Foundations graduate",
     content:
       "This programme gave me the confidence to move again without fear after an old injury.",
-    color: "#15803d",
+    color: "var(--color-volt-dim)",
     featured: true,
   },
   {
@@ -36,7 +36,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Strength Builder graduate",
     content:
       "Best investment I've made in my own health. Clear instructions and genuinely motivating.",
-    color: "#6d28d9",
+    color: "var(--color-primary)",
     featured: false,
   },
   {
@@ -44,7 +44,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Beginner Basics graduate",
     content:
       "As a complete beginner I was nervous, but every session was clearly explained.",
-    color: "#c2410c",
+    color: "var(--color-secondary)",
     featured: false,
   },
   {
@@ -52,7 +52,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Powerlifting Prep client",
     content:
       "Hit two new competition PRs after following the peaking phase exactly as programmed.",
-    color: "#0f766e",
+    color: "var(--color-volt-bright)",
     featured: true,
   },
   {
@@ -60,7 +60,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Postnatal Return client",
     content:
       "Finally a programme that respected where my body was at. Gentle, effective, and encouraging.",
-    color: "#a16207",
+    color: "var(--color-muted)",
     featured: false,
   },
   {
@@ -68,7 +68,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Busy Professional client",
     content:
       "20 minutes was all I had most days and it was genuinely enough to see real progress.",
-    color: "#4338ca",
+    color: "var(--color-card)",
     featured: false,
   },
 ];

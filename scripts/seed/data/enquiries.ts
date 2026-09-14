@@ -38,7 +38,7 @@ export const enquiriesData: EnquirySeed[] = [
     email: "ryan.ahmed@example.com",
     message:
       "Curious about the Powerlifting Prep programme timeline before a meet in 10 weeks.",
-    programmeKey: "powerlifting-prep",
+    programmeKey: "advanced-powerlifting-prep",
     status: "new",
   },
   {

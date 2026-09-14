@@ -31,6 +31,8 @@
 - `pnpm migrate`
 - `pnpm seed`
 
+`pnpm seed` is dev-only (refuses `NODE_ENV=production`), fully resets demo content, and uploads two seed MP4s to Mux — it blocks synchronously until both assets are encoded before finishing.
+
 After Payload schema changes:
 
 ```

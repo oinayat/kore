@@ -26,9 +26,12 @@ import { exercisesData } from "./seed/data/exercises";
 import { faqsData } from "./seed/data/faqs";
 import { nutritionGuidesData } from "./seed/data/nutrition-guides";
 import { programmesData } from "./seed/data/programmes";
+import { progressData } from "./seed/data/progress";
+import { purchasesData } from "./seed/data/purchases";
 import { testimonialsData } from "./seed/data/testimonials";
 import { SEED_PASSWORD, usersData } from "./seed/data/users";
 import { createMediaImage } from "./seed/lib/media";
+import { uploadSeedVideo } from "./seed/lib/mux-video";
 import { richText } from "./seed/lib/rich-text";
 
 if (process.env.NODE_ENV === "production") {
@@ -57,6 +60,7 @@ async function resetAll(payload: Payload) {
 
   const collections = [
     "purchases",
+    "programme-progress",
     "enquiries",
     "pages",
     "programmes",
@@ -124,9 +128,6 @@ async function seed() {
     });
     userMap.set(u.email, created.id);
   }
-  const primaryCustomerId = userMap.get(
-    usersData.find((u) => u.role === "customer")!.email,
-  )!;
 
   // --- Exercises ---------------------------------------------------------
   console.log(`Creating ${exercisesData.length} exercises...`);
@@ -146,6 +147,7 @@ async function seed() {
   // --- Programmes (with nested phases/days/workout/exercises) ------------
   console.log(`Creating ${programmesData.length} programmes...`);
   const programmeMap = new Map<string, { id: number; price: number }>();
+  const createdProgrammeIds: number[] = [];
   for (const p of programmesData) {
     const cover = await createMediaImage(payload, {
       filename: `${p.slug}.jpg`,
@@ -190,7 +192,79 @@ async function seed() {
       },
     });
     programmeMap.set(p.key, { id: created.id, price: p.price });
+    createdProgrammeIds.push(created.id);
   }
+
+  // --- Workout videos (Mux) ----------------------------------------------
+  // Upload the two seed videos once, then attach them to every workout day in
+  // the programmes (alternating so consecutive days show different footage).
+  // Synchronous by design: the seed blocks until both assets are playable, so
+  // the demo data is immediately production-realistic (status: "ready").
+  console.log("Uploading seed workout videos to Mux (blocking until ready)...");
+  const videoFiles = [
+    "scripts/seed/assets/367684_small.mp4",
+    "scripts/seed/assets/no-copyright-hd_1920_1080_60fps.mp4",
+  ];
+  const seedVideos: { assetId: string; playbackId: string }[] = [];
+  for (const [i, file] of videoFiles.entries()) {
+    console.log(
+      `SEED: [video] uploading video ${i + 1}/${videoFiles.length}...`,
+    );
+    seedVideos.push(await uploadSeedVideo(file, `seed video ${i + 1}`));
+  }
+
+  console.log(
+    `Attaching workout videos to all programmes (${seedVideos.length} assets, alternating)...`,
+  );
+  // Workout day IDs per programme (in sequence) — reused to seed realistic
+  // programme-progress records below.
+  const workoutDayIdsByProgramme = new Map<number, string[]>();
+  let workoutVideoCursor = 0;
+  for (const programmeId of createdProgrammeIds) {
+    const programme = await payload.findByID({
+      collection: "programmes",
+      id: programmeId,
+      depth: 0,
+    });
+
+    workoutDayIdsByProgramme.set(
+      programmeId,
+      (programme.phases ?? [])
+        .flatMap((phase) => (phase.days ?? []).filter((day) => day.workout))
+        .map((day) => String(day.id)),
+    );
+
+    const phases = (programme.phases ?? []).map((phase) => ({
+      ...phase,
+      days: (phase.days ?? []).map((day) => {
+        if (!day.workout) return day;
+        const index = workoutVideoCursor % seedVideos.length;
+        workoutVideoCursor += 1;
+        const video = seedVideos[index];
+        return {
+          ...day,
+          workout: {
+            ...day.workout,
+            video: {
+              uploadId: null,
+              assetId: video.assetId,
+              playbackId: video.playbackId,
+              status: "ready" as const,
+              attemptId: null,
+              oldAssetId: null,
+            },
+          },
+        };
+      }),
+    }));
+
+    await payload.update({
+      collection: "programmes",
+      id: programmeId,
+      data: { phases },
+    });
+  }
+  console.log("Workout videos attached (status: ready).");
 
   // --- Testimonials --------------------------------------------------
   console.log(`Creating ${testimonialsData.length} testimonials...`);
@@ -727,19 +801,69 @@ async function seed() {
     },
   });
 
-  // --- Demo purchase (seed-only direct insert) -------------------------
-  console.log("Creating demo purchase...");
-  const strength = programmeMap.get("strength-builder")!;
-  await payload.create({
-    collection: "purchases",
-    data: {
-      user: primaryCustomerId,
-      programme: strength.id,
-      stripePaymentId: "seed_demo_payment_intent",
-      amount: strength.price,
-      status: "completed",
-    },
-  });
+  // --- Purchases (seed-only direct inserts) -----------------------------
+  // Runtime purchases are created exclusively by the Stripe webhook. These
+  // direct inserts are the explicitly-flagged seed-only exception so demo
+  // customers have entitlements (and a realistic order history) without
+  // running real checkouts. Amount is taken from the programme price so the
+  // two can never drift apart.
+  console.log(`Creating ${purchasesData.length} purchases...`);
+  for (const purchase of purchasesData) {
+    const programme = programmeMap.get(purchase.programmeKey);
+    const userId = userMap.get(purchase.email);
+    if (!programme || !userId) {
+      throw new Error(
+        `Purchase seed references unknown user/programme: ${purchase.email} → ${purchase.programmeKey}`,
+      );
+    }
+    await payload.create({
+      collection: "purchases",
+      data: {
+        user: userId,
+        programme: programme.id,
+        stripePaymentId: purchase.stripePaymentId,
+        amount: programme.price,
+        status: purchase.status,
+      },
+    });
+  }
+
+  // --- Programme progress (seed-only direct inserts) --------------------
+  // Progress rows are runtime-written exclusively through the
+  // completeWorkoutAction server action. This seed-only exception gives demo
+  // customers realistic mid-programme states using the real, freshly created
+  // workout day IDs — so the derived "current workout" logic behaves exactly
+  // as it would for a live member.
+  console.log(`Creating ${progressData.length} programme progress records...`);
+  for (const entry of progressData) {
+    const programme = programmeMap.get(entry.programmeKey);
+    const userId = userMap.get(entry.email);
+    const dayIds = programme
+      ? workoutDayIdsByProgramme.get(programme.id)
+      : undefined;
+    if (!programme || !userId || !dayIds || dayIds.length === 0) {
+      throw new Error(
+        `Progress seed references unknown user/programme, or the programme has no workout days: ${entry.email} → ${entry.programmeKey}`,
+      );
+    }
+    const count =
+      entry.completed === "all"
+        ? dayIds.length
+        : Math.min(entry.completed, dayIds.length);
+    const completedWorkoutIds = dayIds.slice(0, count);
+
+    await payload.create({
+      collection: "programme-progress",
+      data: {
+        user: userId,
+        programme: programme.id,
+        completedWorkoutIds,
+      },
+    });
+    console.log(
+      `  ${entry.email} → ${entry.programmeKey}: ${completedWorkoutIds.length}/${dayIds.length} workouts complete`,
+    );
+  }
 
   console.log("\nSeed complete.\n");
   console.log(`Password for all demo accounts: ${SEED_PASSWORD}\n`);

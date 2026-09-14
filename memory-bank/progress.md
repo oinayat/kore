@@ -14,7 +14,7 @@
 - KORE branding: theme-aware brand marks across site and admin.
 - Video: Mux upload, webhook, signed playback, entitlements, admin preview, and replace flow — live-verified end-to-end against real assets. (Purchase-gated hosted video only — see Backlog for the coach's own public YouTube video.)
 - Infra: canonical CMS routing, dev/prod database separation, CI and env config synchronized.
-- Seed data: uses real gym/coaching images; programme data aligned to current schema (Mux video group, explicit exercise prescriptions).
+- Seed data: realistic periodised programmes (2-3 phases each, day-level coaching notes), 28-movement exercise library, 10 FAQs, multi-customer purchases (incl. one refunded), programme-progress states from real day IDs; seed uploads two MP4s to Mux and attaches them ready to every workout day.
 - Server Actions configured with allowed origins and body size limit.
 - Homepage marketing sections built as CMS blocks, admin-driven, matching reference Kore designs: hero (animated stat + trust row), programme grid (category filter), CTA banner, FAQ accordion, testimonial grid, nutrition editorial.
 - Shared `Eyebrow`/`SectionHeading` components extracted from repeated block patterns; `accentWord` block field replaces the old `AccentHeading` component across all section headings.
