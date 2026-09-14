@@ -31,7 +31,7 @@ import { purchasesData } from "./seed/data/purchases";
 import { testimonialsData } from "./seed/data/testimonials";
 import { SEED_PASSWORD, usersData } from "./seed/data/users";
 import { createMediaImage } from "./seed/lib/media";
-import { uploadSeedVideo } from "./seed/lib/mux-video";
+import { ensureSeedVideos } from "./seed/lib/mux-video";
 import { richText } from "./seed/lib/rich-text";
 
 if (process.env.NODE_ENV === "production") {
@@ -196,25 +196,19 @@ async function seed() {
   }
 
   // --- Workout videos (Mux) ----------------------------------------------
-  // Upload the two seed videos once, then attach them to every workout day in
-  // the programmes (alternating so consecutive days show different footage).
-  // Synchronous by design: the seed blocks until both assets are playable, so
-  // the demo data is immediately production-realistic (status: "ready").
-  console.log("Uploading seed workout videos to Mux (blocking until ready)...");
-  const videoFiles = [
-    "scripts/seed/assets/367684_small.mp4",
-    "scripts/seed/assets/no-copyright-hd_1920_1080_60fps.mp4",
-  ];
-  const seedVideos: { assetId: string; playbackId: string }[] = [];
-  for (const [i, file] of videoFiles.entries()) {
-    console.log(
-      `SEED: [video] uploading video ${i + 1}/${videoFiles.length}...`,
+  // Attach seed videos BY REFERENCE: `pnpm seed` never uploads to Mux, so
+  // repeated runs cannot create orphaned assets. Ids come from
+  // scripts/seed/data/videos.ts (provisioned once via `pnpm seed:videos`, or
+  // pasted manually from the Mux dashboard).
+  const seedVideos = await ensureSeedVideos({ allowUpload: false });
+  if (seedVideos.length === 0) {
+    console.warn(
+      "WARN: no Mux seed videos resolved — workout days will be created with status 'none'.",
     );
-    seedVideos.push(await uploadSeedVideo(file, `seed video ${i + 1}`));
   }
 
   console.log(
-    `Attaching workout videos to all programmes (${seedVideos.length} assets, alternating)...`,
+    `Attaching ${seedVideos.length} workout video(s) to all programmes (alternating)...`,
   );
   // Workout day IDs per programme (in sequence) — reused to seed realistic
   // programme-progress records below.
@@ -238,17 +232,25 @@ async function seed() {
       ...phase,
       days: (phase.days ?? []).map((day) => {
         if (!day.workout) return day;
-        const index = workoutVideoCursor % seedVideos.length;
+        if (seedVideos.length === 0) {
+          return {
+            ...day,
+            workout: {
+              ...day.workout,
+              video: { status: "none" as const },
+            },
+          };
+        }
+        const video = seedVideos[workoutVideoCursor % seedVideos.length]!;
         workoutVideoCursor += 1;
-        const video = seedVideos[index];
         return {
           ...day,
           workout: {
             ...day.workout,
             video: {
               uploadId: null,
-              assetId: video.assetId,
-              playbackId: video.playbackId,
+              assetId: video.assetId!,
+              playbackId: video.playbackId!,
               status: "ready" as const,
               attemptId: null,
               oldAssetId: null,
@@ -264,7 +266,11 @@ async function seed() {
       data: { phases },
     });
   }
-  console.log("Workout videos attached (status: ready).");
+  console.log(
+    seedVideos.length === 0
+      ? "Workout days created without videos."
+      : "Workout videos attached (status: ready).",
+  );
 
   // --- Testimonials --------------------------------------------------
   console.log(`Creating ${testimonialsData.length} testimonials...`);

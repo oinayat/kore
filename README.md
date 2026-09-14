@@ -6,18 +6,18 @@ A single fitness coach's platform: sell programmes (Stripe), deliver purchase-ga
 
 ## Layout
 
-| Path              | What it holds                                                    |
-| ----------------- | ---------------------------------------------------------------- |
-| `app/(app)/`      | Public pages, dashboard, loading/error/not-found states          |
-| `app/api/`        | Thin handlers: Stripe + Mux webhooks, playback tokens, uploads   |
-| `app/(payload)/`  | Payload admin + REST/GraphQL API mount                           |
-| `cms/`            | Payload config: `collections/`, `globals/`, `blocks/`, `access/` |
-| `features/`       | Domain logic: billing, video, pages, programmes, enquiries       |
-| `components/`     | Shared components; `components/ui/` = primitives                 |
-| `lib/`            | `auth/`, `mux/`, `stripe/` (server-only SDK singletons)          |
-| `scripts/seed.ts` | Seed entrypoint; data in `scripts/seed/data/`                    |
-| `migrations/`     | Generated Payload migrations — never hand-edit                   |
-| `memory-bank/`    | Living project documentation                                     |
+| Path             | What it holds                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| `app/(app)/`     | Public pages, dashboard, loading/error/not-found states                                    |
+| `app/api/`       | Thin handlers: Stripe + Mux webhooks, playback tokens, uploads                             |
+| `app/(payload)/` | Payload admin + REST/GraphQL API mount                                                     |
+| `cms/`           | Payload config: `collections/`, `globals/`, `blocks/`, `access/`                           |
+| `features/`      | Domain logic: billing, video, pages, programmes, enquiries                                 |
+| `components/`    | Shared components; `components/ui/` = primitives                                           |
+| `lib/`           | `auth/`, `mux/`, `stripe/` (server-only SDK singletons)                                    |
+| `scripts/`       | Seed entrypoint + one-off video provisioning (`seed:videos`); data in `scripts/seed/data/` |
+| `migrations/`    | Generated Payload migrations — never hand-edit                                             |
+| `memory-bank/`   | Living project documentation                                                               |
 
 Conventions: block config in `cms/blocks/` with renderers in `features/pages/components/blocks/`; business logic in `features/` and Server Actions, never in CMS config or components; public reads go through the shared `publicRead` access helper. Full file-placement rules: `.clinerules/00-architecture.md`.
 
@@ -28,7 +28,8 @@ Requires Node <!-- TODO: verify against package.json "engines" / .nvmrc -->, pnp
 ```bash
 pnpm install
 cp .env.example .env.local   # then fill in the values below
-pnpm seed                    # populate demo content + accounts (skips in production)
+pnpm seed:videos             # one-off: provision demo workout videos in Mux (idempotent)
+pnpm seed                    # populate demo content + accounts (never uploads to Mux)
 pnpm dev                     # http://localhost:3000 — admin at /admin
 ```
 
@@ -40,7 +41,7 @@ pnpm dev                     # http://localhost:3000 — admin at /admin
 | Coach    | `coach@kore.demo` |
 | Customer | `sam@kore.demo`   |
 
-`sam@kore.demo` already owns a purchased programme, so the member dashboard has content to view without a real checkout.
+Demo customers already own purchased programmes — `sam@kore.demo` is mid-programme with tracked progress, so the member dashboard has real content without a live checkout.
 
 ### Environment variables
 
@@ -62,7 +63,8 @@ pnpm build / start      # production build / serve
 pnpm lint / lint:fix
 pnpm test                    # Vitest single run (watch: pnpm test:watch)
 pnpm exec tsc --noEmit  # type check (same command CI runs)
-pnpm seed               # seed demo content (reads .env.local)
+pnpm seed               # seed demo content (reads .env.local; never uploads to Mux)
+pnpm seed:videos        # one-off: provision demo workout videos in Mux (idempotent)
 ```
 
 After any Payload schema change — never hand-edit `payload-types.ts`, `migrations/**`, or `app/(payload)/admin/importMap.js`:

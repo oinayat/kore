@@ -15,6 +15,7 @@
     "migrate:create": "payload migrate:create",
     "migrate": "payload migrate",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "seed:videos": "tsx --env-file=.env.local scripts/seed/upload-videos.ts",
     "prepare": "husky"
   },
   "lint-staged": {

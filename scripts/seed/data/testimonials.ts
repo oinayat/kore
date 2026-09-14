@@ -2,6 +2,11 @@ export type TestimonialSeed = {
   name: string;
   role: string;
   content: string;
+  /**
+   * Hex background for the generated placeholder avatar. Sharp resolves real
+   * colour formats only — CSS variables like `var(--color-volt)` cannot be
+   * parsed at seed time, so tokens are mirrored here as hex.
+   */
   color: string;
   featured: boolean;
 };
@@ -12,7 +17,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Strength Builder graduate",
     content:
       "I never thought I'd enjoy strength training this much. Hit a 20kg squat PR by week 10.",
-    color: "var(--color-volt)",
+    color: "#a3e635", // --color-volt
     featured: true,
   },
   {
@@ -20,7 +25,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Fat Loss Kickstart graduate",
     content:
       "Lost 8kg in 8 weeks and actually kept it off. The coaching support made all the difference.",
-    color: "var(--color-accent)",
+    color: "#e6f5b5", // --color-accent
     featured: true,
   },
   {
@@ -28,7 +33,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Mobility Foundations graduate",
     content:
       "This programme gave me the confidence to move again without fear after an old injury.",
-    color: "var(--color-volt-dim)",
+    color: "#55860b", // --color-volt-dim
     featured: true,
   },
   {
@@ -36,7 +41,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Strength Builder graduate",
     content:
       "Best investment I've made in my own health. Clear instructions and genuinely motivating.",
-    color: "var(--color-primary)",
+    color: "#9ccf31", // --color-primary (slightly varied from --color-volt)
     featured: false,
   },
   {
@@ -44,7 +49,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Beginner Basics graduate",
     content:
       "As a complete beginner I was nervous, but every session was clearly explained.",
-    color: "var(--color-secondary)",
+    color: "#eaeae2", // --color-secondary
     featured: false,
   },
   {
@@ -52,7 +57,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Powerlifting Prep client",
     content:
       "Hit two new competition PRs after following the peaking phase exactly as programmed.",
-    color: "var(--color-volt-bright)",
+    color: "#ccf64c", // --color-volt-bright
     featured: true,
   },
   {
@@ -60,7 +65,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Postnatal Return client",
     content:
       "Finally a programme that respected where my body was at. Gentle, effective, and encouraging.",
-    color: "var(--color-muted)",
+    color: "#deded6", // --color-muted
     featured: false,
   },
   {
@@ -68,7 +73,7 @@ export const testimonialsData: TestimonialSeed[] = [
     role: "Busy Professional client",
     content:
       "20 minutes was all I had most days and it was genuinely enough to see real progress.",
-    color: "var(--color-card)",
+    color: "#ffffff", // --color-card
     featured: false,
   },
 ];

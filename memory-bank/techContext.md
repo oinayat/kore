@@ -30,8 +30,9 @@
 - `pnpm migrate:create`
 - `pnpm migrate`
 - `pnpm seed`
+- `pnpm seed:videos`
 
-`pnpm seed` is dev-only (refuses `NODE_ENV=production`), fully resets demo content, and uploads two seed MP4s to Mux — it blocks synchronously until both assets are encoded before finishing.
+`pnpm seed` is dev-only (refuses `NODE_ENV=production`) and fully resets demo content. It never uploads to Mux — videos are attached by reference from ids in `scripts/seed/data/videos.ts`. `pnpm seed:videos` provisions those once (uploads the local MP4s, waits for encode, caches the ids; idempotent — reuses existing assets via passthrough markers).
 
 After Payload schema changes:
 
