@@ -85,6 +85,38 @@ export function pageHref(slug: string): string {
   return slug === "home" ? "/" : `/${slug}`;
 }
 
+/**
+ * Resolves a `pages` relationship value to its slug.
+ *
+ * Payload relationships arrive in two shapes depending on the read's `depth`:
+ * a populated object (has `slug`), or a bare id when unexpanded. Nav-style
+ * globals can hold either, so both are normalised here rather than at each
+ * call site — an unexpanded id is looked up, and a missing page yields `null`
+ * so callers can drop the link instead of rendering a dead `#` anchor.
+ */
+export async function resolvePageSlug(
+  page: number | Page | null | undefined,
+): Promise<string | null> {
+  if (page === null || page === undefined) return null;
+
+  if (typeof page === "object") {
+    return page.slug ?? null;
+  }
+
+  const payload = await getPayloadClient();
+  try {
+    const resolved = await payload.findByID({
+      collection: "pages",
+      id: page,
+      draft: false,
+      depth: 0,
+    });
+    return resolved?.slug ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function resolveHref(
   link?: BlockLink | null,
 ): Promise<string | null> {

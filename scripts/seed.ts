@@ -44,19 +44,11 @@ if (process.env.NODE_ENV === "production") {
 async function resetAll(payload: Payload) {
   console.log("Resetting existing content...");
 
-  await payload.updateGlobal({ slug: "header", data: { navItems: [] } });
-  await payload.updateGlobal({
-    slug: "footer",
-    data: {
-      bio: undefined,
-      navItems: [],
-      copyrightText: undefined,
-      showProgrammesColumn: true,
-      programmesColumnTitle: "Programmes",
-      programmesLimit: 5,
-      exploreColumnTitle: "Explore",
-    },
-  });
+  // NOTE: the Header/Footer globals are deliberately NOT cleared here.
+  // They are overwritten wholesale further down once the new pages exist.
+  // Wiping them up-front meant any mid-seed failure (or an interrupted run)
+  // left the live site with an empty nav — content destroyed with no
+  // rollback. Leaving them untouched keeps the old nav until it is replaced.
 
   const collections = [
     "purchases",

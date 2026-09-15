@@ -1,5 +1,5 @@
 import { getHeader } from "@/features/pages/lib/globals";
-import { pageHref } from "@/features/pages/lib/pages";
+import { pageHref, resolvePageSlug } from "@/features/pages/lib/pages";
 import { getCurrentUser } from "@/lib/auth/session";
 import SiteHeaderClient from "./site-header-client";
 import type { NavItem } from "./site-header-client";
@@ -24,22 +24,35 @@ export default async function SiteHeader() {
     getCurrentUser().catch(() => null),
   ]);
 
-  // CMS-managed content page links (About, Contact, Nutrition etc.)
-  const cmsNavItems: NavItem[] = (header.navItems ?? []).map((item, index) => {
-    const href =
-      item.type === "external"
-        ? (item.url ?? "#")
-        : typeof item.page === "object" && item.page
-          ? pageHref(item.page.slug)
-          : "#";
+  // CMS-managed content page links (About, Contact, Nutrition etc.).
+  // `page` may arrive either populated (an object) or as a bare id when the
+  // relationship is not expanded, so both shapes are resolved to a slug.
+  const resolvedNavItems = await Promise.all(
+    (header.navItems ?? []).map(async (item, index) => {
+      if (item.type === "external") {
+        return {
+          key: String(item.id ?? index),
+          label: item.label,
+          href: item.url ?? null,
+          openInNewTab: item.openInNewTab ?? false,
+        };
+      }
 
-    return {
-      key: String(item.id ?? index),
-      label: item.label,
-      href,
-      openInNewTab: item.openInNewTab ?? false,
-    };
-  });
+      const slug = await resolvePageSlug(item.page);
+
+      return {
+        key: String(item.id ?? index),
+        label: item.label,
+        href: slug ? pageHref(slug) : null,
+        openInNewTab: item.openInNewTab ?? false,
+      };
+    }),
+  );
+
+  // Drop unresolvable internal links so the nav never advertises a dead anchor.
+  const cmsNavItems: NavItem[] = resolvedNavItems.filter(
+    (item): item is NavItem => item.href !== null,
+  );
 
   // Hardcoded app routes come first, CMS content links follow
   const navItems: NavItem[] = [...APP_NAV_ITEMS, ...cmsNavItems];
