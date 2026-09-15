@@ -66,6 +66,38 @@ const PROGRAMME_ENRICHMENT: Record<string, ProgrammeEnrichment> = {
   },
 };
 
+/**
+ * Sales-page taglines keyed by slug.
+ *
+ * PRESENTATION-LAYER STOPGAP — same category as `PROGRAMME_ENRICHMENT` above:
+ * the CMS `Programmes` collection has no tagline field, so this exists purely
+ * to avoid shipping an empty hero on the detail page. Replace with a real CMS
+ * field when the coach needs to edit it.
+ */
+const PROGRAMME_TAGLINES: Record<string, string> = {
+  "12-week-strength-builder":
+    "Three progressive blocks that take your squat, bench and deadlift from stuck to consistently stronger.",
+  "8-week-fat-loss-kickstart":
+    "Two months of structured training and simple nutrition targets that fit around a real life.",
+  "mobility-recovery-foundations":
+    "Daily mobility and recovery work to undo desk posture, reduce niggles and move without restriction.",
+  "advanced-powerlifting-prep":
+    "A peaking block for lifters chasing a competition total, with heavy singles and accessory volume.",
+  "4-week-home-workout-starter":
+    "Minimal equipment, four weeks, and a clear entry point into structured training from home.",
+  "beginner-full-body-basics":
+    "Learn the movements that matter with full-body sessions that build confidence before load.",
+  "postnatal-return-to-fitness":
+    "Low-impact, progressive rebuilding of core and pelvic floor strength at your own pace.",
+  "busy-professional-20-minute-workouts":
+    "Twenty focused minutes, four days a week — built for people whose calendar is already full.",
+};
+
+/** Currency formatting for programme pricing — single source of truth. */
+export function formatPrice(price: number): string {
+  return price > 0 ? `£${price.toFixed(0)}` : "Free";
+}
+
 export type ProgrammeCardData = {
   id: number | string;
   slug: string;
@@ -135,5 +167,60 @@ export function toProgrammeCardData(programme: Programme): ProgrammeCardData {
     tags: enrichment?.tags ?? [],
     category: enrichment?.category ?? "strength",
     popular: enrichment?.popular ?? false,
+  };
+}
+
+export type ProgrammePhaseSummary = {
+  id: string;
+  title: string;
+  /** Number of training sessions (days carrying a workout) in this phase. */
+  sessions: number;
+  /** Day labels in order, used for the locked curriculum preview. */
+  dayTitles: string[];
+};
+
+export type ProgrammeDetailData = ProgrammeCardData & {
+  /** Raw Lexical description from the CMS — rendered with `<RichText>`. */
+  description: Programme["description"];
+  tagline: string | null;
+  /** Ordered phase breakdown for the "what's included" section. */
+  phases: ProgrammePhaseSummary[];
+  totalSessions: number;
+};
+
+/**
+ * Shapes a CMS `Programme` for the public sales page.
+ *
+ * Reuses the card mapper so price/duration/level/tags can never disagree
+ * between the listing card and the detail page, then adds the sales-only
+ * fields (description, phase breakdown).
+ */
+export function toProgrammeDetailData(
+  programme: Programme,
+): ProgrammeDetailData {
+  const card = toProgrammeCardData(programme);
+
+  const phases: ProgrammePhaseSummary[] = (programme.phases ?? []).map(
+    (phase) => {
+      const days = (phase.days ?? []).filter((day) =>
+        Boolean(day.workout?.title),
+      );
+
+      return {
+        id: phase.id ?? phase.title,
+        title: phase.title,
+        sessions: days.length,
+        dayTitles: days.map((day) => day.title),
+      };
+    },
+  );
+
+  return {
+    ...card,
+    description: programme.description ?? null,
+    // Presentation-layer enrichment, consistent with the card enrichment above.
+    tagline: PROGRAMME_TAGLINES[programme.slug] ?? null,
+    phases,
+    totalSessions: phases.reduce((total, phase) => total + phase.sessions, 0),
   };
 }

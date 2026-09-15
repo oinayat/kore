@@ -37,34 +37,38 @@ export default async function ProgrammesPage() {
         <div className="absolute bottom-[-20%] left-[-10%] h-120 w-120 rounded-full bg-muted blur-[120px]" />
       </div>
 
-      <section className="relative container-kore py-22">
-        <Reveal>
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-foreground/80 backdrop-blur">
-            <span
-              className="size-1.5 animate-pulse rounded-full bg-primary"
-              aria-hidden="true"
-            />
-            <span>The full catalogue</span>
-          </div>
-        </Reveal>
+      <section className="relative py-22">
+        <div className="container mx-auto px-4 md:px-6">
+          <Reveal>
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-foreground/80 backdrop-blur">
+              <span
+                className="size-1.5 animate-pulse rounded-full bg-primary"
+                aria-hidden="true"
+              />
+              <span>The full catalogue</span>
+            </div>
+          </Reveal>
 
-        <Reveal delay={90}>
-          <h1 className="mt-7 max-w-4xl text-[clamp(2.9rem,7.2vw,5.6rem)] font-black uppercase leading-[0.92] tracking-[-0.02em]">
-            Find your <span className="text-primary">programme</span>
-          </h1>
-        </Reveal>
+          <Reveal delay={90}>
+            <h1 className="mt-7 max-w-4xl text-[clamp(2.9rem,7.2vw,5.6rem)] font-black uppercase leading-[0.92] tracking-[-0.02em]">
+              Find your <span className="text-primary">programme</span>
+            </h1>
+          </Reveal>
 
-        <Reveal delay={180}>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Every programme is written by a certified coach, structured for real
-            progress, and delivered with video guidance, nutrition targets and
-            weekly check-ins.
-          </p>
-        </Reveal>
+          <Reveal delay={180}>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+              Every programme is written by a certified coach, structured for
+              real progress, and delivered with video guidance, nutrition
+              targets and weekly check-ins.
+            </p>
+          </Reveal>
+        </div>
       </section>
 
-      <section className="relative container-kore pb-24 md:pb-32">
-        <ProgrammeGridClient programmes={programmeCards} />
+      <section className="relative pb-24 md:pb-32">
+        <div className="container mx-auto px-4 md:px-6">
+          <ProgrammeGridClient programmes={programmeCards} />
+        </div>
       </section>
     </div>
   );
