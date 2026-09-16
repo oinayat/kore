@@ -1,3 +1,22 @@
+# Kore
+
+A single fitness coach's platform — programmes, purchase-gated video (Mux), Stripe billing, all content managed via Payload CMS. Full context: `memory-bank/projectbrief.md`.
+
+## Before you start
+
+- Architecture and file-placement conventions: `.clinerules/00-architecture.md`
+- Current status, active work, and durable patterns: `memory-bank/` — start with `activeContext.md` and `systemPatterns.md`
+- Package manager: `pnpm` only — never npm or yarn.
+
+## Commands
+
+- `pnpm dev` / `pnpm build` / `pnpm start`
+- `pnpm lint` / `pnpm lint:fix`
+- `pnpm test` / `pnpm test:watch`
+- `pnpm exec tsc --noEmit` — type check
+- After any Payload schema change: `pnpm generate:types` → `pnpm migrate:create` → `pnpm migrate`. Never hand-edit `payload-types.ts` or files under `migrations/`.
+- `pnpm seed` — demo data (refuses to run when `NODE_ENV=production`)
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know
