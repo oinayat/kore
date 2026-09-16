@@ -99,7 +99,7 @@ describe("handleWebhookEvent / checkout.session.completed", () => {
         user: 42,
         programme: 7,
         stripePaymentId: "pi_test",
-        amount: 49.99, // 4999 cents -> 49.99 dollars
+        amount: 4999, // Stripe's amount_total (minor units) stored verbatim
         status: "completed",
       },
     });

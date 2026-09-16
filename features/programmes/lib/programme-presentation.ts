@@ -1,5 +1,7 @@
 import type { Programme } from "@/payload-types";
 
+import { formatMinorAmount } from "@/lib/currency";
+
 export const PROGRAMME_CATEGORIES = [
   { key: "all", label: "All programmes" },
   { key: "strength", label: "Strength" },
@@ -93,9 +95,13 @@ const PROGRAMME_TAGLINES: Record<string, string> = {
     "Twenty focused minutes, four days a week — built for people whose calendar is already full.",
 };
 
-/** Currency formatting for programme pricing — single source of truth. */
+/**
+ * Currency formatting for programme pricing — single source of truth.
+ * `price` is stored in minor units (US cents), so anything > 0 is formatted
+ * through the shared currency helper; 0 renders as "Free".
+ */
 export function formatPrice(price: number): string {
-  return price > 0 ? `£${price.toFixed(0)}` : "Free";
+  return price > 0 ? formatMinorAmount(price) : "Free";
 }
 
 export type ProgrammeCardData = {

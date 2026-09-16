@@ -5,6 +5,7 @@ import { randomBytes } from "node:crypto";
 import type Stripe from "stripe";
 
 import stripe from "@/lib/stripe/client";
+import { PROGRAMME_CURRENCY } from "@/lib/currency";
 import type {
   CheckoutSessionResult,
   CreateCheckoutSessionInput,
@@ -54,8 +55,10 @@ export async function createCheckoutSession(
       {
         quantity: 1,
         price_data: {
-          currency: "usd",
-          unit_amount: Math.round(input.price * 100),
+          currency: PROGRAMME_CURRENCY,
+          // Prices are stored in minor units (US cents) — exactly what
+          // Stripe's `unit_amount` expects, so the CMS value is sent verbatim.
+          unit_amount: input.price,
           product_data: {
             name: input.programmeTitle,
             tax_code: DIGITAL_EDUCATIONAL_CONTENT_TAX_CODE,

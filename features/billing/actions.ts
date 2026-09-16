@@ -46,6 +46,8 @@ export async function checkoutAction(programmeId: number): Promise<void> {
     programmeId: programme.id,
     programmeTitle: programme.title,
     programmeSlug: programme.slug,
+    // Minor units (US cents) straight from the CMS — client.ts sends this to
+    // Stripe as `unit_amount` without conversion.
     price: programme.price,
     customerEmail: user.email,
   });

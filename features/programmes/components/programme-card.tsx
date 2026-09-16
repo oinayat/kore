@@ -8,7 +8,10 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-import type { ProgrammeCardData } from "../lib/programme-presentation";
+import {
+  formatPrice,
+  type ProgrammeCardData,
+} from "../lib/programme-presentation";
 
 type ProgrammeCardProps = {
   programme: ProgrammeCardData;
@@ -82,9 +85,7 @@ export function ProgrammeCard({ programme }: ProgrammeCardProps) {
           <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
             <div>
               <span className="text-xl font-black">
-                {programme.price > 0
-                  ? `£${programme.price.toFixed(0)}`
-                  : "Free"}
+                {formatPrice(programme.price)}
               </span>
 
               {programme.price > 0 && (

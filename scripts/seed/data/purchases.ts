@@ -7,7 +7,8 @@
  * without running real checkouts.
  *
  * `amount` is intentionally omitted here — the seeder takes it from the
- * programme price so the two can never drift apart.
+ * programme price (already in minor units/US cents) so the two can never
+ * drift apart.
  */
 export type PurchaseSeed = {
   /** Seed user email (resolved to id at seed time). */

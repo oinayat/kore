@@ -25,18 +25,21 @@ export type ProgrammeSeed = {
   title: string;
   slug: string;
   description: string[];
+  /** Price in minor units (US cents) — e.g. 14900 = $149.00; 0 = free. */
   price: number;
   /** Asset filename (relative to scripts/seed/assets/) used as the programme cover. */
   image: string;
   phases: ProgrammePhaseSeed[];
 };
 
+// Prices are in minor units (US cents) — e.g. 14900 = $149.00 — the exact unit
+// Stripe charges in, so they are sent to Checkout as `unit_amount` verbatim.
 export const programmesData: ProgrammeSeed[] = [
   {
     key: "strength-builder",
     title: "12-Week Strength Builder",
     slug: "12-week-strength-builder",
-    price: 149,
+    price: 14900, // $149.00
     image: "strength.jpg",
     description: [
       "A comprehensive 12-week strength programme designed to build muscle and increase your major lifts.",
@@ -310,7 +313,7 @@ export const programmesData: ProgrammeSeed[] = [
     key: "fat-loss-kickstart",
     title: "8-Week Fat Loss Kickstart",
     slug: "8-week-fat-loss-kickstart",
-    price: 99,
+    price: 9900, // $99.00
     image: "fatloss.jpg",
     description: [
       "An 8-week metabolism-building programme that pairs full-body strength circuits with progressive conditioning — no endless treadmill sessions.",
@@ -526,7 +529,7 @@ export const programmesData: ProgrammeSeed[] = [
     key: "mobility-foundations",
     title: "Mobility & Recovery Foundations",
     slug: "mobility-recovery-foundations",
-    price: 0,
+    price: 0, // free
     image: "mobility.jpg",
     description: [
       "A free, gentle 4-week programme for desk workers and anyone rebuilding the basics: hip mobility, thoracic rotation, and core control.",
@@ -667,7 +670,7 @@ export const programmesData: ProgrammeSeed[] = [
     key: "powerlifting-prep",
     title: "Advanced Powerlifting Prep",
     slug: "advanced-powerlifting-prep",
-    price: 199,
+    price: 19900, // $199.00
     image: "powerlifting.jpg",
     description: [
       "A 12-week meet-prep cycle for the squat, bench and deadlift: hypertrophy base → strength block → peaking with openers and attempts.",
@@ -875,7 +878,7 @@ export const programmesData: ProgrammeSeed[] = [
     key: "home-starter",
     title: "4-Week Home Workout Starter",
     slug: "4-week-home-workout-starter",
-    price: 39,
+    price: 3900, // $39.00
     image: "home-workout.jpg",
     description: [
       "A 4-week habit-builder that needs nothing more than your bodyweight and a patch of floor — perfect if you're starting (or restarting) from zero.",
@@ -1044,7 +1047,7 @@ export const programmesData: ProgrammeSeed[] = [
     key: "beginner-basics",
     title: "Beginner Full Body Basics",
     slug: "beginner-full-body-basics",
-    price: 59,
+    price: 5900, // $59.00
     image: "beginner.jpg",
     description: [
       "A 6-week introduction to barbell training covering the five fundamental patterns: squat, hinge, push, pull and carry.",
@@ -1163,7 +1166,7 @@ export const programmesData: ProgrammeSeed[] = [
     key: "postnatal-return",
     title: "Postnatal Return to Fitness",
     slug: "postnatal-return-to-fitness",
-    price: 79,
+    price: 7900, // $79.00
     image: "postnatal.jpg",
     description: [
       "A gentle 8-week rebuild designed with women's-health physio guidance: breath-first core restoration, then progressive full-body strength.",
@@ -1295,7 +1298,7 @@ export const programmesData: ProgrammeSeed[] = [
     key: "busy-professional",
     title: "Busy Professional 20-Minute Workouts",
     slug: "busy-professional-20-minute-workouts",
-    price: 69,
+    price: 6900, // $69.00
     image: "busy-professional-workout.jpg",
     description: [
       "Six weeks of 20-minute sessions built for hotel rooms, home offices and packed calendars — a kettlebell or dumbbell is the only equipment.",

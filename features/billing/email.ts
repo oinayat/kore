@@ -2,6 +2,8 @@ import "server-only";
 
 import type { Payload } from "payload";
 
+import { formatMinorAmount } from "@/lib/currency";
+
 const BRAND_NAME = "Kore";
 
 export type PurchaseConfirmationEmailData = {
@@ -14,7 +16,7 @@ export type PurchaseConfirmationEmailData = {
   customerName?: string | null;
   /** Title of the purchased programme. */
   programmeTitle: string;
-  /** Purchase amount in dollars (already divided from Stripe cents). */
+  /** Purchase amount in minor units (US cents) — Stripe's `amount_total` verbatim. */
   amount: number;
   /** Base site URL used to build the dashboard link. */
   siteUrl: string;
@@ -33,14 +35,6 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
-/** Formats a dollar amount (e.g. 49.99 -> "$49.99"). */
-function formatAmount(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(amount);
-}
-
 /**
  * Builds the subject, HTML body, and plain-text body for a purchase
  * confirmation email. Pure and side-effect free so it can be unit-tested
@@ -57,7 +51,7 @@ export function buildPurchaseConfirmationEmail(data: {
     : "Hi there,";
   const programmeTitle = escapeHtml(data.programmeTitle);
   const dashboardUrl = `${data.siteUrl.replace(/\/+$/, "")}/dashboard`;
-  const formattedAmount = formatAmount(data.amount);
+  const formattedAmount = formatMinorAmount(data.amount);
 
   const subject = `Your ${BRAND_NAME} programme is ready: ${data.programmeTitle}`;
 

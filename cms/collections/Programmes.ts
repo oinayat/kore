@@ -54,7 +54,7 @@ export const Programmes: CollectionConfig = {
       min: 0,
       admin: {
         description:
-          "Price in your currency (e.g. 49 for £49). Set to 0 for a free programme.",
+          "Price in minor units (US cents) — e.g. 14900 for $149.00. This exact value is sent to Stripe; set to 0 for a free programme.",
       },
     },
     {

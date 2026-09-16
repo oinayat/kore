@@ -9,7 +9,7 @@
 - Project foundation: CI/CD, Husky/lint-staged, Memory Bank established.
 - CMS: Payload core model, Page builder, Globals, Nutrition Guides, Enquiries.
 - Auth: roles, dashboard protection, login/signup forms with client-side Zod validation.
-- Billing: Stripe checkout/webhook, purchase entitlements, purchase confirmation email via Resend.
+- Billing: Stripe checkout/webhook with cents (minor-unit) pricing end-to-end — CMS, seed, checkout, webhook, email, and display share `lib/currency.ts`; live-verified via test purchase. Purchase entitlements, purchase confirmation email via Resend.
 - Frontend base: responsive design, dark mode, SEO, shadcn/ui, Payload admin design system.
 - KORE branding: theme-aware brand marks across site and admin.
 - Video: Mux upload, webhook, signed playback, entitlements, admin preview, and replace flow — live-verified end-to-end against real assets. (Purchase-gated hosted video only — see Backlog for the coach's own public YouTube video.)

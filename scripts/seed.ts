@@ -138,7 +138,7 @@ async function seed() {
 
   // --- Programmes (with nested phases/days/workout/exercises) ------------
   console.log(`Creating ${programmesData.length} programmes...`);
-  const programmeMap = new Map<string, { id: number; price: number }>();
+  const programmeMap = new Map<string, { id: number; priceCents: number }>();
   const createdProgrammeIds: number[] = [];
   for (const p of programmesData) {
     const cover = await createMediaImage(payload, {
@@ -183,7 +183,7 @@ async function seed() {
         _status: "published",
       },
     });
-    programmeMap.set(p.key, { id: created.id, price: p.price });
+    programmeMap.set(p.key, { id: created.id, priceCents: p.price });
     createdProgrammeIds.push(created.id);
   }
 
@@ -803,8 +803,8 @@ async function seed() {
   // Runtime purchases are created exclusively by the Stripe webhook. These
   // direct inserts are the explicitly-flagged seed-only exception so demo
   // customers have entitlements (and a realistic order history) without
-  // running real checkouts. Amount is taken from the programme price so the
-  // two can never drift apart.
+  // running real checkouts. Amount is copied from the programme price (already
+  // stored in minor units/US cents) so the two can never drift apart.
   console.log(`Creating ${purchasesData.length} purchases...`);
   for (const purchase of purchasesData) {
     const programme = programmeMap.get(purchase.programmeKey);
@@ -820,7 +820,7 @@ async function seed() {
         user: userId,
         programme: programme.id,
         stripePaymentId: purchase.stripePaymentId,
-        amount: programme.price,
+        amount: programme.priceCents,
         status: purchase.status,
       },
     });

@@ -9,7 +9,7 @@ describe("buildPurchaseConfirmationEmail", () => {
   const data = {
     customerName: "Alex",
     programmeTitle: "12-Week Strength Builder",
-    amount: 49.99,
+    amount: 4999, // minor units (US cents) — $49.99
     siteUrl: "https://example.com",
   };
 
@@ -23,6 +23,13 @@ describe("buildPurchaseConfirmationEmail", () => {
     expect(email.text).toContain("12-Week Strength Builder");
     expect(email.text).toContain("$49.99");
     expect(email.text).toContain("https://example.com/dashboard");
+  });
+
+  it("always renders minor-unit amounts with two decimal places", () => {
+    const email = buildPurchaseConfirmationEmail({ ...data, amount: 14900 });
+
+    expect(email.html).toContain("$149.00");
+    expect(email.text).toContain("$149.00");
   });
 
   it("personalises the greeting with the customer name when present", () => {
@@ -74,7 +81,7 @@ describe("sendPurchaseConfirmationEmail", () => {
       to: "alex@example.com",
       customerName: "Alex",
       programmeTitle: "Strength",
-      amount: 49.99,
+      amount: 4999,
       siteUrl: "https://example.com",
     });
 
@@ -93,7 +100,7 @@ describe("sendPurchaseConfirmationEmail", () => {
     await sendPurchaseConfirmationEmail(payload, {
       to: "",
       programmeTitle: "Strength",
-      amount: 49.99,
+      amount: 4999,
       siteUrl: "https://example.com",
     });
 

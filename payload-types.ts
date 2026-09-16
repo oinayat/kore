@@ -250,7 +250,7 @@ export interface Programme {
     [k: string]: unknown;
   } | null;
   /**
-   * Price in your currency (e.g. 49 for £49). Set to 0 for a free programme.
+   * Price in minor units (US cents) — e.g. 14900 for $149.00. This exact value is sent to Stripe; set to 0 for a free programme.
    */
   price: number;
   /**
@@ -468,6 +468,9 @@ export interface Purchase {
   user: number | User;
   programme: number | Programme;
   stripePaymentId?: string | null;
+  /**
+   * Amount paid in minor units (US cents), recorded verbatim from Stripe's checkout session total.
+   */
   amount: number;
   status: 'pending' | 'completed' | 'refunded' | 'failed';
   updatedAt: string;

@@ -11,6 +11,7 @@
 
 - Payload CMS is the application data layer.
 - Programme content is self-contained: Programme → phases → days → workout.
+- All monetary values (`Programmes.price`, `Purchases.amount`) are stored in **minor units (US cents)** — the same unit Stripe charges in, so `unit_amount`/`amount_total` pass through unconverted; format only at the display edge via `lib/currency.ts`.
 - Access control is enforced server-side through centralized access rules.
 - Never trust client-side authorization or entitlement state.
 

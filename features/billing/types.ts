@@ -12,7 +12,10 @@ export type CreateCheckoutSessionInput = {
   programmeId: number;
   programmeTitle: string;
   programmeSlug: string;
-  /** Price in the same currency unit stored on the CMS (dollars). */
+  /**
+   * Price in minor units (US cents) — the unit the CMS stores and Stripe
+   * charges in, so it is passed to Checkout as `unit_amount` verbatim.
+   */
   price: number;
   customerEmail: string;
 };

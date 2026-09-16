@@ -34,6 +34,10 @@ export const Purchases: CollectionConfig = {
       name: "amount",
       type: "number",
       required: true,
+      admin: {
+        description:
+          "Amount paid in minor units (US cents), recorded verbatim from Stripe's checkout session total.",
+      },
     },
     {
       name: "status",

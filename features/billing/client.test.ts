@@ -27,7 +27,7 @@ const INPUT = {
   programmeId: 7,
   programmeTitle: "12-Week Strength",
   programmeSlug: "12-week-strength",
-  price: 49.99,
+  price: 4999, // minor units (US cents) — $49.99
   customerEmail: "ada@example.com",
 } as const;
 
@@ -56,7 +56,7 @@ describe("createCheckoutSession", () => {
           quantity: 1,
           price_data: {
             currency: "usd",
-            unit_amount: 4999, // $49.99 in cents
+            unit_amount: 4999, // price is already minor units — sent verbatim
             product_data: {
               name: INPUT.programmeTitle,
               tax_code: "txcd_10103100",
@@ -75,15 +75,15 @@ describe("createCheckoutSession", () => {
     });
   });
 
-  it("rounds the price to the nearest cent for the Stripe unit amount", async () => {
+  it("passes the stored minor-unit price through to Stripe unchanged", async () => {
     createSessionMock.mockResolvedValue(
       sessionWithUrl("https://checkout.stripe.com/c/pay/test"),
     );
 
-    await createCheckoutSession({ ...INPUT, price: 0.005 });
+    await createCheckoutSession({ ...INPUT, price: 19900 }); // $199.00 in cents
 
     const args = createSessionMock.mock.calls[0][0];
-    expect(args.line_items[0].price_data.unit_amount).toBe(1);
+    expect(args.line_items[0].price_data.unit_amount).toBe(19900);
   });
 
   it("throws when Stripe does not return a redirect URL", async () => {

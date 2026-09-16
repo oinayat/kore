@@ -69,7 +69,9 @@ async function recordCompletedPurchase(
       user: Number(userId),
       programme: Number(programmeId),
       stripePaymentId,
-      amount: session.amount_total ? session.amount_total / 100 : 0,
+      // `amount_total` is already in minor units (US cents) — the same unit
+      // programme prices are stored in, so it is recorded verbatim.
+      amount: session.amount_total ?? 0,
       status: "completed",
     },
   });
@@ -112,7 +114,8 @@ async function recordCompletedPurchase(
       to,
       customerName: typeof user?.name === "string" ? user.name : null,
       programmeTitle: programme?.title ?? "your programme",
-      amount: session.amount_total ? session.amount_total / 100 : 0,
+      // Minor units (US cents) — the email formatter converts for display.
+      amount: session.amount_total ?? 0,
       siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
     });
   } catch (error) {
