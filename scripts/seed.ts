@@ -84,14 +84,19 @@ async function seed() {
   const payload = await getPayload({ config });
 
   console.log("SEED: getPayload complete");
+  console.time("[seed] total");
+  console.time("[seed] reset");
   await resetAll(payload);
+  console.timeEnd("[seed] reset");
 
   // --- Seed media ------------------------------------------------------
   // Attached BY REFERENCE from cached ids (scripts/seed/data/media.ts).
   // Uploads happen only for slots with no valid cached id — first run, or
   // a document deleted in the admin. Same pattern as the Mux seed videos.
   console.log("Resolving seed media (uploading only uncached slots)...");
+  console.time("[seed] media");
   const media = await ensureSeedMedia(payload);
+  console.timeEnd("[seed] media");
   const mediaId = (key: SeedMediaKey): number => {
     const id = media[key];
     if (id === null) {
@@ -104,6 +109,7 @@ async function seed() {
 
   // --- Users -----------------------------------------------------------
   console.log(`Creating ${usersData.length} users...`);
+  console.time("[seed] users");
   const userMap = new Map<string, number>();
   for (const u of usersData) {
     const created = await payload.create({
@@ -117,9 +123,11 @@ async function seed() {
     });
     userMap.set(u.email, created.id);
   }
+  console.timeEnd("[seed] users");
 
   // --- Exercises ---------------------------------------------------------
   console.log(`Creating ${exercisesData.length} exercises...`);
+  console.time("[seed] exercises");
   const exerciseMap = new Map<string, number>();
   for (const e of exercisesData) {
     const created = await payload.create({
@@ -132,9 +140,11 @@ async function seed() {
     });
     exerciseMap.set(e.key, created.id);
   }
+  console.timeEnd("[seed] exercises");
 
   // --- Programmes (with nested phases/days/workout/exercises) ------------
   console.log(`Creating ${programmesData.length} programmes...`);
+  console.time("[seed] programmes");
   const programmeMap = new Map<string, { id: number; priceCents: number }>();
   const createdProgrammeIds: number[] = [];
   for (const p of programmesData) {
@@ -177,12 +187,14 @@ async function seed() {
     programmeMap.set(p.key, { id: created.id, priceCents: p.price });
     createdProgrammeIds.push(created.id);
   }
+  console.timeEnd("[seed] programmes");
 
   // --- Workout videos (Mux) ----------------------------------------------
   // Attach seed videos BY REFERENCE: `pnpm seed` never uploads to Mux, so
   // repeated runs cannot create orphaned assets. Ids come from
   // scripts/seed/data/videos.ts (provisioned once via `pnpm seed:videos`, or
   // pasted manually from the Mux dashboard).
+  console.time("[seed] videos");
   const seedVideos = await ensureSeedVideos({ allowUpload: false });
   if (seedVideos.length === 0) {
     console.warn(
@@ -254,11 +266,13 @@ async function seed() {
       ? "Workout days created without videos."
       : "Workout videos attached (status: ready).",
   );
+  console.timeEnd("[seed] videos");
 
   // --- Testimonials --------------------------------------------------
   // No media upload: images are external randomuser.me portrait URLs
   // stored on the record (see scripts/seed/data/testimonials.ts).
   console.log(`Creating ${testimonialsData.length} testimonials...`);
+  console.time("[seed] testimonials");
   for (const t of testimonialsData) {
     await payload.create({
       collection: "testimonials",
@@ -271,9 +285,11 @@ async function seed() {
       },
     });
   }
+  console.timeEnd("[seed] testimonials");
 
   // --- FAQs ------------------------------------------------------------
   console.log(`Creating ${faqsData.length} FAQs...`);
+  console.time("[seed] faqs");
   for (const f of faqsData) {
     await payload.create({
       collection: "faqs",
@@ -284,9 +300,11 @@ async function seed() {
       },
     });
   }
+  console.timeEnd("[seed] faqs");
 
   // --- Nutrition Guides ------------------------------------------------
   console.log(`Creating ${nutritionGuidesData.length} nutrition guides...`);
+  console.time("[seed] nutrition");
   for (const n of nutritionGuidesData) {
     await payload.create({
       collection: "nutrition-guides",
@@ -301,9 +319,11 @@ async function seed() {
       },
     });
   }
+  console.timeEnd("[seed] nutrition");
 
   // --- Enquiries -----------------------------------------------------
   console.log(`Creating ${enquiriesData.length} enquiries...`);
+  console.time("[seed] enquiries");
   for (const e of enquiriesData) {
     await payload.create({
       collection: "enquiries",
@@ -319,9 +339,11 @@ async function seed() {
       },
     });
   }
+  console.timeEnd("[seed] enquiries");
 
   // --- Pages -----------------------------------------------------------
   console.log("Creating pages...");
+  console.time("[seed] pages");
   const contactPage = await payload.create({
     collection: "pages",
     data: {
@@ -690,8 +712,11 @@ async function seed() {
     },
   });
 
+  console.timeEnd("[seed] pages");
+
   // --- Site Settings / Header / Footer ---------------------------------
   console.log("Updating site settings, header, footer...");
+  console.time("[seed] globals");
   await payload.updateGlobal({
     slug: "site-settings",
     data: {
@@ -781,6 +806,7 @@ async function seed() {
       copyrightText: `© ${new Date().getFullYear()} Kore. All rights reserved.`,
     },
   });
+  console.timeEnd("[seed] globals");
 
   // --- Purchases (seed-only direct inserts) -----------------------------
   // Runtime purchases are created exclusively by the Stripe webhook. These
@@ -789,6 +815,7 @@ async function seed() {
   // running real checkouts. Amount is copied from the programme price (already
   // stored in minor units/US cents) so the two can never drift apart.
   console.log(`Creating ${purchasesData.length} purchases...`);
+  console.time("[seed] purchases");
   for (const purchase of purchasesData) {
     const programme = programmeMap.get(purchase.programmeKey);
     const userId = userMap.get(purchase.email);
@@ -808,6 +835,7 @@ async function seed() {
       },
     });
   }
+  console.timeEnd("[seed] purchases");
 
   // --- Programme progress (seed-only direct inserts) --------------------
   // Progress rows are runtime-written exclusively through the
@@ -816,6 +844,7 @@ async function seed() {
   // workout day IDs — so the derived "current workout" logic behaves exactly
   // as it would for a live member.
   console.log(`Creating ${progressData.length} programme progress records...`);
+  console.time("[seed] programme-progress");
   for (const entry of progressData) {
     const programme = programmeMap.get(entry.programmeKey);
     const userId = userMap.get(entry.email);
@@ -845,7 +874,9 @@ async function seed() {
       `  ${entry.email} → ${entry.programmeKey}: ${completedWorkoutIds.length}/${dayIds.length} workouts complete`,
     );
   }
+  console.timeEnd("[seed] programme-progress");
 
+  console.timeEnd("[seed] total");
   console.log("\nSeed complete.\n");
   console.log(`Password for all demo accounts: ${SEED_PASSWORD}\n`);
   usersData.forEach((u) => console.log(`  ${u.role.padEnd(9)} ${u.email}`));
