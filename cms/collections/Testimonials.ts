@@ -41,6 +41,15 @@ export const Testimonials: CollectionConfig = {
       },
     },
     {
+      name: "imageUrl",
+      type: "text",
+      label: "Image URL",
+      admin: {
+        description:
+          "Optional external image URL rendered in the testimonials grid (seed data uses randomuser.me portraits). Leave empty to fall back to the client's initials.",
+      },
+    },
+    {
       name: "image",
       type: "upload",
       relationTo: "media",

@@ -497,6 +497,10 @@ export interface Testimonial {
    */
   content: string;
   /**
+   * Optional external image URL rendered in the testimonials grid (seed data uses randomuser.me portraits). Leave empty to fall back to the client's initials.
+   */
+  imageUrl?: string | null;
+  /**
    * Optional client photo shown alongside the testimonial.
    */
   image?: (number | null) | Media;
@@ -1340,6 +1344,7 @@ export interface TestimonialsSelect<T extends boolean = true> {
   name?: T;
   role?: T;
   content?: T;
+  imageUrl?: T;
   image?: T;
   featured?: T;
   updatedAt?: T;

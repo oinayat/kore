@@ -13,9 +13,9 @@ type TestimonialGridProps = {
 
 /**
  * Derives a presenter's initials from their name (e.g. "Sarah M." -> "SM").
- * This is a presentation-only stopgap: the `Testimonials` collection has no
- * initials field, so we compute them here for the volt initials badge that
- * the reference design uses. No CMS content is changed.
+ * Fallback for testimonials without an `imageUrl`: the grid renders the
+ * external image when set, otherwise this volt initials badge (the
+ * reference design's default). No CMS content is changed.
  */
 function initialsFromName(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -79,9 +79,18 @@ export default async function TestimonialGrid({ block }: TestimonialGridProps) {
                   </blockquote>
 
                   <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary font-heading text-xs font-black text-primary-foreground">
-                      {initials}
-                    </span>
+                    {t.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={t.imageUrl}
+                        alt={t.name}
+                        className="size-11 shrink-0 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary font-heading text-xs font-black text-primary-foreground">
+                        {initials}
+                      </span>
+                    )}
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className="font-heading text-sm font-bold">
