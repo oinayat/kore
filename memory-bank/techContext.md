@@ -45,7 +45,6 @@ Migrations are applied by CI only (`payload migrate` in GitHub Actions); local d
 
 ## Technical Constraints
 
-- Next.js 16: consult `node_modules/next/dist/docs/` before implementing Next.js features.
 - Use `pnpm` exclusively.
 - Server Actions are configured in `next.config.ts` with allowed origins (`localhost:3000`, `127.0.0.1:3000`) and a `2mb` body size limit.
 - Never manually edit generated files:

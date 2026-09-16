@@ -17,34 +17,34 @@ const buildConfig = (): Config =>
     globals: [{ slug: "header", fields: [], access: { read: () => true } }],
   }) as unknown as Config;
 
-const originalDemoMode = process.env.DEMO_MODE;
+const originalDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE;
 
 afterEach(() => {
   if (originalDemoMode === undefined) {
-    delete process.env.DEMO_MODE;
+    delete process.env.NEXT_PUBLIC_DEMO_MODE;
   } else {
-    process.env.DEMO_MODE = originalDemoMode;
+    process.env.NEXT_PUBLIC_DEMO_MODE = originalDemoMode;
   }
 });
 
 describe("demoMode plugin", () => {
-  it("returns the config unchanged when DEMO_MODE is not 'true'", () => {
-    process.env.DEMO_MODE = "false";
+  it("returns the config unchanged when NEXT_PUBLIC_DEMO_MODE is not 'true'", () => {
+    process.env.NEXT_PUBLIC_DEMO_MODE = "false";
     const config = buildConfig();
 
     expect(demoMode(config)).toBe(config);
   });
 
-  it("returns the config unchanged when DEMO_MODE is unset", () => {
-    delete process.env.DEMO_MODE;
+  it("returns the config unchanged when NEXT_PUBLIC_DEMO_MODE is unset", () => {
+    delete process.env.NEXT_PUBLIC_DEMO_MODE;
     const config = buildConfig();
 
     expect(demoMode(config)).toBe(config);
   });
 
   it("denies create, update and delete on every collection", () => {
-    process.env.DEMO_MODE = "true";
-    const result = demoMode(buildConfig());
+    process.env.NEXT_PUBLIC_DEMO_MODE = "true";
+    const result = demoMode(buildConfig()) as Config;
 
     for (const collection of result.collections ?? []) {
       expect(collection.access?.create?.({} as never)).toBe(false);
@@ -54,8 +54,8 @@ describe("demoMode plugin", () => {
   });
 
   it("denies update on every global", () => {
-    process.env.DEMO_MODE = "true";
-    const result = demoMode(buildConfig());
+    process.env.NEXT_PUBLIC_DEMO_MODE = "true";
+    const result = demoMode(buildConfig()) as Config;
 
     for (const global of result.globals ?? []) {
       expect(global.access?.update?.({} as never)).toBe(false);
@@ -63,15 +63,15 @@ describe("demoMode plugin", () => {
   });
 
   it("leaves an existing read access function untouched", () => {
-    process.env.DEMO_MODE = "true";
-    const result = demoMode(buildConfig());
+    process.env.NEXT_PUBLIC_DEMO_MODE = "true";
+    const result = demoMode(buildConfig()) as Config;
 
     expect(result.collections?.[0]?.access?.read?.({} as never)).toBe(true);
     expect(result.globals?.[0]?.access?.read?.({} as never)).toBe(true);
   });
 
   it("does not mutate the incoming config", () => {
-    process.env.DEMO_MODE = "true";
+    process.env.NEXT_PUBLIC_DEMO_MODE = "true";
     const config = buildConfig();
 
     demoMode(config);

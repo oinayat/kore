@@ -24,7 +24,7 @@
 - README replaced with a concise project front door linking to `memory-bank/` for detail.
 - Progress tracking: new `programme-progress` collection (isSelf access, one record per customer + programme, derived current state) with a single server-action write path re-verifying entitlement; types + migration generated (CI applies).
 - Member program experience: Udemy-style overview + workout learning pages (Mux video, exercises with sets/reps/rest, mark complete, prev/next nav), desktop curriculum sidebar, mobile contents drawer, resume/continue CTA, per-programme progress on dashboard My Programmes cards.
-- Demo mode: `DEMO_MODE=true` locks the CMS read-only through the `demoMode` Payload plugin, with gated admin header banner and fixed public-site banner; documented in `.env.example`.
+- Demo mode (`NEXT_PUBLIC_DEMO_MODE`): read-only via the `demoMode` Payload plugin and a `proxy.ts` write guard; gated admin/public banners.
 
 ## Remaining — Phase 4B
 

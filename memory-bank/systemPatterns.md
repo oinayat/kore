@@ -91,9 +91,11 @@
 
 ## Demo Mode
 
-- `DEMO_MODE=true` makes the whole CMS read-only via a single enforcement point: the `demoMode` Payload plugin denies collection create/update/delete and global update. Read access is never touched, and no collection defines demo-specific access rules.
-- The Local API bypasses access control, so seeding and other Local-API scripts keep working in demo mode.
-- Demo banners self-gate on `DEMO_MODE` and return `null`; the admin banner is registered statically in `payload.config.ts` (`admin.components.header`) because the admin import map is generated from the resolved config, which a config-returning-early plugin never reaches.
+- Read-only mode has two layers, and both are required: the `demoMode` Payload plugin (the sole access-control point) covers the admin panel and Payload's REST/GraphQL, while the root `proxy.ts` write guard (403 on non-read methods) covers this app's own route handlers and Server Actions.
+- Payload's Local API defaults `overrideAccess` to `true`, so the plugin alone does not stop server-side writes (enquiries, signup, billing, progress). Those are covered at the HTTP boundary by `proxy.ts`.
+- The Local API bypass is deliberate: in-process scripts such as the seed script never make an HTTP request, so `pnpm seed` still works in demo mode.
+- Demo mode uses `NEXT_PUBLIC_DEMO_MODE` (not `DEMO_MODE`) so the flag is inlined into the Edge/Proxy bundle at build time — changing it requires a rebuild, not just a restart.
+- Demo banners self-gate on `NEXT_PUBLIC_DEMO_MODE`; the admin banner is registered statically because the admin import map is generated from the resolved config.
 
 ## Rules
 

@@ -36,7 +36,7 @@ export default buildConfig({
         Logo: "/cms/admin/components/Logo",
         Icon: "/cms/admin/components/Icon",
       },
-      // Renders nothing outside demo mode (guards on DEMO_MODE itself), so it
+      // Renders nothing outside demo mode (guards on NEXT_PUBLIC_DEMO_MODE), so it
       // is registered statically to keep the admin import map stable.
       header: ["/cms/admin/components/demo-banner"],
     },

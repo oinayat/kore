@@ -9,7 +9,7 @@
  * share the public app's Tailwind utility bundle.
  */
 export default function DemoBanner() {
-  if (process.env.DEMO_MODE !== "true") return null;
+  if (process.env.NEXT_PUBLIC_DEMO_MODE !== "true") return null;
 
   return (
     <div
