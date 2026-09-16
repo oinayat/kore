@@ -2,10 +2,9 @@
 
 ## Current Focus
 
-Seed media reworked to the cached-id video pattern: purpose-named slots in
-`scripts/seed/data/media.ts`, placeholder image generation removed, testimonial
-images via randomuser.me (no media). Awaiting reseed to confirm first-run
-upload + id caching; types + migration for the Testimonials `imageUrl` field.
+Phase 4B infra work: seed media and the Testimonials `imageUrl` field are
+shipped and verified (reseed cached media ids; types + migration committed
+and pushed). Free to pick up the next Phase 4B item.
 
 ## Next Steps
 

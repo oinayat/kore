@@ -6,18 +6,18 @@ A single fitness coach's platform: sell programmes (Stripe), deliver purchase-ga
 
 ## Layout
 
-| Path             | What it holds                                                                              |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| `app/(app)/`     | Public pages, dashboard, loading/error/not-found states                                    |
-| `app/api/`       | Thin handlers: Stripe + Mux webhooks, playback tokens, uploads                             |
-| `app/(payload)/` | Payload admin + REST/GraphQL API mount                                                     |
-| `cms/`           | Payload config: `collections/`, `globals/`, `blocks/`, `access/`                           |
-| `features/`      | Domain logic: billing, video, pages, programmes, enquiries                                 |
-| `components/`    | Shared components; `components/ui/` = primitives                                           |
-| `lib/`           | `auth/`, `mux/`, `stripe/` (server-only SDK singletons)                                    |
-| `scripts/`       | Seed entrypoint + one-off video provisioning (`seed:videos`); data in `scripts/seed/data/` |
-| `migrations/`    | Generated Payload migrations — never hand-edit                                             |
-| `memory-bank/`   | Living project documentation                                                               |
+| Path             | What it holds                                                                                                    |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `app/(app)/`     | Public pages, dashboard, loading/error/not-found states                                                          |
+| `app/api/`       | Thin handlers: Stripe + Mux webhooks, playback tokens, uploads                                                   |
+| `app/(payload)/` | Payload admin + REST/GraphQL API mount                                                                           |
+| `cms/`           | Payload config: `collections/`, `globals/`, `blocks/`, `access/`                                                 |
+| `features/`      | Domain logic: billing, video, pages, programmes, enquiries                                                       |
+| `components/`    | Shared components; `components/ui/` = primitives                                                                 |
+| `lib/`           | `auth/`, `mux/`, `stripe/` (server-only SDK singletons)                                                          |
+| `scripts/`       | Seed entrypoint; cached-id provisioning for seed videos (`seed:videos`) and images; data in `scripts/seed/data/` |
+| `migrations/`    | Generated Payload migrations — never hand-edit                                                                   |
+| `memory-bank/`   | Living project documentation                                                                                     |
 
 Conventions: block config in `cms/blocks/` with renderers in `features/pages/components/blocks/`; business logic in `features/` and Server Actions, never in CMS config or components; public reads go through the shared `publicRead` access helper. Full file-placement rules: `.clinerules/00-architecture.md`.
 
