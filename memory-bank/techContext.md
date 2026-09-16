@@ -32,7 +32,7 @@
 - `pnpm seed`
 - `pnpm seed:videos`
 
-`pnpm seed` is dev-only (refuses `NODE_ENV=production`) and fully resets demo content. It never uploads to Mux — videos are attached by reference from ids in `scripts/seed/data/videos.ts`. `pnpm seed:videos` provisions those once (uploads the local MP4s, waits for encode, caches the ids; idempotent — reuses existing assets via passthrough markers).
+`pnpm seed` is dev-only (refuses `NODE_ENV=production`) and fully resets demo content. It never uploads to Mux — videos are attached by reference from ids in `scripts/seed/data/videos.ts`. `pnpm seed:videos` provisions those once (uploads the local MP4s, waits for encode, caches the ids; idempotent — reuses existing assets via passthrough markers), is also dev-only, and requires only `MUX_TOKEN_ID` + `MUX_TOKEN_SECRET` (no DB, S3, Stripe, or `MUX_SIGNING_*`).
 
 After Payload schema changes:
 

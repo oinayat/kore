@@ -155,7 +155,12 @@ jobs:
       EMAIL_FROM_ADDRESS: ${{ secrets.EMAIL_FROM_ADDRESS || 'ci@example.com' }}
 
       # Sentry
-      SENTRY_DSN: ${{ secrets.SENTRY_DSN || '' }}
+      # DSN must use the NEXT_PUBLIC_ prefix: that is the name the init code
+      # reads (instrumentation-client.ts, sentry.server.config.ts,
+      # sentry.edge.config.ts) and it is inlined at build time.
+      NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN || '' }}
+      # Required by withSentryConfig (next.config.ts) to upload source maps.
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       SENTRY_ENABLED: "false"
 
     steps:

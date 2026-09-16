@@ -23,7 +23,7 @@ Conventions: block config in `cms/blocks/` with renderers in `features/pages/com
 
 ## Quick start
 
-Requires Node <!-- TODO: verify against package.json "engines" / .nvmrc -->, pnpm, and a PostgreSQL database.
+Requires Node 22+, pnpm, and a PostgreSQL database.
 
 ```bash
 pnpm install
@@ -66,6 +66,8 @@ pnpm exec tsc --noEmit  # type check (same command CI runs)
 pnpm seed               # seed demo content (reads .env.local; never uploads to Mux)
 pnpm seed:videos        # one-off: provision demo workout videos in Mux (idempotent)
 ```
+
+`pnpm seed:videos` reads `.env.local` and needs only Mux API credentials — `MUX_TOKEN_ID` and `MUX_TOKEN_SECRET`. It talks to the Mux API directly (no database, S3, Stripe, or Resend, and no `MUX_SIGNING_*`/`MUX_WEBHOOK_SECRET` — those are runtime app concerns). It uploads the local MP4s in `scripts/seed/assets/`, waits for encode, and caches the ids back into `scripts/seed/data/videos.ts`; re-runs reuse existing assets. Refuses to run when `NODE_ENV=production`.
 
 After any Payload schema change — never hand-edit `payload-types.ts`, `migrations/**`, or `app/(payload)/admin/importMap.js`:
 
