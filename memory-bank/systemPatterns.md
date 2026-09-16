@@ -89,6 +89,12 @@
 - Login/signup forms run Zod validation **client-side** (React Hook Form submit handler) before invoking the Server Action; server-side validation and form-level errors remain intact.
 - Server Actions are configured with allowed origins and a body size limit in `next.config.ts`.
 
+## Demo Mode
+
+- `DEMO_MODE=true` makes the whole CMS read-only via a single enforcement point: the `demoMode` Payload plugin denies collection create/update/delete and global update. Read access is never touched, and no collection defines demo-specific access rules.
+- The Local API bypasses access control, so seeding and other Local-API scripts keep working in demo mode.
+- Demo banners self-gate on `DEMO_MODE` and return `null`; the admin banner is registered statically in `payload.config.ts` (`admin.components.header`) because the admin import map is generated from the resolved config, which a config-returning-early plugin never reaches.
+
 ## Rules
 
 - Keep responsibilities separated.

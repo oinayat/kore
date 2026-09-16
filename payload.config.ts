@@ -7,6 +7,8 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 import { fileURLToPath } from "url";
 
+import { demoMode } from "./cms/plugins/demo-mode";
+
 import { Enquiries } from "./cms/collections/Enquiries";
 import { Exercises } from "./cms/collections/Exercises";
 import { Faqs } from "./cms/collections/Faqs";
@@ -34,6 +36,9 @@ export default buildConfig({
         Logo: "/cms/admin/components/Logo",
         Icon: "/cms/admin/components/Icon",
       },
+      // Renders nothing outside demo mode (guards on DEMO_MODE itself), so it
+      // is registered statically to keep the admin import map stable.
+      header: ["/cms/admin/components/demo-banner"],
     },
     livePreview: {
       url: ({ data }) => {
@@ -112,5 +117,6 @@ export default buildConfig({
         },
       },
     }),
+    demoMode,
   ],
 });
