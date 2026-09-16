@@ -24,13 +24,14 @@ import { getPayload, type Payload } from "payload";
 import { enquiriesData } from "./seed/data/enquiries";
 import { exercisesData } from "./seed/data/exercises";
 import { faqsData } from "./seed/data/faqs";
+import type { SeedMediaKey } from "./seed/data/media";
 import { nutritionGuidesData } from "./seed/data/nutrition-guides";
 import { programmesData } from "./seed/data/programmes";
 import { progressData } from "./seed/data/progress";
 import { purchasesData } from "./seed/data/purchases";
 import { testimonialsData } from "./seed/data/testimonials";
 import { SEED_PASSWORD, usersData } from "./seed/data/users";
-import { createMediaImage } from "./seed/lib/media";
+import { ensureSeedMedia } from "./seed/lib/media";
 import { ensureSeedVideos } from "./seed/lib/mux-video";
 import { richText } from "./seed/lib/rich-text";
 
@@ -50,6 +51,12 @@ async function resetAll(payload: Payload) {
   // left the live site with an empty nav — content destroyed with no
   // rollback. Leaving them untouched keeps the old nav until it is replaced.
 
+  // NOTE: `media` is deliberately NOT cleared either. Seed media is attached
+  // by reference from cached ids in scripts/seed/data/media.ts (same pattern
+  // as the Mux seed videos), so reseeding reuses the uploaded files instead
+  // of recreating them on every run. Only slots whose cached id no longer
+  // resolves are re-uploaded (see ensureSeedMedia).
+
   const collections = [
     "purchases",
     "programme-progress",
@@ -61,7 +68,6 @@ async function resetAll(payload: Payload) {
     "faqs",
     "nutrition-guides",
     "users",
-    "media",
   ] as const;
 
   for (const collection of collections) {
@@ -80,30 +86,21 @@ async function seed() {
   console.log("SEED: getPayload complete");
   await resetAll(payload);
 
-  // --- Branding media ------------------------------------------------
-  console.log("Creating branding media...");
-  const logo = await createMediaImage(payload, {
-    filename: "logo.png",
-    alt: "Kore logo",
-    width: 200,
-    height: 200,
-    color: "#7c2d12",
-  });
-  const heroImage = await createMediaImage(payload, {
-    filename: "hero.jpg",
-    sourcePath: "scripts/seed/assets/athlete-back-squat.jpg",
-    alt: "Kore hero image — athletic training under dynamic gym lighting",
-  });
-  const aboutImage = await createMediaImage(payload, {
-    filename: "coach.jpg",
-    sourcePath: "scripts/seed/assets/coach.jpg",
-    alt: "Coach portrait in the gym",
-  });
-  const exerciseImage = await createMediaImage(payload, {
-    filename: "training-community.jpg",
-    sourcePath: "scripts/seed/assets/training-community.jpg",
-    alt: "Training community exercising together in the gym",
-  });
+  // --- Seed media ------------------------------------------------------
+  // Attached BY REFERENCE from cached ids (scripts/seed/data/media.ts).
+  // Uploads happen only for slots with no valid cached id — first run, or
+  // a document deleted in the admin. Same pattern as the Mux seed videos.
+  console.log("Resolving seed media (uploading only uncached slots)...");
+  const media = await ensureSeedMedia(payload);
+  const mediaId = (key: SeedMediaKey): number => {
+    const id = media[key];
+    if (id === null) {
+      throw new Error(
+        `Seed media slot "${key}" was not provisioned — see the [media] log lines above.`,
+      );
+    }
+    return id;
+  };
 
   // --- Users -----------------------------------------------------------
   console.log(`Creating ${usersData.length} users...`);
@@ -130,7 +127,7 @@ async function seed() {
       data: {
         name: e.name,
         description: richText(e.description),
-        image: exerciseImage.id,
+        image: mediaId("exerciseCardImage"),
       },
     });
     exerciseMap.set(e.key, created.id);
@@ -141,12 +138,6 @@ async function seed() {
   const programmeMap = new Map<string, { id: number; priceCents: number }>();
   const createdProgrammeIds: number[] = [];
   for (const p of programmesData) {
-    const cover = await createMediaImage(payload, {
-      filename: `${p.slug}.jpg`,
-      alt: `${p.title} cover`,
-      sourcePath: `scripts/seed/assets/${p.image}`,
-    });
-
     const created = await payload.create({
       collection: "programmes",
       data: {
@@ -154,7 +145,7 @@ async function seed() {
         slug: p.slug,
         description: richText(p.description),
         price: p.price,
-        coverImage: cover.id,
+        coverImage: mediaId(p.mediaKey),
         phases: p.phases.map((phase) => ({
           title: phase.title,
           description: richText(phase.description),
@@ -265,22 +256,17 @@ async function seed() {
   );
 
   // --- Testimonials --------------------------------------------------
+  // No media upload: images are external randomuser.me portrait URLs
+  // stored on the record (see scripts/seed/data/testimonials.ts).
   console.log(`Creating ${testimonialsData.length} testimonials...`);
   for (const t of testimonialsData) {
-    const photo = await createMediaImage(payload, {
-      filename: `testimonial-${t.name.toLowerCase().replace(/[^a-z]/g, "-")}.png`,
-      alt: `Photo of ${t.name}`,
-      width: 400,
-      height: 400,
-      color: t.color,
-    });
     await payload.create({
       collection: "testimonials",
       data: {
         name: t.name,
         role: t.role,
         content: t.content,
-        image: photo.id,
+        imageUrl: t.image,
         featured: t.featured,
       },
     });
@@ -302,11 +288,6 @@ async function seed() {
   // --- Nutrition Guides ------------------------------------------------
   console.log(`Creating ${nutritionGuidesData.length} nutrition guides...`);
   for (const n of nutritionGuidesData) {
-    const cover = await createMediaImage(payload, {
-      filename: `${n.slug}.jpg`,
-      alt: `${n.title} cover`,
-      sourcePath: `scripts/seed/assets/${n.image}`,
-    });
     await payload.create({
       collection: "nutrition-guides",
       data: {
@@ -314,7 +295,7 @@ async function seed() {
         slug: n.slug,
         summary: n.summary,
         content: richText(n.content),
-        coverImage: cover.id,
+        coverImage: mediaId(n.mediaKey),
         featured: n.featured,
         _status: "published",
       },
@@ -402,7 +383,7 @@ async function seed() {
             "Kore was founded to make high-quality fitness coaching accessible without sacrificing the personal touch.",
             "Every programme is designed from real coaching experience — not generic templates.",
           ]),
-          image: aboutImage.id,
+          image: mediaId("coachPortrait"),
           imageOnRight: false,
         },
         {
@@ -480,7 +461,7 @@ async function seed() {
           heading: "Train With Purpose. Live With Confidence.",
           subtitle:
             "Kore designed for those who refuse to settle. Custom training, precision nutrition, and unwavering support to unlock your true potential.",
-          backgroundImage: heroImage.id,
+          backgroundImage: mediaId("homepageHero"),
           link: {
             label: "find yout porgramme",
             type: "internal",
@@ -593,7 +574,7 @@ async function seed() {
           accentWord: "No fad diets.",
           intro:
             "Training is only half the equation. Every coach builds your nutrition around how you actually live — real food, clear targets, zero guesswork.",
-          image: aboutImage.id,
+          image: mediaId("coachPortrait"),
           imageAlt:
             "High-protein meal prep bowls with grilled chicken, quinoa and greens",
           targetsLabel: "Today's targets",
@@ -716,7 +697,9 @@ async function seed() {
     data: {
       siteName: "Kore",
       tagline: "Personal Training & Fitness Coaching",
-      logo: logo.id,
+      // brandLogo has no local source file — provision it via the Payload
+      // admin and paste its media id into scripts/seed/data/media.ts.
+      ...(media.brandLogo !== null && { logo: media.brandLogo }),
       contactEmail: "hello@kore.demo",
       contactPhone: "+44 20 7946 0958",
       socialLinks: [

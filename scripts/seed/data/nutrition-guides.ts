@@ -1,10 +1,12 @@
+import type { SeedMediaKey } from "./media";
+
 export type NutritionGuideSeed = {
   title: string;
   slug: string;
   summary: string;
   content: string[];
-  /** Asset filename (relative to scripts/seed/assets/) used as the guide cover. */
-  image: string;
+  /** Cached seed media slot used as the guide cover (see data/media.ts). */
+  mediaKey: SeedMediaKey;
   featured: boolean;
 };
 
@@ -18,7 +20,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Meal prep doesn't have to be complicated. A few staple proteins and batch-cooked carbs set you up for a full week.",
       "Start with 2-3 protein sources, 2 carb sources, and plenty of vegetables.",
     ],
-    image: "nutrition-meal-prep.jpg",
+    mediaKey: "mealPrepGuideCover",
     featured: true,
   },
   {
@@ -30,7 +32,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Protein supports muscle repair, carbohydrates fuel training, and fats support hormone health.",
       "Focus on consistent protein intake and adjust carbs based on activity level.",
     ],
-    image: "nutrition.jpg",
+    mediaKey: "macrosGuideCover",
     featured: true,
   },
   {
@@ -42,7 +44,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Even mild dehydration can reduce strength and endurance performance measurably.",
       "Drink a glass of water first thing in the morning and one before each meal.",
     ],
-    image: "nutrition (2).jpg",
+    mediaKey: "hydrationGuideCover",
     featured: false,
   },
   {
@@ -54,7 +56,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "A balanced pre-workout meal 1-2 hours before training combines carbs and a moderate amount of protein.",
       "Avoid heavy fats and fibre too close to training to prevent discomfort.",
     ],
-    image: "nutrition (3).jpg",
+    mediaKey: "preWorkoutGuideCover",
     featured: false,
   },
   {
@@ -66,7 +68,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Protein and carbs post-workout support glycogen replenishment and muscle repair.",
       "Consistency across the day matters more than hitting a narrow post-workout window.",
     ],
-    image: "nutrition (4).jpg",
+    mediaKey: "recoveryMealsGuideCover",
     featured: false,
   },
   {
@@ -78,7 +80,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Meal timing matters less than total daily nutrition — prioritise getting enough protein across the day.",
       "Keep portable, high-protein snacks on hand for unpredictable days.",
     ],
-    image: "nutrition-meal-prep.jpg",
+    mediaKey: "mealTimingGuideCover",
     featured: false,
   },
   {
@@ -90,7 +92,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Fill half your plate with vegetables, a quarter with protein, and a quarter with carbohydrates.",
       "Add a small amount of healthy fat and adjust portions based on your goals.",
     ],
-    image: "nutrition.jpg",
+    mediaKey: "balancedPlateGuideCover",
     featured: true,
   },
   {
@@ -102,7 +104,7 @@ export const nutritionGuidesData: NutritionGuideSeed[] = [
       "Pairing protein with fibre helps snacks feel more satisfying and supports appetite control.",
       "Greek yoghurt, cottage cheese, and boiled eggs are simple, versatile options.",
     ],
-    image: "nutrition (2).jpg",
+    mediaKey: "fatLossSnacksGuideCover",
     featured: false,
   },
 ];

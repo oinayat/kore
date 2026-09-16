@@ -1,3 +1,5 @@
+import type { SeedMediaKey } from "./media";
+
 export type ProgrammeDaySeed = {
   title: string;
   dayNumber: number;
@@ -27,8 +29,8 @@ export type ProgrammeSeed = {
   description: string[];
   /** Price in minor units (US cents) — e.g. 14900 = $149.00; 0 = free. */
   price: number;
-  /** Asset filename (relative to scripts/seed/assets/) used as the programme cover. */
-  image: string;
+  /** Cached seed media slot used as the programme cover (see data/media.ts). */
+  mediaKey: SeedMediaKey;
   phases: ProgrammePhaseSeed[];
 };
 
@@ -40,7 +42,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "12-Week Strength Builder",
     slug: "12-week-strength-builder",
     price: 14900, // $149.00
-    image: "strength.jpg",
+    mediaKey: "strengthBuilderCover",
     description: [
       "A comprehensive 12-week strength programme designed to build muscle and increase your major lifts.",
       "Includes full guidance, progressive overload structure, and built-in deload weeks.",
@@ -314,7 +316,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "8-Week Fat Loss Kickstart",
     slug: "8-week-fat-loss-kickstart",
     price: 9900, // $99.00
-    image: "fatloss.jpg",
+    mediaKey: "fatLossKickstartCover",
     description: [
       "An 8-week metabolism-building programme that pairs full-body strength circuits with progressive conditioning — no endless treadmill sessions.",
       "Three to four short sessions a week, each finished in 45 minutes. Weeks 1-4 build the engine; weeks 5-8 turn up the intensity as your work capacity grows.",
@@ -530,7 +532,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Mobility & Recovery Foundations",
     slug: "mobility-recovery-foundations",
     price: 0, // free
-    image: "mobility.jpg",
+    mediaKey: "mobilityFoundationsCover",
     description: [
       "A free, gentle 4-week programme for desk workers and anyone rebuilding the basics: hip mobility, thoracic rotation, and core control.",
       "Three short sessions a week, 15-20 minutes each, no equipment needed. Run it standalone or alongside any strength programme as dedicated recovery work.",
@@ -671,7 +673,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Advanced Powerlifting Prep",
     slug: "advanced-powerlifting-prep",
     price: 19900, // $199.00
-    image: "powerlifting.jpg",
+    mediaKey: "powerliftingPrepCover",
     description: [
       "A 12-week meet-prep cycle for the squat, bench and deadlift: hypertrophy base → strength block → peaking with openers and attempts.",
       "Three sessions a week plus optional light accessory days. Assumes you can already squat, bench and deadlift with solid technique — this programme polishes and peaks, it doesn't teach.",
@@ -879,7 +881,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "4-Week Home Workout Starter",
     slug: "4-week-home-workout-starter",
     price: 3900, // $39.00
-    image: "home-workout.jpg",
+    mediaKey: "homeWorkoutStarterCover",
     description: [
       "A 4-week habit-builder that needs nothing more than your bodyweight and a patch of floor — perfect if you're starting (or restarting) from zero.",
       "Three 20-minute sessions a week. One light kettlebell or backpack makes it harder in Phase 2, but is never required.",
@@ -1048,7 +1050,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Beginner Full Body Basics",
     slug: "beginner-full-body-basics",
     price: 5900, // $59.00
-    image: "beginner.jpg",
+    mediaKey: "beginnerBasicsCover",
     description: [
       "A 6-week introduction to barbell training covering the five fundamental patterns: squat, hinge, push, pull and carry.",
       "Two coached sessions a week in a commercial gym, with clear video demos and load-selection rules so you always know exactly what weight to pick.",
@@ -1167,7 +1169,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Postnatal Return to Fitness",
     slug: "postnatal-return-to-fitness",
     price: 7900, // $79.00
-    image: "postnatal.jpg",
+    mediaKey: "postnatalReturnCover",
     description: [
       "A gentle 8-week rebuild designed with women's-health physio guidance: breath-first core restoration, then progressive full-body strength.",
       "Start any time after your 6-week GP check. Sessions are 20-25 minutes, designed for interrupted sleep and unpredictable days — short is the point.",
@@ -1299,7 +1301,7 @@ export const programmesData: ProgrammeSeed[] = [
     title: "Busy Professional 20-Minute Workouts",
     slug: "busy-professional-20-minute-workouts",
     price: 6900, // $69.00
-    image: "busy-professional-workout.jpg",
+    mediaKey: "busyProCover",
     description: [
       "Six weeks of 20-minute sessions built for hotel rooms, home offices and packed calendars — a kettlebell or dumbbell is the only equipment.",
       "Two full-body strength sessions and one conditioning session a week. Superset structure keeps you moving; the timer keeps you honest.",

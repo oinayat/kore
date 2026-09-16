@@ -2,9 +2,10 @@
 
 ## Current Focus
 
-Cents-based Stripe pricing verified end-to-end (reseed → stripe listen → 4242
-purchase → Dashboard + DB amounts). Returning to Phase 4B polish
-(Outcomes/Marquee migration).
+Seed media reworked to the cached-id video pattern: purpose-named slots in
+`scripts/seed/data/media.ts`, placeholder image generation removed, testimonial
+images via randomuser.me (no media). Awaiting reseed to confirm first-run
+upload + id caching; types + migration for the Testimonials `imageUrl` field.
 
 ## Next Steps
 
