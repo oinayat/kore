@@ -7,8 +7,8 @@ import Link from "next/link";
 import { getPayload } from "payload";
 
 import config from "@payload-config";
-import { getPurchasedProgrammes } from "@/features/billing/access";
 import { getProgressRecord } from "@/features/programmes/lib/progress";
+import { getAccessibleProgrammes } from "@/features/programmes/queries";
 import { getCurrentUser } from "@/lib/auth/session";
 
 export const metadata = {
@@ -29,7 +29,7 @@ function miniProgress(percent: number) {
 
 export default async function DashboardPage() {
   const user = await getCurrentUser();
-  const programmes = user ? await getPurchasedProgrammes(user.id) : [];
+  const programmes = user ? await getAccessibleProgrammes(user.id) : [];
 
   const payload = await getPayload({ config });
 

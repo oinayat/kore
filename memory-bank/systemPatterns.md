@@ -28,6 +28,7 @@
 - admin has full access; coach manages content; customer accesses permitted own data.
 - Signup always creates customers.
 - Purchase access comes from verified purchase records.
+- Entitlement is centralized in `features/billing/access.ts`: open programmes (`price <= 0`) are available to any authenticated member without a purchase (`hasProgrammeEntitlement`); paid programmes require a completed `Purchases` record (`hasProgrammeAccess`).
 
 ## State & Forms
 

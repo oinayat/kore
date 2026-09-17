@@ -64,3 +64,37 @@ export async function hasProgrammeAccess(
 
   return docs.length > 0;
 }
+
+/**
+ * The programme fields the entitlement rule needs — nothing more. Callers that
+ * already hold the programme document (dashboard pages, the workout action,
+ * playback) pass it directly, so the free case never costs a purchase query.
+ */
+type ProgrammeAccessShape = Pick<Programme, "id" | "price">;
+
+/**
+ * An open programme (price 0) is available to every authenticated member.
+ * Free programmes never reach Stripe (`checkoutAction` redirects them back to
+ * the sales page), so no purchase record can exist for them — access cannot
+ * come from `purchases`.
+ */
+export function isOpenProgramme(programme: ProgrammeAccessShape): boolean {
+  return programme.price <= 0;
+}
+
+/**
+ * Whether the authenticated user may access the programme: open programmes are
+ * available to any authenticated member; paid programmes require a completed
+ * purchase. Authentication itself is enforced by the caller (pages redirect
+ * anonymous users to /login; playback rejects unauthenticated requests).
+ */
+export async function hasProgrammeEntitlement(
+  userId: number,
+  programme: ProgrammeAccessShape,
+): Promise<boolean> {
+  if (isOpenProgramme(programme)) {
+    return true;
+  }
+
+  return hasProgrammeAccess(userId, programme.id);
+}

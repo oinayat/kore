@@ -3,7 +3,7 @@ import "server-only";
 import type { Programme } from "@/payload-types";
 import { getPayload } from "payload";
 
-import { hasProgrammeAccess } from "@/features/billing/access";
+import { hasProgrammeEntitlement } from "@/features/billing/access";
 import type { CurrentUser } from "@/lib/auth/session";
 import { signPlaybackToken } from "@/lib/mux/playback";
 import config from "@payload-config";
@@ -96,12 +96,13 @@ export async function resolvePlayback(
     };
   }
 
-  // Purchased content — must be authenticated AND entitled.
+  // Purchased content — must be authenticated AND entitled. Open (free)
+  // programmes are entitled to any authenticated member without a purchase.
   if (!currentUser) {
     return { ok: false, reason: "unauthorized" };
   }
 
-  const entitled = await hasProgrammeAccess(currentUser.id, programmeId);
+  const entitled = await hasProgrammeEntitlement(currentUser.id, programme);
   if (!entitled) {
     return { ok: false, reason: "unauthorized" };
   }

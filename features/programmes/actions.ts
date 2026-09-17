@@ -3,7 +3,7 @@
 import { getPayload } from "payload";
 
 import config from "@payload-config";
-import { hasProgrammeAccess } from "@/features/billing/access";
+import { hasProgrammeEntitlement } from "@/features/billing/access";
 import { getCurrentUser } from "@/lib/auth/session";
 
 import type { ProgrammeProgressStats, WorkoutDayRef } from "./types";
@@ -35,9 +35,9 @@ const initialState: CompleteWorkoutState = {
  * the result to the `programme-progress` collection.
  *
  * This is the only write path for customer progress: it verifies the caller is
- * an authenticated customer with a completed purchase for the programme, and
- * that the day is a real workout day within it. It never trusts
- * client-supplied ownership or entitlement state.
+ * an authenticated customer entitled to the programme (a completed purchase,
+ * or an open/free programme), and that the day is a real workout day within
+ * it. It never trusts client-supplied ownership or entitlement state.
  *
  * Action-state contract for `useActionState`:
  *   prevState — the previous result (ignored; completion is idempotent)
@@ -67,18 +67,10 @@ export async function completeWorkoutAction(
     return { ...initialState, error: "You must be signed in." };
   }
 
-  const entitled = await hasProgrammeAccess(user.id, programmeId);
-  if (!entitled) {
-    return {
-      ...initialState,
-      error: "You don't have access to this programme.",
-    };
-  }
-
   const payload = await getPayload({ config });
 
-  // Re-read the programme so the day is validated against the live structure
-  // (never trust a stale client dayId).
+  // Re-read the programme so entitlement and the requested day are validated
+  // against the live structure (never trust a stale client dayId).
   const { docs } = await payload.find({
     collection: "programmes",
     limit: 1,
@@ -92,6 +84,16 @@ export async function completeWorkoutAction(
 
   if (!programme) {
     return { ...initialState, error: "Programme not found." };
+  }
+
+  // Entitlement is re-verified server-side against the live document: a
+  // completed purchase, or an open/free programme.
+  const entitled = await hasProgrammeEntitlement(user.id, programme);
+  if (!entitled) {
+    return {
+      ...initialState,
+      error: "You don't have access to this programme.",
+    };
   }
 
   const workoutDays = getWorkoutDays(programme);

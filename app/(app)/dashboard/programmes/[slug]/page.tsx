@@ -9,7 +9,7 @@ import { getPayload } from "payload";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 
 import config from "@payload-config";
-import { hasProgrammeAccess } from "@/features/billing/access";
+import { hasProgrammeEntitlement } from "@/features/billing/access";
 import { CurriculumDrawer } from "@/features/programmes/components/curriculum-drawer";
 import { CurriculumSidebar } from "@/features/programmes/components/curriculum-sidebar";
 import { ProgressBar } from "@/features/programmes/components/programme-progress";
@@ -63,7 +63,7 @@ export default async function DashboardProgrammePage({ params }: PageProps) {
     notFound();
   }
 
-  const hasAccess = await hasProgrammeAccess(user.id, programme.id);
+  const hasAccess = await hasProgrammeEntitlement(user.id, programme);
   if (!hasAccess) {
     notFound();
   }

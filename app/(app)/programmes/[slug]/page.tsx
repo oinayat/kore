@@ -44,7 +44,8 @@ export async function generateMetadata({
  *
  * Deliberately does NOT render the full curriculum: the phase/day breakdown is
  * surfaced as a locked preview, and the workout content itself stays behind
- * purchase entitlements on `/dashboard/programmes/[slug]`. Entitlement is
+ * server-side entitlement on `/dashboard/programmes/[slug]` — a completed
+ * purchase, or an open/free programme for any signed-in member. Entitlement is
  * re-verified server-side here to show owners a "continue" CTA rather than a
  * purchase button.
  */
@@ -193,7 +194,7 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
                     </div>
 
                     <div className="mt-7 flex flex-col gap-3">
-                      {owned || isFree ? (
+                      {owned || (isFree && user) ? (
                         <Link
                           href={`/dashboard/programmes/${detail.slug}`}
                           className={cn(
@@ -202,6 +203,17 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
                           )}
                         >
                           {owned ? "Continue in dashboard" : "Start programme"}
+                          <ArrowRightIcon weight="bold" className="size-4" />
+                        </Link>
+                      ) : isFree ? (
+                        <Link
+                          href="/login"
+                          className={cn(
+                            buttonVariants({ size: "lg" }),
+                            "w-full justify-between",
+                          )}
+                        >
+                          Sign in to start
                           <ArrowRightIcon weight="bold" className="size-4" />
                         </Link>
                       ) : (
@@ -217,7 +229,9 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
                         "Video guidance for every session",
                         "Set, rep and rest targets built in",
                         "Progress tracking across the programme",
-                        "Lifetime access after purchase",
+                        isFree
+                          ? "Free access — sign in to start"
+                          : "Lifetime access after purchase",
                       ].map((item) => (
                         <li
                           key={item}
@@ -302,7 +316,7 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
                       </div>
                     ))}
 
-                    {!owned && (
+                    {!owned && !isFree && (
                       <p className="mt-2 text-xs text-muted-foreground">
                         Unlock set-by-set instructions and coaching video for
                         every session when you purchase.

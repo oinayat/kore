@@ -1,6 +1,10 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 
+import {
+  getPurchasedProgrammes,
+  isOpenProgramme,
+} from "@/features/billing/access";
 import type { Programme } from "@/payload-types";
 
 /**
@@ -54,4 +58,32 @@ export async function getPublishedProgrammeBySlug(
   });
 
   return docs[0] ?? null;
+}
+
+/** Published programmes that are open to every member (price 0 — free). */
+export async function getOpenProgrammes(): Promise<Programme[]> {
+  return (await getPublishedProgrammes()).filter(isOpenProgramme);
+}
+
+/**
+ * Programmes the authenticated user can open: completed purchases plus open
+ * (free) published programmes, deduplicated by id. Purchases come first
+ * (newest first by purchase date); open programmes follow alphabetically.
+ */
+export async function getAccessibleProgrammes(
+  userId: number,
+): Promise<Programme[]> {
+  const [purchased, open] = await Promise.all([
+    getPurchasedProgrammes(userId),
+    getOpenProgrammes(),
+  ]);
+
+  const seen = new Set<number>();
+  return [...purchased, ...open].filter((programme) => {
+    if (seen.has(programme.id)) {
+      return false;
+    }
+    seen.add(programme.id);
+    return true;
+  });
 }

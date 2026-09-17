@@ -59,7 +59,7 @@ Protect against:
 
 ## Content Types
 
-- **Public videos:** Programme previews and intentionally free content can use public Mux playback.
+- **Public videos:** Programme previews and free-programme content stay on signed playback — preview videos are minted anonymously (`isPreview`), free-programme videos require an authenticated member but no purchase.
 - **Purchased programme videos:**
   **Authentication → Entitlement check → Short-lived signed playback → Mux streaming**
 

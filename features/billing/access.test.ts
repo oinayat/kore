@@ -3,7 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getPayload } from "payload";
 
 import type { Programme } from "@/payload-types";
-import { getPurchasedProgrammes, hasProgrammeAccess } from "./access";
+import {
+  getPurchasedProgrammes,
+  hasProgrammeAccess,
+  hasProgrammeEntitlement,
+  isOpenProgramme,
+} from "./access";
 
 vi.mock("payload", () => ({ getPayload: vi.fn() }));
 vi.mock("@payload-config", () => ({ default: {} }));
@@ -86,5 +91,56 @@ describe("hasProgrammeAccess", () => {
   it("returns false when the user has no completed purchase", async () => {
     mockPayloadFind([]);
     await expect(hasProgrammeAccess(42, 5)).resolves.toBe(false);
+  });
+});
+
+const paidProgramme = {
+  id: 5,
+  title: "12-Week Strength",
+  slug: "12-week-strength",
+  price: 14900,
+} as unknown as Programme;
+
+const openProgramme = {
+  id: 5,
+  title: "Mobility & Recovery Foundations",
+  slug: "mobility-recovery-foundations",
+  price: 0,
+} as unknown as Programme;
+
+describe("isOpenProgramme", () => {
+  it("treats price 0 as open", () => {
+    expect(isOpenProgramme(openProgramme)).toBe(true);
+  });
+
+  it("treats a paid price as closed", () => {
+    expect(isOpenProgramme(paidProgramme)).toBe(false);
+  });
+});
+
+describe("hasProgrammeEntitlement", () => {
+  it("grants open programmes without querying purchases", async () => {
+    const find = mockPayloadFind([]);
+
+    await expect(hasProgrammeEntitlement(42, openProgramme)).resolves.toBe(
+      true,
+    );
+    expect(find).not.toHaveBeenCalled();
+  });
+
+  it("falls back to the completed-purchase check for paid programmes", async () => {
+    mockPayloadFind([{ programme }]);
+
+    await expect(hasProgrammeEntitlement(42, paidProgramme)).resolves.toBe(
+      true,
+    );
+  });
+
+  it("denies paid programmes without a completed purchase", async () => {
+    mockPayloadFind([]);
+
+    await expect(hasProgrammeEntitlement(42, paidProgramme)).resolves.toBe(
+      false,
+    );
   });
 });
