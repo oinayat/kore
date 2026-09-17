@@ -4,7 +4,12 @@ allowBuilds:
   esbuild: true
   workerd: true
   "@sentry/cli": false
+
 ignoredBuiltDependencies: []
 
-overrides:
-  sharp: "0.35.3"
+supportedArchitectures:
+  os:
+    - linux
+    - win32
+  cpu:
+    - x64
