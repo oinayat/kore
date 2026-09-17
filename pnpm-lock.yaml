@@ -9054,10 +9054,10 @@ packages:
       }
     engines: { node: ">= 0.4" }
 
-  systeminformation@5.33.10:
+  systeminformation@5.33.11:
     resolution:
       {
-        integrity: sha512-/NXbMVASt2UbSVgmWto4aBTIAeuYY7zOELpZybmNxqpsrbo5uYHpuEPf5nkyrPng0uG5YOb+Yv6s0FyKY4mDQg==,
+        integrity: sha512-CNGk+882EQbsbPzaoxeBcYyx+nk0uTj5JzW8w0EXGSCazndNRAh9SE0V5tyMbdONGKilbIBJsyskF4WmZDk7uA==,
       }
     engines: { node: ">=10.0.0" }
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
@@ -10285,7 +10285,7 @@ snapshots:
       object-treeify: 1.1.33
       open: 8.4.2
       picomatch: 4.0.7
-      systeminformation: 5.33.10
+      systeminformation: 5.33.11
       undici: 7.29.1
       which: 4.0.0
       yocto-spinner: 1.2.2
@@ -15615,7 +15615,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  systeminformation@5.33.10: {}
+  systeminformation@5.33.11: {}
 
   tabbable@6.5.0: {}
 
