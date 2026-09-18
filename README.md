@@ -43,17 +43,29 @@ pnpm dev                     # http://localhost:3000 — admin at /admin
 
 Demo customers already own purchased programmes — `sam@kore.demo` is mid-programme with tracked progress, so the member dashboard has real content without a live checkout.
 
+In demo mode (`DEMO_MODE=true` + `NEXT_PUBLIC_DEMO_MODE=true`), the login page also offers **one-click "Log in as Admin / Coach / Customer" buttons** for these seed accounts. Everything else is strictly read-only.
+
+### Demo deployment (read-only by construction)
+
+Demo mode provides a safe, read-only version of the platform for demonstration purposes. When enabled (`DEMO_MODE=true`):
+
+- All content can be viewed but not modified
+- Admin interface shows data but prevents changes
+- No real payments, emails, or video uploads occur
+
+**For technical deployment:** See `memory-bank/techContext.md` for detailed setup instructions including database role configuration and credential requirements.
+
 ### Environment variables
 
 | Group   | Keys                                                                                                       |
 | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Payload | `PAYLOAD_SECRET`, `DATABASE_URL`                                                                           |
+| Payload | `PAYLOAD_SECRET`, `DATABASE_URL`, `DATABASE_URL_MIGRATE` (deploys/migrations only), `DEMO_MODE`            |
 | Stripe  | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`                         |
 | Media   | `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT`, `S3_REGION`, `S3_FORCE_PATH_STYLE` |
 | Email   | `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`                                                                     |
 | Mux     | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`  |
 | Sentry  | `SENTRY_AUTH_TOKEN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENABLED`                                            |
-| Site    | `NEXT_PUBLIC_SITE_URL`                                                                                     |
+| Site    | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_DEMO_MODE` (cosmetic demo banner only)                                |
 
 ## Commands
 

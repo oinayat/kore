@@ -92,10 +92,11 @@
 
 ## Demo Mode
 
-- Read-only mode has two layers, and both are required: the `demoMode` Payload plugin (the sole access-control point) covers the admin panel and Payload's REST/GraphQL, while the root `proxy.ts` write guard (403 on non-read methods) covers this app's own route handlers and Server Actions.
-- Payload's Local API defaults `overrideAccess` to `true`, so the plugin alone does not stop server-side writes (enquiries, signup, billing, progress). Those are covered at the HTTP boundary by `proxy.ts`.
-- The Local API bypass is deliberate: in-process scripts such as the seed script never make an HTTP request, so `pnpm seed` still works in demo mode.
-- Demo mode uses `NEXT_PUBLIC_DEMO_MODE` (not `DEMO_MODE`) so the flag is inlined into the Edge/Proxy bundle at build time — changing it requires a rebuild, not just a restart.
+- Demo mode (`DEMO_MODE`) is a dedicated read-only deployment, enforced in four independent layers: (1) the `demoMode` Payload plugin — `beforeOperation` hooks **throw** on create/update/delete (collections + globals), covering the Admin Panel, REST, GraphQL and the Local API (which bypasses access control); `access: deny` provides the read-only admin UX; `lockDocuments: false` removes edit-lock writes; the `users` collection keeps only `update` (session writes for login/refresh). (2) Every mutating Server Action routes its write core through the `mutation()` wrapper in `lib/demo/action.ts` — demo returns a friendly structured "not saved" result instead of running Stripe/Resend/Mux for real; `lib/demo/mutation-convention.test.ts` enforces the convention in CI. (3) Mutating route handlers guard on `DEMO_MODE` from `lib/demo/flag.ts` (`server-only`). (4) The demo deployment's runtime DB role is read-only in Postgres; migrations use a separate privileged `DATABASE_URL_MIGRATE`.
+- `DEMO_MODE` (server-only enforcement, `lib/demo/flag.ts`) and `NEXT_PUBLIC_DEMO_MODE` (cosmetic banners/UI only) are deliberately separate flags — never enforce on the public one.
+- There is no `proxy.ts` write guard: per the Next.js 16 docs the proxy is an optimistic edge check, not an authorization layer. `scripts/seed.ts` forces `DEMO_MODE=false` and dynamically imports the Payload config so seeding (which legitimately writes the throwaway demo DB) still works.
+- The Local API bypass is real on Payload 3.86.0 (access control is skipped by default in the Local API) — which is exactly why the demoMode plugin enforces via `beforeOperation` hooks (hooks run regardless of `overrideAccess`), not access control alone.
+- `DEMO_MODE` is a server-side env var (rebuild-free, read at runtime); `NEXT_PUBLIC_DEMO_MODE` is inlined into client bundles at build time — changing it requires a rebuild.
 - Demo banners self-gate on `NEXT_PUBLIC_DEMO_MODE`; the admin banner is registered statically because the admin import map is generated from the resolved config.
 
 ## Rules

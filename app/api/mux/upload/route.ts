@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { startVideoUpload } from "@/features/video/lib/upload";
 import { getCurrentUser } from "@/lib/auth/session";
+import { isDemoMode } from "@/lib/demo/flag";
 
 export const runtime = "nodejs";
 
@@ -19,6 +20,16 @@ const uploadBodySchema = z.object({
  * server-side code path for both first upload and replace.
  */
 export async function POST(request: Request) {
+  // Demo mode: content must stay untouched, and the demo Mux token is
+  // disabled anyway. Guarded server-side (authoritative), independent of any
+  // edge/proxy layer.
+  if (isDemoMode()) {
+    return NextResponse.json(
+      { error: "Demo mode: video uploads are disabled." },
+      { status: 403 },
+    );
+  }
+
   const user = await getCurrentUser();
 
   if (!user || (user.role !== "admin" && user.role !== "coach")) {

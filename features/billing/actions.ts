@@ -5,6 +5,7 @@ import { getPayload } from "payload";
 
 import config from "@payload-config";
 import { getCurrentUser } from "@/lib/auth/session";
+import { isDemoMode } from "@/lib/demo/flag";
 import { createCheckoutSession } from "./client";
 
 /**
@@ -12,6 +13,11 @@ import { createCheckoutSession } from "./client";
  *
  * Requires an authenticated customer. Fetches the programme, creates a Stripe
  * Checkout Session, and redirects the browser to Stripe's hosted payment page.
+ *
+ * Demo mode: blocked. A checkout session would be a real Stripe session
+ * (and the demo Stripe key is read-only anyway) — the visitor is redirected
+ * back to the programme page, where the demo banner explains the boundary.
+ * The Stripe webhook is equally inert: the demo key cannot create charges.
  */
 export async function checkoutAction(programmeId: number): Promise<void> {
   const user = await getCurrentUser();
@@ -34,6 +40,10 @@ export async function checkoutAction(programmeId: number): Promise<void> {
 
   if (!programme) {
     redirect("/programmes");
+  }
+
+  if (isDemoMode()) {
+    redirect(`/programmes/${programme.slug}`);
   }
 
   // Free programmes are not purchasable through Stripe.

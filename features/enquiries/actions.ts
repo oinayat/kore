@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 
 import { enquirySchema } from "@/features/enquiries/schemas";
+import { mutation } from "@/lib/demo/action";
 
 export type EnquiryActionState = {
   errors?: Record<string, string[] | undefined>;
@@ -33,7 +34,11 @@ export async function submitEnquiryAction(
     };
   }
 
-  try {
+  // The persist runs through the `mutation()` demo chokepoint: in demo mode
+  // the enquiry is validated fully (so the flow feels real) but nothing is
+  // written — anywhere, including Payload (also locked by the demoMode
+  // plugin) or Resend.
+  const result = await mutation("enquiry", async () => {
     const payload = await getPayload({ config });
 
     await payload.create({
@@ -46,10 +51,10 @@ export async function submitEnquiryAction(
         status: "new",
       },
     });
-  } catch {
-    return {
-      message: "Something went wrong. Please try again.",
-    };
+  })();
+
+  if (!result.ok) {
+    return { message: result.error };
   }
 
   return { success: true };

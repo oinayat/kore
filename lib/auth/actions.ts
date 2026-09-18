@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { getPayload } from "payload";
 
 import { loginSchema, signupSchema } from "@/lib/auth/schemas";
+import { mutation } from "@/lib/demo/action";
 import { z } from "zod";
 
 export type ActionState = {
@@ -53,6 +54,10 @@ export async function loginAction(
  *
  * The role is always "customer" and is set server-side — it is never
  * accepted from client input.
+ *
+ * The account-creation core runs through the `mutation()` demo chokepoint:
+ * in demo mode it returns a friendly "not saved" result instead of creating
+ * anything.
  */
 export async function signupAction(
   _prevState: ActionState,
@@ -71,7 +76,7 @@ export async function signupAction(
     };
   }
 
-  try {
+  const result = await mutation("sign-up", async () => {
     const payload = await getPayload({ config });
 
     await payload.create({
@@ -94,10 +99,13 @@ export async function signupAction(
       email: parsed.data.email,
       password: parsed.data.password,
     });
-  } catch {
+  })();
+
+  if (!result.ok) {
     return {
-      message:
-        "We could not create your account. The email may already be in use.",
+      message: result.demo
+        ? `${result.error} Use one of the seeded demo accounts on the login page.`
+        : "We could not create your account. The email may already be in use.",
     };
   }
 

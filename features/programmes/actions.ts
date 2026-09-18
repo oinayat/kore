@@ -5,6 +5,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { hasProgrammeEntitlement } from "@/features/billing/access";
 import { getCurrentUser } from "@/lib/auth/session";
+import { mutation } from "@/lib/demo/action";
 
 import type { ProgrammeProgressStats, WorkoutDayRef } from "./types";
 import {
@@ -101,12 +102,18 @@ export async function completeWorkoutAction(
     return { ...initialState, error: "Workout not found." };
   }
 
-  const completedWorkoutIds = await markWorkoutComplete(
-    payload,
-    user.id,
-    programmeId,
-    dayId,
-  );
+  // The persist runs through the `mutation()` demo chokepoint: in demo mode
+  // the visitor gets a friendly "not saved" error and nothing is written —
+  // even though the demoMode plugin would also throw at the data layer.
+  const result = await mutation("workout completion", () =>
+    markWorkoutComplete(payload, user.id, programmeId, dayId),
+  )();
+
+  if (!result.ok) {
+    return { ...initialState, error: result.error };
+  }
+
+  const completedWorkoutIds = result.data;
 
   const stats = computeProgressStats(workoutDays, completedWorkoutIds);
 

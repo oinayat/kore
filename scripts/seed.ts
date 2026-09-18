@@ -18,7 +18,14 @@
  * Run with: pnpm seed
  */
 
-import config from "@payload-config";
+// Seeding writes are legitimate — they populate the throwaway demo database —
+// so the demo-mode Payload lockdown must not be active while seeding runs.
+// Force the flag off BEFORE the Payload config (and its plugins) module is
+// evaluated; the import must therefore be dynamic, not static.
+process.env.DEMO_MODE = "false";
+
+const { default: config } = await import("@payload-config");
+
 import { getPayload, type Payload } from "payload";
 
 import { enquiriesData } from "./seed/data/enquiries";

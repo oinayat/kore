@@ -24,7 +24,8 @@
 - README replaced with a concise project front door linking to `memory-bank/` for detail.
 - Progress tracking: new `programme-progress` collection (isSelf access, one record per customer + programme, derived current state) with a single server-action write path re-verifying entitlement; types + migration generated (CI applies).
 - Member program experience: Udemy-style overview + workout learning pages (Mux video, exercises with sets/reps/rest, mark complete, prev/next nav), desktop curriculum sidebar, mobile contents drawer, resume/continue CTA, per-programme progress on dashboard My Programmes cards.
-- Demo mode (`NEXT_PUBLIC_DEMO_MODE`): read-only via the `demoMode` Payload plugin and a `proxy.ts` write guard; gated admin/public banners.
+
+- Demo mode (`DEMO_MODE`): complete read-only revamp with Payload lockdown, server-only flag, and proper demo deployment requirements.
 - Free programmes: price-0 programmes are member-accessible end to end (overview, workouts, Mux video, mark-complete, dashboard list) via a single `hasProgrammeEntitlement` rule; the sales-page CTA no longer 404s.
 
 ## Remaining — Phase 4B

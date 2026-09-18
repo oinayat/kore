@@ -8,7 +8,6 @@ import sharp from "sharp";
 import { fileURLToPath } from "url";
 
 import { demoMode } from "./cms/plugins/demo-mode";
-
 import { Enquiries } from "./cms/collections/Enquiries";
 import { Exercises } from "./cms/collections/Exercises";
 import { Faqs } from "./cms/collections/Faqs";
@@ -117,6 +116,14 @@ export default buildConfig({
         },
       },
     }),
-    demoMode,
+    // Demo-mode lockdown — registered LAST so it wraps collections added by
+    // other plugins, and maps only over our own collections (internal
+    // payload-* tables are injected after plugins, keeping admin preferences
+    // and migrations working). Reads DEMO_MODE (server-side enforcement flag);
+    // the users collection keeps `update` so demo logins can write sessions.
+    demoMode({
+      enabled: process.env.DEMO_MODE === "true",
+      allowWritesTo: [Users.slug],
+    }),
   ],
 });
