@@ -24,6 +24,7 @@
 - README replaced with a concise project front door linking to `memory-bank/` for detail.
 - Progress tracking: new `programme-progress` collection (isSelf access, one record per customer + programme, derived current state) with a single server-action write path re-verifying entitlement; types + migration generated (CI applies).
 - Member program experience: Udemy-style overview + workout learning pages (Mux video, exercises with sets/reps/rest, mark complete, prev/next nav), desktop curriculum sidebar, mobile contents drawer, resume/continue CTA, per-programme progress on dashboard My Programmes cards.
+- YouTube embeds: `youtube-videos` collection (paste any URL format; ID extracted + title/author/thumbnail auto-fetched from public oEmbed at save-time, no API key) + homepage `youtubeGrid` block with click-to-load youtube-nocookie facade; seeded with verified public fitness videos.
 
 - Demo mode (`DEMO_MODE`): complete read-only revamp with Payload lockdown, server-only flag, and proper demo deployment requirements.
 - Free programmes: price-0 programmes are member-accessible end to end (overview, workouts, Mux video, mark-complete, dashboard list) via a single `hasProgrammeEntitlement` rule; the sales-page CTA no longer 404s.
@@ -36,7 +37,7 @@
 
 ## Backlog (beyond Phase 4B)
 
-- YouTube video embed for the coach's own channel content — Mux purchase-gated video is done; embedding the coach's own public YouTube videos is not yet built.
+- None.
 
 ## Future
 

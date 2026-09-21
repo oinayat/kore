@@ -2,4 +2,4 @@
 
 ## Current Focus
 
-Phase 4B complete; no active work.
+Phase 4B + YouTube embeds complete; no active work.

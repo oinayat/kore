@@ -11,6 +11,13 @@ export const YoutubeGrid: Block = {
   interfaceName: "YoutubeGridBlock",
   fields: [
     {
+      name: "eyebrow",
+      type: "text",
+      admin: {
+        description: "Small label shown above the heading.",
+      },
+    },
+    {
       name: "heading",
       type: "text",
     },

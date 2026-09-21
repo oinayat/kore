@@ -52,6 +52,7 @@ export default async function YoutubeGrid({ block }: YoutubeGridProps) {
       <div className="container mx-auto px-4 md:px-6">
         {(block.heading || block.accentWord) && (
           <SectionHeading
+            eyebrow={block.eyebrow}
             heading={block.heading}
             accent={block.accentWord}
             align="left"

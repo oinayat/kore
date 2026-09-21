@@ -1068,6 +1068,10 @@ export interface ContactFormBlock {
  * via the `definition` "YoutubeGridBlock".
  */
 export interface YoutubeGridBlock {
+  /**
+   * Small label shown above the heading.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   /**
    * Optional word to highlight in the heading.
@@ -1711,6 +1715,7 @@ export interface ContactFormBlockSelect<T extends boolean = true> {
  * via the `definition` "YoutubeGridBlock_select".
  */
 export interface YoutubeGridBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   accentWord?: T;
   videos?: T;

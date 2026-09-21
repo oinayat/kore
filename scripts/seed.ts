@@ -38,6 +38,7 @@ import { progressData } from "./seed/data/progress";
 import { purchasesData } from "./seed/data/purchases";
 import { testimonialsData } from "./seed/data/testimonials";
 import { SEED_PASSWORD, usersData } from "./seed/data/users";
+import { youtubeVideosData } from "./seed/data/youtube-videos";
 import { ensureSeedMedia } from "./seed/lib/media";
 import { ensureSeedVideos } from "./seed/lib/mux-video";
 import { richText } from "./seed/lib/rich-text";
@@ -74,6 +75,7 @@ async function resetAll(payload: Payload) {
     "testimonials",
     "faqs",
     "nutrition-guides",
+    "youtube-videos",
     "users",
   ] as const;
 
@@ -348,6 +350,24 @@ async function seed() {
   }
   console.timeEnd("[seed] enquiries");
 
+  // --- YouTube videos (public channel embeds) ---------------------------
+  // Public, free-to-embed fitness videos for the homepage youtubeGrid
+  // block. Titles/thumbnails are fetched from YouTube's public oEmbed
+  // endpoint by the collection's beforeChange hook at create time.
+  console.log(`Creating ${youtubeVideosData.length} YouTube videos...`);
+  console.time("[seed] youtube-videos");
+  const youtubeMap = new Map<string, number>();
+  for (const v of youtubeVideosData) {
+    const created = await payload.create({
+      collection: "youtube-videos",
+      data: {
+        videoUrl: v.url,
+      },
+    });
+    youtubeMap.set(v.key, created.id);
+  }
+  console.timeEnd("[seed] youtube-videos");
+
   // --- Pages -----------------------------------------------------------
   console.log("Creating pages...");
   console.time("[seed] pages");
@@ -595,6 +615,13 @@ async function seed() {
             type: "internal",
             page: contactPage.id,
           },
+        },
+        {
+          blockType: "youtubeGrid",
+          eyebrow: "Kore on YouTube",
+          heading: "Coaching, free for everyone.",
+          accentWord: "everyone.",
+          videos: youtubeVideosData.map((v) => youtubeMap.get(v.key)!),
         },
         {
           blockType: "nutrition",
