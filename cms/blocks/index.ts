@@ -11,6 +11,7 @@ import { Outcomes } from "./Outcomes";
 import { ProgrammeGrid } from "./ProgrammeGrid";
 import { RichTextBlock } from "./RichText";
 import { TestimonialGrid } from "./TestimonialGrid";
+import { YoutubeGrid } from "./YoutubeGrid";
 
 /**
  * The complete set of blocks available to the `Pages.layout` page builder.
@@ -30,4 +31,5 @@ export const blocks: Block[] = [
   FaqAccordion,
   CTABanner,
   ContactForm,
+  YoutubeGrid,
 ];

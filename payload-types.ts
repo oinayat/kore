@@ -78,6 +78,7 @@ export interface Config {
     'nutrition-guides': NutritionGuide;
     enquiries: Enquiry;
     pages: Page;
+    'youtube-videos': YoutubeVideo;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -96,6 +97,7 @@ export interface Config {
     'nutrition-guides': NutritionGuidesSelect<false> | NutritionGuidesSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    'youtube-videos': YoutubeVideosSelect<false> | YoutubeVideosSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -657,6 +659,7 @@ export interface Page {
         | FaqAccordionBlock
         | CTABannerBlock
         | ContactFormBlock
+        | YoutubeGridBlock
       )[]
     | null;
   updatedAt: string;
@@ -1062,6 +1065,55 @@ export interface ContactFormBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "YoutubeGridBlock".
+ */
+export interface YoutubeGridBlock {
+  heading?: string | null;
+  /**
+   * Optional word to highlight in the heading.
+   */
+  accentWord?: string | null;
+  /**
+   * Public YouTube videos from the coach's channel.
+   */
+  videos: (number | YoutubeVideo)[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'youtubeGrid';
+}
+/**
+ * Public videos from the coach's own YouTube channel. Paste any YouTube URL — the video ID and metadata are extracted automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "youtube-videos".
+ */
+export interface YoutubeVideo {
+  id: number;
+  /**
+   * Paste any YouTube link — watch?v=, youtu.be/, shorts/, or embed/. The title and thumbnail are fetched automatically after save.
+   */
+  videoUrl: string;
+  /**
+   * Extracted video ID (set automatically).
+   */
+  youtubeId?: string | null;
+  /**
+   * Fetched from YouTube. Edit to override the shown title.
+   */
+  title?: string | null;
+  /**
+   * Channel name (fetched).
+   */
+  author?: string | null;
+  /**
+   * Thumbnail used by the site facade (fetched).
+   */
+  thumbnailUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1083,6 +1135,55 @@ export interface PayloadKv {
  */
 export interface PayloadLockedDocument {
   id: number;
+  document?:
+    | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'programmes';
+        value: number | Programme;
+      } | null)
+    | ({
+        relationTo: 'programme-progress';
+        value: number | ProgrammeProgress;
+      } | null)
+    | ({
+        relationTo: 'exercises';
+        value: number | Exercise;
+      } | null)
+    | ({
+        relationTo: 'purchases';
+        value: number | Purchase;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'nutrition-guides';
+        value: number | NutritionGuide;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'youtube-videos';
+        value: number | YoutubeVideo;
+      } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
@@ -1367,6 +1468,7 @@ export interface PagesSelect<T extends boolean = true> {
         faqAccordion?: T | FaqAccordionBlockSelect<T>;
         ctaBanner?: T | CTABannerBlockSelect<T>;
         contactForm?: T | ContactFormBlockSelect<T>;
+        youtubeGrid?: T | YoutubeGridBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1606,6 +1708,30 @@ export interface ContactFormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "YoutubeGridBlock_select".
+ */
+export interface YoutubeGridBlockSelect<T extends boolean = true> {
+  heading?: T;
+  accentWord?: T;
+  videos?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "youtube-videos_select".
+ */
+export interface YoutubeVideosSelect<T extends boolean = true> {
+  videoUrl?: T;
+  youtubeId?: T;
+  title?: T;
+  author?: T;
+  thumbnailUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -1617,6 +1743,7 @@ export interface PayloadKvSelect<T extends boolean = true> {
  * via the `definition` "payload-locked-documents_select".
  */
 export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
+  document?: T;
   globalSlug?: T;
   user?: T;
   updatedAt?: T;

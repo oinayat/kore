@@ -12,6 +12,7 @@ import Outcomes from "./blocks/outcomes";
 import ProgrammeGrid from "./blocks/programme-grid";
 import RichText from "./blocks/rich-text";
 import TestimonialGrid from "./blocks/testimonial-grid";
+import YoutubeGrid from "./blocks/youtube-grid";
 
 type RenderBlocksProps = {
   layout?: Page["layout"] | null;
@@ -51,6 +52,8 @@ export default function RenderBlocks({ layout }: RenderBlocksProps) {
             return <CTABanner key={block.id ?? index} block={block} />;
           case "contactForm":
             return <ContactForm key={block.id ?? index} block={block} />;
+          case "youtubeGrid":
+            return <YoutubeGrid key={block.id ?? index} block={block} />;
           default:
             return null;
         }

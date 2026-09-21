@@ -19,6 +19,7 @@ import { Programmes } from "./cms/collections/Programmes";
 import { Purchases } from "./cms/collections/Purchases";
 import { Testimonials } from "./cms/collections/Testimonials";
 import { Users } from "./cms/collections/Users";
+import { YoutubeVideos } from "./cms/collections/YoutubeVideos";
 
 import { Footer } from "./cms/globals/Footer";
 import { Header } from "./cms/globals/Header";
@@ -76,6 +77,7 @@ export default buildConfig({
     NutritionGuides,
     Enquiries,
     Pages,
+    YoutubeVideos,
   ],
 
   globals: [SiteSettings, Header, Footer],
