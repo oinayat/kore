@@ -70,14 +70,8 @@
 ## Homepage Marketing Sections
 
 - Built as CmsPage blocks consumed via `render-blocks.tsx`; content stays admin-managed while presentation logic lives in `features/`.
-- Reusable primitives support the sections without custom styling:
-  - `Stat` (client) — IntersectionObserver-triggered count-up, honours `prefers-reduced-motion`.
-  - `Rating` (client) — SVG star rating, supports partial fill via gradient, display value, and editable mode.
-  - `Avatar`/`AvatarGroup`/`AvatarImage`/`AvatarFallback` — avatar cluster with graceful fallback.
-  - `Trust` — shared avatar group + rating row used in the hero.
-  - `ArrowButtonLink` — arrow link primitive.
-- Heading accent words are driven by an optional `accentWord` block field (rendered in `text-primary`) instead of a shared word-split component.
-- These primitives are colour-token driven (semantic tokens, no hardcoded colors).
+- Sections compose reusable, colour-token-driven primitives from `components/ui/` (Stat, Rating, Avatar cluster, Trust, ArrowButtonLink) — no custom styling per section.
+- Heading accent words come from the optional `accentWord` block field (rendered in `text-primary`), not a shared word-split component.
 
 ## Brand & Theming
 
@@ -88,16 +82,18 @@
 ## Forms & Validation
 
 - Login/signup forms run Zod validation **client-side** (React Hook Form submit handler) before invoking the Server Action; server-side validation and form-level errors remain intact.
-- Server Actions are configured with allowed origins and a body size limit in `next.config.ts`.
 
 ## Demo Mode
 
-- Demo mode (`DEMO_MODE`) is a dedicated read-only deployment, enforced in four independent layers: (1) the `demoMode` Payload plugin — `beforeOperation` hooks **throw** on create/update/delete (collections + globals), covering the Admin Panel, REST, GraphQL and the Local API (which bypasses access control); `access: deny` provides the read-only admin UX; `lockDocuments: false` removes edit-lock writes; the `users` collection keeps only `update` (session writes for login/refresh). (2) Every mutating Server Action routes its write core through the `mutation()` wrapper in `lib/demo/action.ts` — demo returns a friendly structured "not saved" result instead of running Stripe/Resend/Mux for real; `lib/demo/mutation-convention.test.ts` enforces the convention in CI. (3) Mutating route handlers guard on `DEMO_MODE` from `lib/demo/flag.ts` (`server-only`). (4) The demo deployment's runtime DB role is read-only in Postgres; migrations use a separate privileged `DATABASE_URL_MIGRATE`.
-- `DEMO_MODE` (server-only enforcement, `lib/demo/flag.ts`) and `NEXT_PUBLIC_DEMO_MODE` (cosmetic banners/UI only) are deliberately separate flags — never enforce on the public one.
-- There is no `proxy.ts` write guard: per the Next.js 16 docs the proxy is an optimistic edge check, not an authorization layer. `scripts/seed.ts` forces `DEMO_MODE=false` and dynamically imports the Payload config so seeding (which legitimately writes the throwaway demo DB) still works.
-- The Local API bypass is real on Payload 3.86.0 (access control is skipped by default in the Local API) — which is exactly why the demoMode plugin enforces via `beforeOperation` hooks (hooks run regardless of `overrideAccess`), not access control alone.
-- `DEMO_MODE` is a server-side env var (rebuild-free, read at runtime); `NEXT_PUBLIC_DEMO_MODE` is inlined into client bundles at build time — changing it requires a rebuild.
-- Demo banners self-gate on `NEXT_PUBLIC_DEMO_MODE`; the admin banner is registered statically because the admin import map is generated from the resolved config.
+- Demo mode (`DEMO_MODE`) is a dedicated read-only deployment enforced in four independent layers.
+- Layer 1: `demoMode` Payload plugin — `beforeOperation` hooks throw on writes across Admin Panel, REST, GraphQL, and the Local API (which bypasses access control).
+- Layer 2: mutating Server Actions route writes through the `mutation()` wrapper (`lib/demo/action.ts`); a convention test enforces this in CI.
+- Layer 3: mutating route handlers guard on `DEMO_MODE` from `lib/demo/flag.ts` (`server-only`).
+- Layer 4: demo DB role is read-only in Postgres; migrations use a separate privileged `DATABASE_URL_MIGRATE`.
+- `DEMO_MODE` (server-only) and `NEXT_PUBLIC_DEMO_MODE` (cosmetic banners/UI only) are deliberately separate — never enforce on the public flag.
+- No `proxy.ts` write guard: the proxy is an optimistic edge check, not an authorization layer.
+- Seed forces `DEMO_MODE=false` so the throwaway demo DB can be written.
+- Both flags are read at runtime; `NEXT_PUBLIC_DEMO_MODE` is inlined into client bundles, so changing it requires a rebuild.
 
 ## Rules
 

@@ -6,31 +6,20 @@
 
 ## Completed
 
-- Project foundation: CI/CD, Husky/lint-staged, Memory Bank established.
-- CMS: Payload core model, Page builder, Globals, Nutrition Guides, Enquiries.
+- Foundation: Next.js/Payload/Stripe/Mux architecture, CI/CD with Husky/lint-staged, Memory Bank, canonical CMS routing, dev/prod DB separation.
+- CMS: Payload core model, page builder, Globals, nutrition guides, enquiries; shared `Eyebrow`/`SectionHeading` components with `accentWord` field.
+- Homepage marketing sections built as admin-driven CMS blocks matching reference designs (hero, programme grid, CTA, FAQ, testimonials, nutrition, outcomes, marquee with reduced-motion fallback).
 - Auth: roles, dashboard protection, login/signup forms with client-side Zod validation.
-- Billing: Stripe checkout/webhook with cents (minor-unit) pricing end-to-end — CMS, seed, checkout, webhook, email, and display share `lib/currency.ts`; live-verified via test purchase. Purchase entitlements, purchase confirmation email via Resend.
-- Frontend base: responsive design, dark mode, SEO, shadcn/ui, Payload admin design system.
-- KORE branding: theme-aware brand marks across site and admin.
-- Video: Mux upload, webhook, signed playback, entitlements, admin preview, and replace flow — live-verified end-to-end against real assets. (Purchase-gated hosted video only — see Backlog for the coach's own public YouTube video.)
-- Infra: canonical CMS routing, dev/prod database separation, CI and env config synchronized.
-- Production deploy pipeline: `deploy.yml` on push to main — migrate prod DB first, then prebuilt Vercel deploy (`needs` chained); `vercel.json` disables main auto-deploy.
-- Seed data: periodised programmes, 28-movement exercise library, 10 FAQs, multi-customer purchases and mid-programme progress; videos and images attach by reference from cached ids (`seed:videos`, purpose-named slots in `data/media.ts`) — placeholder image generation removed; testimonial images are randomuser.me URLs (new optional `imageUrl` field; types + migration generated, CI applies).
-- Server Actions configured with allowed origins and body size limit.
-- Homepage marketing sections built as CMS blocks, admin-driven, matching reference Kore designs: hero (animated stat + trust row), programme grid (category filter), CTA banner, FAQ accordion, testimonial grid, nutrition editorial.
-- Shared `Eyebrow`/`SectionHeading` components extracted from repeated block patterns; `accentWord` block field replaces the old `AccentHeading` component across all section headings.
-- Workspace skills relocated to `.cline/skills`.
-- Loading/error/empty state audit: route-level `loading.tsx` skeletons, a shared `(app)/error.tsx` boundary, and a global branded `not-found.tsx`.
-- Sentry integrated (client/server/edge, `instrumentation.ts`, error boundaries), gated on `SENTRY_ENABLED`/DSN so local dev and CI send nothing.
-- README replaced with a concise project front door linking to `memory-bank/` for detail.
-- Progress tracking: new `programme-progress` collection (isSelf access, one record per customer + programme, derived current state) with a single server-action write path re-verifying entitlement; types + migration generated (CI applies).
-- Member program experience: Udemy-style overview + workout learning pages (Mux video, exercises with sets/reps/rest, mark complete, prev/next nav), desktop curriculum sidebar, mobile contents drawer, resume/continue CTA, per-programme progress on dashboard My Programmes cards.
-- YouTube embeds: `youtube-videos` collection (paste any URL format; ID extracted + title/author/thumbnail auto-fetched from public oEmbed at save-time, no API key) + homepage `youtubeGrid` block with click-to-load youtube-nocookie facade; seeded with verified public fitness videos.
-
-- Demo mode (`DEMO_MODE`): complete read-only revamp with Payload lockdown, server-only flag, and proper demo deployment requirements.
-- Free programmes: price-0 programmes are member-accessible end to end (overview, workouts, Mux video, mark-complete, dashboard list) via a single `hasProgrammeEntitlement` rule; the sales-page CTA no longer 404s.
-- Outcomes and Marquee CMS blocks migrated from the reference app (configs, renderers, migration, seed); marquee includes reduced-motion fallback and keyboard pause control.
-- Responsive and accessibility polish pass complete: motion-reduce on Reveal/marquee, semantic headings, sr-only labels; lint and test suite green.
+- Billing: Stripe checkout/webhook with minor-unit cents end-to-end via `lib/currency.ts`; live-verified via test purchase; entitlements + Resend confirmation email.
+- Free programmes: price-0 programmes member-accessible end to end via `hasProgrammeEntitlement`.
+- Video: Mux upload, webhook, signed playback, entitlements, admin preview/replace — live-verified end to end (purchase-gated hosted video).
+- YouTube embeds: CMS-managed collection plus homepage click-to-load facade block, seeded.
+- Member experience: overview + workout learning pages (mark complete, prev/next, curriculum sidebar/drawer, resume CTA) with per-programme progress on dashboard.
+- Progress tracking: `programme-progress` collection with a single server-action write path re-verifying entitlement.
+- Production deploy pipeline live: migrate prod DB, then prebuilt Vercel deploy; `deploy.yml` sources pnpm/Node versions from `package.json`.
+- Seed data: periodised programmes, exercise library, FAQs, purchases, mid-programme progress; media/videos attach by cached ids; testimonial images external.
+- Polish: loading/error/empty states, responsive/a11y pass, Sentry (gated), KORE branding, README front door.
+- Demo mode: complete read-only revamp (enforcement layers in systemPatterns).
 
 ## Remaining — Phase 4B
 

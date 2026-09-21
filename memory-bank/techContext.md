@@ -32,7 +32,7 @@
 - `pnpm seed`
 - `pnpm seed:videos`
 
-`pnpm seed` is dev-only (refuses `NODE_ENV=production`); it resets all content except `media`, which survives reseeds. Videos attach by reference from ids in `scripts/seed/data/videos.ts`; `pnpm seed:videos` provisions them once (idempotent — reuses assets via passthrough markers) and needs only `MUX_TOKEN_ID` + `MUX_TOKEN_SECRET`. Seed images use the same cached-id pattern: UI-purpose slots in `scripts/seed/data/media.ts` (e.g. `homepageHero`), uploaded from `scripts/seed/assets/` only when no valid id is cached. Testimonial images are external randomuser.me URLs — never media uploads.
+`pnpm seed` is dev-only (refuses `NODE_ENV=production`); it resets all content except `media`, which survives reseeds. Videos and images attach by reference from cached ids: `pnpm seed:videos` provisions Mux assets once (idempotent; needs only `MUX_TOKEN_ID` + `MUX_TOKEN_SECRET`). Testimonial images are external randomuser.me URLs — never media uploads.
 
 After Payload schema changes:
 
@@ -70,6 +70,7 @@ Migrations are applied by CI only (`payload migrate` in GitHub Actions); local d
 
 - GitHub Actions `ci.yml` runs lint, type-check, tests, and migration validation against a disposable PostgreSQL 16 (push mode locally; `payload migrate` in CI only).
 - GitHub Actions `deploy.yml` deploys production on push to `main`: job 1 applies committed migrations to prod via `payload migrate` (secrets `PROD_DATABASE_URL`, `PAYLOAD_SECRET`), job 2 (`needs: [migrate]`) builds with the Vercel CLI prebuilt pattern (`pull` → `build --prod` → `deploy --prebuilt --prod`, secrets `VERCEL_TOKEN`/`VERCEL_ORG_ID`/`VERCEL_PROJECT_ID`; `vercel` is a pinned devDependency).
+- `deploy.yml` pins no tool versions: `pnpm/action-setup` reads `packageManager` and `setup-node` reads `engines.node` from `package.json` (single source of truth).
 - `vercel.json` disables Git-integration auto-deploy for `main` (previews on PRs stay on) so each push deploys exactly once, after migrations succeed.
 - Build-time env for the Vercel build comes from the linked Vercel project environment (dashboard), not the workflow.
 - CI provides fallback values for S3, Mux, Resend, and Sentry.
