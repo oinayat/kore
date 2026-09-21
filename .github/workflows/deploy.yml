@@ -54,12 +54,14 @@ jobs:
 
       - name: Apply migrations
         env:
+          NODE_ENV: production
           DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
           PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
         run: pnpm payload migrate
 
       - name: Migration status
         env:
+          NODE_ENV: production
           DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
           PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
         run: pnpm payload migrate:status
