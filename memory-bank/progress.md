@@ -27,11 +27,12 @@
 
 - Demo mode (`DEMO_MODE`): complete read-only revamp with Payload lockdown, server-only flag, and proper demo deployment requirements.
 - Free programmes: price-0 programmes are member-accessible end to end (overview, workouts, Mux video, mark-complete, dashboard list) via a single `hasProgrammeEntitlement` rule; the sales-page CTA no longer 404s.
+- Outcomes and Marquee CMS blocks migrated from the reference app (configs, renderers, migration, seed); marquee includes reduced-motion fallback and keyboard pause control.
+- Responsive and accessibility polish pass complete: motion-reduce on Reveal/marquee, semantic headings, sr-only labels; lint and test suite green.
 
 ## Remaining — Phase 4B
 
-- Outcomes and Marquee CMS block migration from the reference app.
-- Responsive and accessibility polish.
+- None. Phase 4B complete.
 
 ## Backlog (beyond Phase 4B)
 
