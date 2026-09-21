@@ -1,0 +1,114 @@
+name: Deploy (Production)
+
+# Production deploy pipeline. CI (ci.yml) validates PRs; THIS workflow ships
+# to production. Sequential on purpose — migrate first, deploy second:
+# a failed migration aborts the pipeline before the new build goes live.
+#
+# Requires these GitHub secrets:
+#   PROD_DATABASE_URL   — production Postgres connection string (Neon prod branch)
+#   PAYLOAD_SECRET      — production Payload secret
+#   VERCEL_TOKEN        — Vercel personal access token (deploy scope)
+#   VERCEL_ORG_ID       — Vercel org id (from `vercel link` → .vercel/project.json)
+#   VERCEL_PROJECT_ID   — Vercel project id (same source)
+#
+# IMPORTANT: Vercel's Git integration must be disabled for `main`, or every
+# push deploys TWICE (once here, once via the integration). See vercel.json
+# ("git.deploymentEnabled.main": false). Preview deploys on PRs stay enabled.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  # Step 1 — Apply committed migrations to the production database.
+  # `payload migrate` is idempotent: it reads the payload_migrations table
+  # and only applies migration files not yet recorded. Failures here stop
+  # the pipeline before any new code reaches production.
+  migrate:
+    name: Migrate Production DB
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: "package.json"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply migrations
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+        run: pnpm payload migrate
+
+      - name: Migration status
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+        run: pnpm payload migrate:status
+
+  # Step 2 — Build once in Actions and ship the prebuilt artifact to Vercel.
+  # Uses the CLI prebuilt pattern (vercel pull → build → deploy --prebuilt)
+  # so Vercel does NOT rebuild the same commit a second time. Build-time env
+  # vars (NEXT_PUBLIC_*, S3, Mux, etc.) come from the linked Vercel project's
+  # environment — keep them up to date in the Vercel dashboard.
+  deploy:
+    name: Build & Deploy to Vercel
+    runs-on: ubuntu-latest
+    needs: [migrate]
+    environment: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: "package.json"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Pull Vercel environment (production)
+        run: pnpm exec vercel pull --yes --environment=production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Build (framework build via Vercel)
+        run: pnpm exec vercel build --prod
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Deploy prebuilt artifact (production)
+        run: pnpm exec vercel deploy --prebuilt --prod
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}

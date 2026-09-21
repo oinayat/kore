@@ -66,9 +66,10 @@ Migrations are applied by CI only (`payload migrate` in GitHub Actions); local d
 - Payload admin styling is scoped through `.twp` in `app/(payload)/custom.scss`.
 - UI primitives are in `components/ui/`.
 
-## CI
+## CI / CD
 
-- GitHub Actions runs lint, type-check, tests, and production build.
-- CI build uses PostgreSQL 16.
-- `.env.example` and `.github/workflows/ci.yml` contain the required CI environment configuration.
+- GitHub Actions `ci.yml` runs lint, type-check, tests, and migration validation against a disposable PostgreSQL 16 (push mode locally; `payload migrate` in CI only).
+- GitHub Actions `deploy.yml` deploys production on push to `main`: job 1 applies committed migrations to prod via `payload migrate` (secrets `PROD_DATABASE_URL`, `PAYLOAD_SECRET`), job 2 (`needs: [migrate]`) builds with the Vercel CLI prebuilt pattern (`pull` → `build --prod` → `deploy --prebuilt --prod`, secrets `VERCEL_TOKEN`/`VERCEL_ORG_ID`/`VERCEL_PROJECT_ID`; `vercel` is a pinned devDependency).
+- `vercel.json` disables Git-integration auto-deploy for `main` (previews on PRs stay on) so each push deploys exactly once, after migrations succeed.
+- Build-time env for the Vercel build comes from the linked Vercel project environment (dashboard), not the workflow.
 - CI provides fallback values for S3, Mux, Resend, and Sentry.
