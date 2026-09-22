@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { getPayload } from "payload";
 
@@ -9,18 +10,26 @@ import RenderBlocks from "@/features/pages/components/render-blocks";
  * Shared render path for CMS-managed Pages. Fetches the published `pages`
  * document by slug and composes its blocks — the single
  * "payload → page → render" chain used across every site page.
+ *
+ * Drafts are only ever read when Next.js draft mode is enabled — which only
+ * happens after an admin/coach session is verified in /api/preview. Public
+ * traffic always reads `_status: "published"` explicitly: the Local API
+ * bypasses access control by default, so the `publicRead` constraint cannot
+ * be relied on here and must be stated in the query itself.
  */
 export default async function CmsPage({ slug }: { slug: string }) {
   const payload = await getPayload({ config });
 
-  // Read the latest draft for Live Preview; public access is restricted to published content.
+  const isPreview = (await draftMode()).isEnabled;
+
   const { docs } = await payload.find({
     collection: "pages",
-    draft: true,
+    draft: isPreview,
     limit: 1,
     depth: 1,
     where: {
       slug: { equals: slug },
+      ...(isPreview ? {} : { _status: { equals: "published" } }),
     },
   });
 
@@ -58,6 +67,7 @@ export async function generateCmsMetadata({
     depth: 0,
     where: {
       slug: { equals: slug },
+      _status: { equals: "published" },
     },
   });
 

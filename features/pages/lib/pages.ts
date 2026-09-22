@@ -26,6 +26,9 @@ export async function getPublishedProgrammes(
     sort: "title",
     depth: 1,
     limit: limit ?? DEFAULT_LIMIT,
+    // Local API bypasses access control by default — the published-only
+    // constraint must be stated explicitly, not left to `publicRead`.
+    where: { _status: { equals: "published" } },
   });
 
   return docs;
@@ -69,6 +72,9 @@ export async function getPublishedNutritionGuides(options?: {
     depth: 1,
     limit: options?.limit ?? DEFAULT_LIMIT,
     ...(options?.featuredOnly ? { where: { featured: { equals: true } } } : {}),
+    // Local API bypasses access control by default — the published-only
+    // constraint must be stated explicitly, not left to `publicRead`.
+    where: { _status: { equals: "published" } },
   });
   return docs;
 }

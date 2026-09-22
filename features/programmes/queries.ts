@@ -14,8 +14,9 @@ import type { Programme } from "@/payload-types";
  * the single place public routes resolve programme content so the listing,
  * detail page and homepage block can never drift apart.
  *
- * `draft: false` keeps unpublished programmes off public surfaces — the
- * `programmes` collection itself allows public reads.
+ * `draft: false` plus an explicit `_status: "published"` where keeps
+ * unpublished programmes off public surfaces — the Local API bypasses access
+ * control by default, so `publicRead` alone cannot be relied on here.
  */
 
 async function getPayloadClient() {
@@ -34,6 +35,9 @@ export async function getPublishedProgrammes(
     sort: "title",
     depth: 1,
     limit: limit ?? 100,
+    // Local API bypasses access control by default — the published-only
+    // constraint must be stated explicitly, not left to `publicRead`.
+    where: { _status: { equals: "published" } },
   });
 
   return docs;
@@ -53,6 +57,11 @@ export async function getPublishedProgrammeBySlug(
     where: {
       slug: {
         equals: slug,
+      },
+      // Local API bypasses access control by default — unpublished
+      // programmes must be excluded explicitly, not left to `publicRead`.
+      _status: {
+        equals: "published",
       },
     },
   });
