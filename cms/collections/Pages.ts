@@ -8,7 +8,7 @@ export const Pages: CollectionConfig = {
     useAsTitle: "title",
     group: "Content",
     description:
-      "Site pages built from reusable content blocks. Use drafts to prepare changes before publishing.",
+      "Site pages built from reusable content blocks. Publish to make changes live — drafts are never rendered on the site.",
   },
   access: {
     read: ({ req }) => {

@@ -2,4 +2,4 @@
 
 ## Current Focus
 
-Phase 4B + YouTube embeds complete; no active work.
+Published-only rendering enforced across all public reads (`draft: false` + explicit `_status: published`); live preview wiring removed. Pending manual verification (`pnpm validate`) and the draft-leak walkthrough in incognito.

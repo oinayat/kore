@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { getPayload } from "payload";
 
@@ -11,25 +10,25 @@ import RenderBlocks from "@/features/pages/components/render-blocks";
  * document by slug and composes its blocks — the single
  * "payload → page → render" chain used across every site page.
  *
- * Drafts are only ever read when Next.js draft mode is enabled — which only
- * happens after an admin/coach session is verified in /api/preview. Public
- * traffic always reads `_status: "published"` explicitly: the Local API
- * bypasses access control by default, so the `publicRead` constraint cannot
- * be relied on here and must be stated in the query itself.
+ * Published-only, explicitly: Payload keeps the main table at the last
+ * published state (drafts live only in the versions table), so a
+ * `draft: false` read plus an explicit `_status: "published"` constraint is
+ * the published document — stable while the admin has newer drafts saved.
+ * The Local API bypasses access control by default, so the constraint must be
+ * stated in the query rather than left to `publicRead`. Drafts are never
+ * rendered anywhere in the app.
  */
 export default async function CmsPage({ slug }: { slug: string }) {
   const payload = await getPayload({ config });
 
-  const isPreview = (await draftMode()).isEnabled;
-
   const { docs } = await payload.find({
     collection: "pages",
-    draft: isPreview,
+    draft: false,
     limit: 1,
     depth: 1,
     where: {
       slug: { equals: slug },
-      ...(isPreview ? {} : { _status: { equals: "published" } }),
+      _status: { equals: "published" },
     },
   });
 
@@ -60,6 +59,7 @@ export async function generateCmsMetadata({
 }): Promise<Metadata> {
   const payload = await getPayload({ config });
 
+  // Published document only — same rule as the page render above.
   const { docs } = await payload.find({
     collection: "pages",
     draft: false,

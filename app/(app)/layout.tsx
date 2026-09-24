@@ -1,6 +1,5 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import DemoBanner from "@/components/demo-banner";
-import RefreshRouteOnSave from "@/features/pages/components/refresh-route-on-save";
 import SiteFooter from "@/features/pages/components/site-footer";
 import SiteHeader from "@/features/pages/components/site-header";
 
@@ -61,7 +60,6 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <RefreshRouteOnSave />
           <DemoBanner />
           <SiteHeader />
           {children}

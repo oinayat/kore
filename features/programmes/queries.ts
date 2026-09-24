@@ -14,7 +14,7 @@ import type { Programme } from "@/payload-types";
  * the single place public routes resolve programme content so the listing,
  * detail page and homepage block can never drift apart.
  *
- * `draft: false` plus an explicit `_status: "published"` where keeps
+ * `draft: false` + an explicit `_status: "published"` where keeps
  * unpublished programmes off public surfaces — the Local API bypasses access
  * control by default, so `publicRead` alone cannot be relied on here.
  */
@@ -29,14 +29,15 @@ export async function getPublishedProgrammes(
 ): Promise<Programme[]> {
   const payload = await getPayloadClient();
 
+  // Published-only: main-table read + explicit `_status: "published"` — the
+  // Local API bypasses access control by default, so the constraint must be
+  // stated in the query (drafts only ever live in the versions table).
   const { docs } = await payload.find({
     collection: "programmes",
     draft: false,
     sort: "title",
     depth: 1,
     limit: limit ?? 100,
-    // Local API bypasses access control by default — the published-only
-    // constraint must be stated explicitly, not left to `publicRead`.
     where: { _status: { equals: "published" } },
   });
 
@@ -49,6 +50,9 @@ export async function getPublishedProgrammeBySlug(
 ): Promise<Programme | null> {
   const payload = await getPayloadClient();
 
+  // Published-only: main-table read + explicit `_status: "published"` — the
+  // Local API bypasses access control by default, so the constraint must be
+  // stated in the query (drafts only ever live in the versions table).
   const { docs } = await payload.find({
     collection: "programmes",
     draft: false,
@@ -58,8 +62,6 @@ export async function getPublishedProgrammeBySlug(
       slug: {
         equals: slug,
       },
-      // Local API bypasses access control by default — unpublished
-      // programmes must be excluded explicitly, not left to `publicRead`.
       _status: {
         equals: "published",
       },

@@ -20,14 +20,15 @@ export async function getPublishedProgrammes(
 ): Promise<Programme[]> {
   const payload = await getPayloadClient();
 
+  // Published-only: main-table read + explicit `_status: "published"` — the
+  // Local API bypasses access control by default, so the constraint must be
+  // stated in the query (and drafts only ever live in the versions table).
   const { docs } = await payload.find({
     collection: "programmes",
     draft: false,
     sort: "title",
     depth: 1,
     limit: limit ?? DEFAULT_LIMIT,
-    // Local API bypasses access control by default — the published-only
-    // constraint must be stated explicitly, not left to `publicRead`.
     where: { _status: { equals: "published" } },
   });
 
@@ -65,6 +66,9 @@ export async function getPublishedNutritionGuides(options?: {
   featuredOnly?: boolean;
 }): Promise<NutritionGuide[]> {
   const payload = await getPayloadClient();
+  // Published-only: main-table read + explicit `_status: "published"` — the
+  // Local API bypasses access control by default, so the constraint must be
+  // stated in the query (and drafts only ever live in the versions table).
   const { docs } = await payload.find({
     collection: "nutrition-guides",
     draft: false,
@@ -72,8 +76,6 @@ export async function getPublishedNutritionGuides(options?: {
     depth: 1,
     limit: options?.limit ?? DEFAULT_LIMIT,
     ...(options?.featuredOnly ? { where: { featured: { equals: true } } } : {}),
-    // Local API bypasses access control by default — the published-only
-    // constraint must be stated explicitly, not left to `publicRead`.
     where: { _status: { equals: "published" } },
   });
   return docs;
@@ -111,13 +113,14 @@ export async function resolvePageSlug(
 
   const payload = await getPayloadClient();
   try {
-    const resolved = await payload.findByID({
+    const { docs } = await payload.find({
       collection: "pages",
-      id: page,
       draft: false,
       depth: 0,
+      limit: 1,
+      where: { id: { equals: page }, _status: { equals: "published" } },
     });
-    return resolved?.slug ?? null;
+    return docs[0]?.slug ?? null;
   } catch {
     return null;
   }
@@ -141,12 +144,14 @@ export async function resolveHref(
 
   const payload = await getPayloadClient();
   try {
-    const resolved = await payload.findByID({
+    const { docs } = await payload.find({
       collection: "pages",
-      id: page,
       draft: false,
       depth: 0,
+      limit: 1,
+      where: { id: { equals: page }, _status: { equals: "published" } },
     });
+    const resolved = docs[0];
     return resolved ? pageHref(resolved.slug) : null;
   } catch {
     return null;

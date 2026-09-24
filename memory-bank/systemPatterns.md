@@ -20,6 +20,9 @@
 - Reusable page content uses blocks rendered through CmsPage.
 - Globals are used for site-wide configuration/navigation.
 - Public content collections use the shared `publicRead` access helper (in `cms/access/`): the public sees only docs with `_status: "published"`, staff see everything. Reuse this helper rather than reimplementing per-collection.
+- Local API calls that serve public traffic must read published explicitly: `draft: false` (main table, which Payload keeps at the last published state) plus an explicit `_status: { equals: "published" }` filter. The Local API bypasses access control by default (`overrideAccess: true`), so `publicRead` cannot be relied on.
+- Never read with `draft: true` on a public path: `queryDrafts` matches the _latest_ version, so a page with newer drafts saved returns nothing (`draft: true` + published filter) or the draft itself (no filter).
+- Drafts are never rendered anywhere in the app — publishing is what makes content live. Admin live preview is not wired.
 - Avoid creating separate collections when content belongs naturally inside its parent document.
 
 ## Authentication

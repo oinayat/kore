@@ -40,17 +40,6 @@ export default buildConfig({
       // is registered statically to keep the admin import map stable.
       header: ["/cms/admin/components/demo-banner"],
     },
-    livePreview: {
-      url: ({ data }) => {
-        const baseURL =
-          process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
-        return data?.slug === "home"
-          ? baseURL
-          : `${baseURL}/${data?.slug ?? ""}`;
-      },
-      collections: ["pages"],
-    },
     meta: {
       titleSuffix: "— Kore Admin",
       icons: [

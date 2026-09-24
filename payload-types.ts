@@ -627,7 +627,7 @@ export interface Enquiry {
   createdAt: string;
 }
 /**
- * Site pages built from reusable content blocks. Use drafts to prepare changes before publishing.
+ * Site pages built from reusable content blocks. Publish to make changes live — drafts are never rendered on the site.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
