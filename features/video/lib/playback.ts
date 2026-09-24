@@ -50,13 +50,22 @@ export async function resolvePlayback(
     !!currentUser &&
     (currentUser.role === "admin" || currentUser.role === "coach");
 
-  const programme = await payload.findByID({
+  // The Local API bypasses access control by default, so the published-only
+  // constraint is stated in the query — and is skipped for staff, whose draft
+  // preview is the one intentional draft read in the app.
+  const { docs } = await payload.find({
     collection: "programmes",
-    id: programmeId,
+    draft: false,
+    limit: 1,
     overrideAccess: true,
     depth: 0,
-    draft: isOwner,
+    where: {
+      id: { equals: programmeId },
+      ...(isOwner ? {} : { _status: { equals: "published" } }),
+    },
   });
+
+  const programme = docs[0];
 
   if (!programme) {
     return { ok: false, reason: "not-found" };

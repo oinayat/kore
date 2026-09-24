@@ -42,6 +42,9 @@ export default async function DashboardProgrammeDayPage({ params }: PageProps) {
 
   const payload = await getPayload({ config });
 
+  // Published-only, explicitly: the Local API bypasses access control by
+  // default, so the constraint must be stated in the query. An unpublished
+  // programme must never be reachable on the member surface.
   const { docs } = await payload.find({
     collection: "programmes",
     draft: false,
@@ -49,6 +52,7 @@ export default async function DashboardProgrammeDayPage({ params }: PageProps) {
     depth: 3,
     where: {
       slug: { equals: slug },
+      _status: { equals: "published" },
     },
   });
 

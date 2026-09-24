@@ -71,7 +71,9 @@ export async function completeWorkoutAction(
   const payload = await getPayload({ config });
 
   // Re-read the programme so entitlement and the requested day are validated
-  // against the live structure (never trust a stale client dayId).
+  // against the live published structure (never trust a stale client dayId).
+  // Published-only: the Local API bypasses access control by default, so the
+  // constraint must be stated in the query.
   const { docs } = await payload.find({
     collection: "programmes",
     limit: 1,
@@ -79,6 +81,7 @@ export async function completeWorkoutAction(
     depth: 1,
     where: {
       id: { equals: programmeId },
+      _status: { equals: "published" },
     },
   });
   const programme = docs[0];

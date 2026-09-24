@@ -26,7 +26,7 @@ Every folder below exists in this repo. Put the listed file types here, nothing 
 | `app/(app)/styles/`                         | Application CSS only                                    | `base.css` (tokens), `globals.css` (imports)                                              |
 | `app/(payload)/`                            | Payload admin + API mount files                         | `admin/[[...segments]]/page.tsx`, `api/[...slug]/route.ts`, `custom.scss`, `importMap.js` |
 | `app/api/`                                  | External-facing route handlers                          | `mux/playback/route.ts`, `mux/webhook/route.ts`, `stripe/webhook/route.ts`                |
-| `app/` (root)                               | Next.js required files only                             | `icon.tsx`, `apple-icon.tsx`, `my-route/route.ts`                                         |
+| `app/` (root)                               | Next.js required files only                             | `icon.tsx`, `apple-icon.tsx`                                                              |
 | `cms/collections/`                          | Payload collection configs (`*.ts`)                     | `Programmes.ts`, `Purchases.ts`, `Users.ts`, `Media.ts`                                   |
 | `cms/blocks/`                               | Payload block configs (`*.ts`), one file per block      | `Hero.ts`, `ProgrammeGrid.ts`                                                             |
 | `cms/blocks/fields/`                        | Shared block field fragments                            | `link.ts`, `nav-link-fields.ts`                                                           |
