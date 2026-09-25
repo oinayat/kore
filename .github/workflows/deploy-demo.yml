@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERCEL_CLI_VERSION: "37.6.1"
+  VERCEL_CLI_VERSION: "59.23.2"
 
 jobs:
   migrate:

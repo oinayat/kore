@@ -37,7 +37,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERCEL_CLI_VERSION: "37.6.1"
+  VERCEL_CLI_VERSION: "59.23.2"
 
 jobs:
   # Step 1 — Apply committed migrations to the production database.
