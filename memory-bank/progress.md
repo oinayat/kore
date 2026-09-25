@@ -20,6 +20,7 @@
 - Seed data: periodised programmes, exercise library, FAQs, purchases, mid-programme progress; media/videos attach by cached ids; testimonial images external.
 - Polish: loading/error/empty states, responsive/a11y pass, Sentry (gated), KORE branding, README front door.
 - Demo mode: complete read-only revamp (enforcement layers in systemPatterns).
+- Mux client is lazily constructed via `getMux()` (`lib/mux/client.ts`); importing it no longer throws when env vars are absent.
 
 ## Remaining — Phase 4B
 

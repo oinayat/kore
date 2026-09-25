@@ -1,6 +1,6 @@
 import "server-only";
 
-import mux from "@/lib/mux/client";
+import { getMux } from "@/lib/mux/client";
 
 /**
  * Deletes a Mux asset by asset ID.
@@ -11,7 +11,7 @@ import mux from "@/lib/mux/client";
  */
 export async function deleteAsset(assetId: string): Promise<void> {
   try {
-    await mux.video.assets.delete(assetId);
+    await getMux().video.assets.delete(assetId);
   } catch (err: unknown) {
     if (isMuxNotFound(err)) return;
     throw err;
@@ -28,7 +28,7 @@ export async function deleteAsset(assetId: string): Promise<void> {
  */
 export async function deleteUpload(uploadId: string): Promise<void> {
   try {
-    await mux.video.uploads.cancel(uploadId);
+    await getMux().video.uploads.cancel(uploadId);
   } catch (err: unknown) {
     // Mux returns 400 for uploads that are no longer cancellable (e.g. the
     // upload already completed and became an asset), and 404 for unknown ids.

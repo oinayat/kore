@@ -1,6 +1,6 @@
 import "server-only";
 
-import mux from "@/lib/mux/client";
+import { getMux } from "@/lib/mux/client";
 
 /**
  * A verified Mux webhook event, narrowed to the fields we consume. The full
@@ -30,6 +30,6 @@ export async function verifyWebhookEvent(
   body: string,
   headers: Headers,
 ): Promise<MuxWebhookEvent> {
-  const event = await mux.webhooks.unwrap(body, headers);
+  const event = await getMux().webhooks.unwrap(body, headers);
   return event as unknown as MuxWebhookEvent;
 }

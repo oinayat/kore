@@ -2,7 +2,7 @@ import "server-only";
 
 import type { VideoPassthrough } from "@/features/video/lib/types";
 import { encodePassthrough } from "@/features/video/lib/types";
-import mux from "@/lib/mux/client";
+import { getMux } from "@/lib/mux/client";
 
 /** Signed upload URL + upload id returned to the browser for a Direct Upload. */
 export type DirectUploadResult = {
@@ -35,7 +35,7 @@ export async function createDirectUpload(
   passthrough: VideoPassthrough,
   options: { siteUrl: string },
 ): Promise<DirectUploadResult> {
-  const upload = await mux.video.uploads.create({
+  const upload = await getMux().video.uploads.create({
     cors_origin: new URL(options.siteUrl).origin,
     timeout: 3600,
     new_asset_settings: {

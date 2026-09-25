@@ -46,6 +46,7 @@
 - Public media uses the media collection and S3-compatible storage.
 - Private workout video is Mux-only.
 - Kore owns authentication/entitlement; Mux owns video delivery.
+- The Mux SDK client is created lazily by `getMux()` (`lib/mux/client.ts`) and cached — never at module scope. Importing the module must not throw, because `next build` loads route modules without runtime env vars; credential validation therefore runs on first use.
 - Video playback always requires a server-generated signed Mux token.
 - Mux webhooks are the source of truth for video processing state.
 - Webhook handlers must be idempotent.

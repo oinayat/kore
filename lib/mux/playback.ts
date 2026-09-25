@@ -1,6 +1,6 @@
 import "server-only";
 
-import mux from "@/lib/mux/client";
+import { getMux } from "@/lib/mux/client";
 
 /**
  * Returns the signing key id and private key for playback JWTs. These are
@@ -39,7 +39,7 @@ export async function signPlaybackToken(
     params.playbackDurationLimit = String(options.playbackDurationLimit);
   }
 
-  return mux.jwt.signPlaybackId(playbackId, {
+  return getMux().jwt.signPlaybackId(playbackId, {
     keyId,
     keySecret: privateKey,
     expiration: `${options.maxAgeSeconds ?? 60 * 60}s`,

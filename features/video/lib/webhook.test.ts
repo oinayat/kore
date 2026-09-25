@@ -6,8 +6,7 @@ import { deleteAsset } from "@/lib/mux/asset";
 import { handleWebhookEvent } from "./webhook";
 
 // The current webhook deletes the superseded Mux asset on a successful
-// replacement. Mock this module so tests never touch the real Mux API (and
-// don't need MUX_TOKEN_ID / MUX_TOKEN_SECRET present to load).
+// replacement. Mock this module so tests never make real Mux API calls.
 vi.mock("@/lib/mux/asset", () => ({ deleteAsset: vi.fn() }));
 
 const mockedDeleteAsset = vi.mocked(deleteAsset);
