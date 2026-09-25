@@ -2,4 +2,4 @@
 
 ## Current Focus
 
-Payload↔Next.js rendering audit applied: member programme reads now enforce `_status: "published"` (dashboard detail, workout day, complete-workout action, video playback) and the `my-route` scaffold was removed. Pending manual verification (`pnpm validate`).
+Mux Player theming added (`app/(app)/styles/mux-player.css` maps `--media-*` to Kore tokens; stale hardcoded `#7c2d12` accent removed). Pending manual verification (`pnpm validate` + visual check in light/dark).

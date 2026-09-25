@@ -98,7 +98,6 @@ export default function WorkoutVideo({
     <MuxPlayer
       playbackId={playbackId}
       tokens={{ playback: tokenState.token }}
-      accent-color="#7c2d12"
       className="aspect-video w-full overflow-hidden rounded-lg"
       playsInline
     />

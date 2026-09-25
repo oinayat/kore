@@ -49,6 +49,8 @@
 - Video playback always requires a server-generated signed Mux token.
 - Mux webhooks are the source of truth for video processing state.
 - Webhook handlers must be idempotent.
+- Mux Player is themed in `app/(app)/styles/mux-player.css` by mapping Media Chrome's `--media-*` **colour/typography** variables to Kore's design tokens (no hardcoded hex, no per-instance props) — so it follows light/dark automatically. The file is imported by both `globals.css` and the admin's `custom.scss`.
+- Mux Player theming must not override layout/structure (`::part(control-bar)`, range/thumb sizing): the control bar is always in the DOM, so a scrim painted there renders as an overlay even when controls are hidden. Colours only.
 
 ## Progress Tracking
 

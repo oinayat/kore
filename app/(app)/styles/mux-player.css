@@ -1,0 +1,53 @@
+/*
+ * Mux Player theming.
+ *
+ * Mux Player is built on Media Chrome, which reads its colours from `--media-*`
+ * custom properties (see the Media Chrome styling reference). Mapping those to
+ * Kore's design tokens means the player re-themes itself automatically with the
+ * app — including light/dark — with no per-instance props and no hardcoded hex.
+ *
+ * `mux-player` is a custom element, so these variables inherit through its
+ * shadow boundary. Only colour/typography tokens are set here — no structural
+ * or layout overrides, so the player's own control-bar show/hide behaviour is
+ * untouched.
+ *
+ * Variable roles, per the Media Chrome docs:
+ *   --media-accent-color      progress/ranges, active states, focus
+ *   --media-primary-color     text + icon colour (the "foreground")
+ *   --media-secondary-color   control/menu background colour
+ *   --media-control-background background of the control bar
+ *   --media-icon-color        icon fill (defaults to --media-primary-color)
+ *   --media-text-color        text colour (defaults to --media-primary-color)
+ */
+mux-player {
+  /* Brand accent — Kore volt green, identical in light and dark. */
+  --media-accent-color: var(--primary);
+  /* --media-range-bar-color: var(--primary);
+  --media-range-thumb-background: var(--primary);
+  --media-range-track-background: color-mix(
+    in oklab,
+    var(--foreground) 28%,
+    transparent
+  ); */
+
+  /* Controls sit on the video, so they follow the dark "ink" surface rather
+     than the page background. */
+  /* --media-primary-color: var(--paper); */
+  /* --media-text-color: var(--paper); */
+  /* --media-icon-color: var(--paper); */
+  /* --media-secondary-color: color-mix(in oklab, var(--ink) 72%, transparent); */
+  /* --media-control-background: transparent;
+  --media-control-hover-background: color-mix(
+    in oklab,
+    var(--paper) 18%,
+    transparent
+  ); */
+
+  /* Loading/buffering indicator. */
+  /* --media-spinner-color: var(--primary); */
+
+  /* Typography — match the app's sans/heading treatment. */
+  /* --media-font-family: var(--font-geist-sans), system-ui, sans-serif;
+  --media-font-weight: 600;
+  --media-font-size: 13px; */
+}
