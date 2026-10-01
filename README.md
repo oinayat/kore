@@ -103,6 +103,12 @@ Webhook handlers are idempotent; entitlements and processing state are decided s
 
 Forward webhooks locally with the Stripe/Mux CLIs. Purchase confirmation email (Resend) and Sentry are inert without real credentials — keep `SENTRY_ENABLED=false` in dev and CI.
 
+## Live Preview
+
+Set `PREVIEW_SECRET` (any random string) to enable the admin **Preview** / **Live Preview** for Pages; unset disables it. Opening a page's preview loads `/api/preview`, which verifies the secret, requires an admin/coach session, enables draft mode, and redirects to the real page.
+
+Server-side preview updates when a document is **saved** (draft save, autosave, or publish) — not on every keystroke — so it feels slower than client-side Live Preview by design; that is Payload's recommended App Router approach. Responsiveness comes from autosave (`versions.drafts.autosave.interval`, `375ms` on Pages — Payload's documented example). Draft mode is per browser session: the public site shows drafts in that browser until you close it or visit `/api/exit-preview` (the on-page banner links there).
+
 ## CI & testing
 
 GitHub Actions runs lint, type-check, tests, and a production build (PostgreSQL 16). CI env mirrors `.env.example` in `.github/workflows/ci.yml`. Tests are co-located `*.test.ts` files run by Vitest in Node.

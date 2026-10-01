@@ -39,6 +39,10 @@ export const Pages: CollectionConfig = {
   },
   versions: {
     drafts: {
+      // Server-side Live Preview only refreshes on save, so autosave is what
+      // makes the iframe feel responsive. 375ms is Payload's documented example
+      // interval for this — lower it for snappier previews at the cost of more
+      // draft writes.
       autosave: {
         interval: 375,
       },

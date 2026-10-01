@@ -31,8 +31,9 @@
 - Server-side Live Preview (Payload's recommended RSC path): `Pages.admin.preview` + `admin.livePreview.url` build the button URL via `features/pages/lib/preview.ts` → `/api/preview`.
 - `app/api/preview` is the only place Next draft mode is enabled and is the security boundary: verifies `PREVIEW_SECRET`, requires an admin/coach user, then `draftMode().enable()` + redirects. `app/api/exit-preview` disables it.
 - `features/pages/components/cms-page.tsx` reads drafts only when `draftMode().isEnabled` AND the user is staff; the public path keeps `draft: false` + explicit `_status: "published"`.
-- `<RefreshRouteOnSave>` (client) calls `router.refresh()` on each autosave so the iframe re-renders the latest draft.
+- `<RefreshRouteOnSave>` (client) calls `router.refresh()` on each autosave; `DraftPreviewBanner` shows preview state with an Exit link to `/api/exit-preview` — both render only in preview.
 - Nested block data (programmes, FAQs, testimonials, globals) stays published-only in preview — only the page document's own draft is previewed.
+- Server-side preview updates only on save/autosave (not per keystroke), so it feels slower than client-side preview by design; Payload's recommended lever is autosave — `Pages` uses `versions.drafts.autosave.interval: 375` (Payload's documented example).
 - Guardrail: if `use cache`/Cache Components are ever enabled, draft mode must stay outside any cache scope.
 
 ## Authentication
