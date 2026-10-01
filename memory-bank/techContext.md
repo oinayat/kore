@@ -55,7 +55,7 @@ Migrations are applied by CI only (`payload migrate` in GitHub Actions); local d
 
 ## Tooling
 
-- Workspace skills (Stripe, Supabase, Supabase Postgres best practices) live in `.cline/skills/`.
+- Workspace skills (Payload, Stripe, Supabase/Postgres, component-migration) live in `.cline/skills/`.
 
 ## Styling
 

@@ -2,4 +2,4 @@
 
 ## Current Focus
 
-Live Preview for `Pages` implemented (staff-gated Draft Preview: `/api/preview` + `RefreshRouteOnSave`, `PREVIEW_SECRET`). Pending manual verification in the admin. Mux Player theming still pending a light/dark visual check.
+Mux Player theming pending a light/dark visual check; no other active work.

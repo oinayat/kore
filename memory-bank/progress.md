@@ -14,14 +14,12 @@
 - Free programmes: price-0 programmes member-accessible end to end via `hasProgrammeEntitlement`.
 - Video: Mux upload, webhook, signed playback, entitlements, admin preview/replace — live-verified end to end (purchase-gated hosted video).
 - YouTube embeds: CMS-managed collection plus homepage click-to-load facade block, seeded.
-- Member experience: overview + workout learning pages (mark complete, prev/next, curriculum sidebar/drawer, resume CTA) with per-programme progress on dashboard.
-- Progress tracking: `programme-progress` collection with a single server-action write path re-verifying entitlement.
+- Member experience: workout learning pages (mark complete, prev/next, curriculum) with per-programme progress; `programme-progress` writes go through one server action re-verifying entitlement.
 - Production deploy pipeline live: migrate prod DB, then prebuilt Vercel deploy; `deploy.yml` sources pnpm/Node versions from `package.json`.
 - Seed data: periodised programmes, exercise library, FAQs, purchases, mid-programme progress; media/videos attach by cached ids; testimonial images external.
 - Polish: loading/error/empty states, responsive/a11y pass, Sentry (gated), KORE branding, README front door.
 - Demo mode: complete read-only revamp (enforcement layers in systemPatterns).
-- Mux client is lazily constructed via `getMux()` (`lib/mux/client.ts`); importing it no longer throws when env vars are absent.
-- Live Preview: staff-gated Draft Preview / Live Preview for Pages via Next draft mode (`app/api/preview` + `RefreshRouteOnSave`); public reads stay published-only.
+- Live Preview: staff-gated Draft Preview for Pages — drafts render only for staff in preview; public stays published-only.
 
 ## Remaining — Phase 4B
 
