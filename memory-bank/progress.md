@@ -37,3 +37,4 @@
 
 - Purchase confirmation email not yet live-verified end-to-end — requires a real Resend key and a live Stripe webhook invocation to confirm; not blocked on further code changes.
 - No custom admin dashboard welcome view (intentional).
+- Prod database retains a dev-push marker (`payload_migrations` row `name: "dev"`, `batch: -1`) from earlier local seeding, so `payload migrate` prints the "run Payload in dev mode" warning each deploy until that database is reconciled.

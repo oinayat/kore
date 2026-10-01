@@ -57,16 +57,16 @@ Demo mode provides a safe, read-only version of the platform for demonstration p
 
 ### Environment variables
 
-| Group   | Keys                                                                                                       |
-| ------- | ---------------------------------------------------------------------------------------------------------- |
-| Payload | `PAYLOAD_SECRET`, `DATABASE_URL`, `DATABASE_URL_MIGRATE` (deploys/migrations only), `DEMO_MODE`            |
-| Preview | `PREVIEW_SECRET` (Draft Preview / Live Preview; unset disables it)                                         |
-| Stripe  | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`                         |
-| Media   | `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT`, `S3_REGION`, `S3_FORCE_PATH_STYLE` |
-| Email   | `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`                                                                     |
-| Mux     | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`  |
-| Sentry  | `SENTRY_AUTH_TOKEN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENABLED`                                            |
-| Site    | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_DEMO_MODE` (cosmetic demo banner only)                                |
+| Group   | Keys                                                                                                                                |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Payload | `PAYLOAD_SECRET`, `DATABASE_URL`, `DATABASE_URL_MIGRATE` (deploys/migrations only), `DEMO_MODE`, `PAYLOAD_DB_PUSH` (local dev only) |
+| Preview | `PREVIEW_SECRET` (Draft Preview / Live Preview; unset disables it)                                                                  |
+| Stripe  | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`                                                  |
+| Media   | `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT`, `S3_REGION`, `S3_FORCE_PATH_STYLE`                          |
+| Email   | `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`                                                                                              |
+| Mux     | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`, `MUX_SIGNING_PRIVATE_KEY`, `MUX_WEBHOOK_SECRET`                           |
+| Sentry  | `SENTRY_AUTH_TOKEN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENABLED`                                                                     |
+| Site    | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_DEMO_MODE` (cosmetic demo banner only)                                                         |
 
 ## Commands
 

@@ -40,7 +40,7 @@ pnpm generate:types
 pnpm migrate:create
 ```
 
-Migrations are applied by CI only (`payload migrate` in GitHub Actions); local dev uses the postgres adapter's default push mode — never run `pnpm migrate` locally.
+Migrations are applied by CI/deploy only (`payload migrate` in GitHub Actions and on the production Vercel deploy). Local dev schema push is opt-in via `PAYLOAD_DB_PUSH=true` (in `.env.local`) and hard-blocked whenever `VERCEL` is set — so demo, preview, and production never push. Never run `pnpm migrate` locally.
 
 ## Technical Constraints
 

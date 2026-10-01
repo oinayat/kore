@@ -28,6 +28,18 @@ import { SiteSettings } from "./cms/globals/SiteSettings";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
+/**
+ * Whether the Postgres adapter may sync the schema via Drizzle push.
+ *
+ * Local-only and explicit: push requires the opt-in `PAYLOAD_DB_PUSH` flag
+ * (set in `.env.local`) AND is hard-blocked whenever `VERCEL` is set — Vercel
+ * sets that on every demo, preview, and production deployment. Those
+ * environments therefore can never push; they change schema only through
+ * committed migrations. This deliberately does not depend on `NODE_ENV`.
+ */
+const allowSchemaPush =
+  process.env.PAYLOAD_DB_PUSH === "true" && !process.env.VERCEL;
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -87,6 +99,8 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || "",
     },
+    // Explicit, local-only schema push — never on demo, preview, or production.
+    push: allowSchemaPush,
   }),
 
   sharp,
