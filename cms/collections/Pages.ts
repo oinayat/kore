@@ -1,4 +1,6 @@
 import type { CollectionConfig } from "payload";
+
+import { generatePreviewPath } from "@/features/pages/lib/preview";
 import { isAdminOrCoach } from "../access";
 import { blocks } from "../blocks";
 
@@ -9,6 +11,15 @@ export const Pages: CollectionConfig = {
     group: "Content",
     description:
       "Site pages built from reusable content blocks. Publish to make changes live — drafts are never rendered on the site.",
+    // Both the "Preview" link and the "Live Preview" iframe funnel through the
+    // draft-mode entry route (/api/preview), which verifies the preview secret,
+    // authorises the editor, and enables draft mode before redirecting to the
+    // real page. Drafts are only ever read there — public pages stay
+    // published-only.
+    preview: (doc) => generatePreviewPath({ slug: doc?.slug }),
+    livePreview: {
+      url: ({ data }) => generatePreviewPath({ slug: data?.slug }),
+    },
   },
   access: {
     read: ({ req }) => {

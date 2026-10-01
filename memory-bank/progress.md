@@ -21,6 +21,7 @@
 - Polish: loading/error/empty states, responsive/a11y pass, Sentry (gated), KORE branding, README front door.
 - Demo mode: complete read-only revamp (enforcement layers in systemPatterns).
 - Mux client is lazily constructed via `getMux()` (`lib/mux/client.ts`); importing it no longer throws when env vars are absent.
+- Live Preview: staff-gated Draft Preview / Live Preview for Pages via Next draft mode (`app/api/preview` + `RefreshRouteOnSave`); public reads stay published-only.
 
 ## Remaining — Phase 4B
 

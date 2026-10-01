@@ -22,9 +22,18 @@
 - Public content collections use the shared `publicRead` access helper (in `cms/access/`): the public sees only docs with `_status: "published"`, staff see everything. Reuse this helper rather than reimplementing per-collection.
 - Local API calls that serve public traffic must read published explicitly: `draft: false` (main table, which Payload keeps at the last published state) plus an explicit `_status: { equals: "published" }` filter. The Local API bypasses access control by default (`overrideAccess: true`), so `publicRead` cannot be relied on. This applies to member surfaces too, not only the public site.
 - Never read with `draft: true` on a public path: `queryDrafts` matches the _latest_ version, so a page with newer drafts saved returns nothing (`draft: true` + published filter) or the draft itself (no filter).
-- Drafts are never rendered anywhere in the app — publishing is what makes content live. The single exception is staff-only video preview in `features/video/lib/playback.ts` (gated on admin/coach role). Admin live preview is not wired.
+- Drafts are never rendered on public paths — publishing makes content live. Draft reads are staff-only: video preview (`features/video/lib/playback.ts`) and Live Preview (below).
 - CMS-driven public routes declare `export const dynamic = "force-dynamic"` so publishing shows up immediately; Next 16 Cache Components are not enabled.
 - Avoid creating separate collections when content belongs naturally inside its parent document.
+
+## Live Preview
+
+- Server-side Live Preview (Payload's recommended RSC path): `Pages.admin.preview` + `admin.livePreview.url` build the button URL via `features/pages/lib/preview.ts` → `/api/preview`.
+- `app/api/preview` is the only place Next draft mode is enabled and is the security boundary: verifies `PREVIEW_SECRET`, requires an admin/coach user, then `draftMode().enable()` + redirects. `app/api/exit-preview` disables it.
+- `features/pages/components/cms-page.tsx` reads drafts only when `draftMode().isEnabled` AND the user is staff; the public path keeps `draft: false` + explicit `_status: "published"`.
+- `<RefreshRouteOnSave>` (client) calls `router.refresh()` on each autosave so the iframe re-renders the latest draft.
+- Nested block data (programmes, FAQs, testimonials, globals) stays published-only in preview — only the page document's own draft is previewed.
+- Guardrail: if `use cache`/Cache Components are ever enabled, draft mode must stay outside any cache scope.
 
 ## Authentication
 

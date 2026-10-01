@@ -60,6 +60,7 @@ Demo mode provides a safe, read-only version of the platform for demonstration p
 | Group   | Keys                                                                                                       |
 | ------- | ---------------------------------------------------------------------------------------------------------- |
 | Payload | `PAYLOAD_SECRET`, `DATABASE_URL`, `DATABASE_URL_MIGRATE` (deploys/migrations only), `DEMO_MODE`            |
+| Preview | `PREVIEW_SECRET` (Draft Preview / Live Preview; unset disables it)                                         |
 | Stripe  | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`                         |
 | Media   | `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT`, `S3_REGION`, `S3_FORCE_PATH_STYLE` |
 | Email   | `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`                                                                     |
