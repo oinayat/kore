@@ -36,8 +36,8 @@
 
 ## State & Forms
 
-- TanStack Query manages client-side server state.
-- Avoid duplicating server state in local state.
+- No query client (TanStack Query is not in use): server data is read in Server Components; client state stays local React state.
+- The only product-side browser fetch is the signed Mux playback token (`features/video/lib/client.ts`).
 - React Hook Form + Zod for forms.
 - Server Actions for mutations where appropriate.
 

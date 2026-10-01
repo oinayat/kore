@@ -6,7 +6,6 @@
 - Tailwind CSS v4, shadcn/ui (base-maia / Base UI)
 - Payload CMS 3.86, PostgreSQL (Neon)
 - TypeScript 5
-- TanStack Query
 - Server Actions
 - React Hook Form, Zod v4
 - Stripe 22

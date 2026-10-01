@@ -99,8 +99,9 @@ Wire the new `blockType` into the switch in `features/pages/components/render-bl
 
 ## Data & State
 
-- Server state: TanStack Query (caching, mutations, invalidation). No client-side fetching for server data.
-- State hierarchy: local React state → URL params → TanStack Query. No global state libraries.
+- Server state: read in Server Components via the Payload Local API. No query client (TanStack Query is not in use), no global state libraries.
+- The only product-side browser fetch is the signed Mux playback token (`features/video/lib/client.ts`).
+- State hierarchy: local React state → URL params.
 - Forms: React Hook Form + Zod. Validation schemas in `features/<f>/schemas.ts`.
 - Every user-facing feature must handle: loading, empty, and error states. No blank screens.
 
