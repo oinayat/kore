@@ -7,6 +7,7 @@ import config from "@payload-config";
 import RenderBlocks from "@/features/pages/components/render-blocks";
 import { getCurrentUser } from "@/lib/auth/session";
 
+import { DraftPreviewBanner } from "./draft-preview-banner";
 import { RefreshRouteOnSave } from "./refresh-route-on-save";
 
 /**
@@ -55,16 +56,19 @@ export default async function CmsPage({ slug }: { slug: string }) {
   }
 
   return (
-    <article>
-      {canPreview ? <RefreshRouteOnSave /> : null}
-      {page.layout && page.layout.length > 0 ? (
-        <RenderBlocks layout={page.layout} />
-      ) : (
-        <div className="container mx-auto px-4 py-16">
-          <h1 className="text-3xl font-bold tracking-tight">{page.title}</h1>
-        </div>
-      )}
-    </article>
+    <>
+      {canPreview ? <DraftPreviewBanner /> : null}
+      <article>
+        {canPreview ? <RefreshRouteOnSave /> : null}
+        {page.layout && page.layout.length > 0 ? (
+          <RenderBlocks layout={page.layout} />
+        ) : (
+          <div className="container mx-auto px-4 py-16">
+            <h1 className="text-3xl font-bold tracking-tight">{page.title}</h1>
+          </div>
+        )}
+      </article>
+    </>
   );
 }
 
