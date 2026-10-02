@@ -648,6 +648,7 @@ export interface Page {
   layout?:
     | (
         | HeroBlock
+        | PageHeaderBlock
         | RichTextBox
         | ImageWithTextBlock
         | MarqueeBlock
@@ -699,6 +700,47 @@ export interface HeroBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PageHeaderBlock".
+ */
+export interface PageHeaderBlock {
+  /**
+   * Optional small label above the heading, e.g. "About" or "Legal".
+   */
+  eyebrow?: string | null;
+  heading: string;
+  /**
+   * Optional word to highlight in the heading.
+   */
+  accentWord?: string | null;
+  /**
+   * Optional intro paragraph shown under the heading.
+   */
+  lead?: string | null;
+  /**
+   * Show a "Home / <heading>" breadcrumb above the heading. Uncheck for a page that sits outside the main navigation hierarchy.
+   */
+  showBreadcrumb?: boolean | null;
+  link?: {
+    /**
+     * The button or link text.
+     */
+    label?: string | null;
+    type?: ('internal' | 'external') | null;
+    /**
+     * The page to link to (internal links only).
+     */
+    page?: (number | null) | Page;
+    /**
+     * Full external URL, e.g. https://example.com (external links only).
+     */
+    url?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'pageHeader';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1461,6 +1503,7 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         hero?: T | HeroBlockSelect<T>;
+        pageHeader?: T | PageHeaderBlockSelect<T>;
         richText?: T | RichTextBoxSelect<T>;
         imageWithText?: T | ImageWithTextBlockSelect<T>;
         marquee?: T | MarqueeBlockSelect<T>;
@@ -1495,6 +1538,27 @@ export interface HeroBlockSelect<T extends boolean = true> {
         url?: T;
       };
   backgroundImage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PageHeaderBlock_select".
+ */
+export interface PageHeaderBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  accentWord?: T;
+  lead?: T;
+  showBreadcrumb?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+      };
   id?: T;
   blockName?: T;
 }

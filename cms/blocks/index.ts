@@ -8,6 +8,7 @@ import { Marquee } from "./Marquee";
 import { Nutrition } from "./Nutrition";
 import { NutritionGuideGrid } from "./NutritionGuideGrid";
 import { Outcomes } from "./Outcomes";
+import { PageHeader } from "./PageHeader";
 import { ProgrammeGrid } from "./ProgrammeGrid";
 import { RichTextBlock } from "./RichText";
 import { TestimonialGrid } from "./TestimonialGrid";
@@ -20,6 +21,7 @@ import { YoutubeGrid } from "./YoutubeGrid";
  */
 export const blocks: Block[] = [
   Hero,
+  PageHeader,
   RichTextBlock,
   ImageWithText,
   Marquee,
