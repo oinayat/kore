@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { isAdminOrCoach } from "../access";
+import { isAdminOrCoach, publicRead } from "../access";
 
 export const Programmes: CollectionConfig = {
   slug: "programmes",
@@ -10,7 +10,7 @@ export const Programmes: CollectionConfig = {
       "Fitness programmes available for purchase. Build phases, days, and workouts directly inside each programme.",
   },
   access: {
-    read: () => true,
+    read: publicRead,
     create: isAdminOrCoach,
     update: isAdminOrCoach,
     delete: isAdminOrCoach,
