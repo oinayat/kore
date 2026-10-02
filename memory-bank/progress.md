@@ -20,6 +20,7 @@
 - Demo mode: read-only revamp, four independent enforcement layers (systemPatterns).
 - Live Preview: staff-gated Draft Preview for Pages; public stays published-only.
 - Nutrition guides: public detail pages at `/nutrition/[slug]`.
+- Nav links: header and footer resolve through one shared `resolveNavLinks` helper (systemPatterns).
 
 ## Future
 

@@ -128,22 +128,43 @@ export function pageHref(slug: string): string {
 }
 
 /**
- * Resolves a `pages` relationship value to its slug.
+ * The nav-item shape emitted by `navLinkFields`, shared by the Header and
+ * Footer globals (`cms/blocks/fields/nav-link-fields.ts`).
  *
- * Payload relationships arrive in two shapes depending on the read's `depth`:
- * a populated object (has `slug`), or a bare id when unexpanded. Nav-style
- * globals can hold either, so both are normalised here rather than at each
- * call site — an unexpanded id is looked up, and a missing page yields `null`
- * so callers can drop the link instead of rendering a dead `#` anchor.
+ * `page` arrives in two shapes depending on the read's `depth`: a populated
+ * object (has `slug`) once expanded, or a bare id when the relationship cannot
+ * be joined — e.g. a target page with no published row to resolve against.
  */
-export async function resolvePageSlug(
-  page: number | Page | null | undefined,
-): Promise<string | null> {
-  if (page === null || page === undefined) return null;
+export type NavLinkFields = {
+  id?: string | null;
+  label?: string | null;
+  type?: ("internal" | "external") | null;
+  page?: (number | Page) | null;
+  url?: string | null;
+  openInNewTab?: boolean | null;
+};
 
-  if (typeof page === "object") {
-    return page.slug ?? null;
-  }
+/** A nav item reduced to what the site chrome needs to render a link. */
+export type ResolvedNavLink = {
+  key: string;
+  label: string;
+  href: string;
+  openInNewTab: boolean;
+};
+
+/**
+ * Resolves bare page ids to slugs in a single query.
+ *
+ * Published-only: main-table read + explicit `_status: "published"` — the Local
+ * API bypasses access control by default, so the constraint must be stated in
+ * the query. `select` narrows the result to the one field needed, and batching
+ * the ids into one `in` query avoids an N+1 read per link.
+ */
+async function resolvePageSlugsById(
+  ids: number[],
+): Promise<Map<number, string>> {
+  const uniqueIds = [...new Set(ids)];
+  if (uniqueIds.length === 0) return new Map();
 
   const payload = await getPayloadClient();
   try {
@@ -151,13 +172,61 @@ export async function resolvePageSlug(
       collection: "pages",
       draft: false,
       depth: 0,
-      limit: 1,
-      where: { id: { equals: page }, _status: { equals: "published" } },
+      limit: uniqueIds.length,
+      select: { slug: true },
+      where: {
+        id: { in: uniqueIds },
+        _status: { equals: "published" },
+      },
     });
-    return docs[0]?.slug ?? null;
+    return new Map(docs.map((doc) => [doc.id, doc.slug]));
   } catch {
-    return null;
+    return new Map();
   }
+}
+
+/**
+ * Resolves a nav-item array (the Header/Footer `navItems` globals) to hrefs.
+ *
+ * Both globals share one field shape, so both resolve through here instead of
+ * each re-implementing the populated-vs-bare-id handling — the drift that let
+ * the footer fall back to a dead `#` anchor while the header resolved
+ * correctly. Items whose target cannot be resolved are dropped, so the chrome
+ * never advertises a link that goes nowhere.
+ */
+export async function resolveNavLinks(
+  items?: NavLinkFields[] | null,
+): Promise<ResolvedNavLink[]> {
+  const navItems = items ?? [];
+
+  // Gather bare ids up front so every one resolves in a single query.
+  const bareIds = navItems.flatMap((item) =>
+    item.type !== "external" && typeof item.page === "number"
+      ? [item.page]
+      : [],
+  );
+  const slugsById = await resolvePageSlugsById(bareIds);
+
+  return navItems.flatMap((item, index) => {
+    const key = String(item.id ?? index);
+    const openInNewTab = item.openInNewTab ?? false;
+
+    if (item.type === "external") {
+      const href = item.url?.trim();
+      return href ? [{ key, label: item.label ?? "", href, openInNewTab }] : [];
+    }
+
+    const slug =
+      typeof item.page === "object" && item.page
+        ? item.page.slug
+        : typeof item.page === "number"
+          ? slugsById.get(item.page)
+          : undefined;
+
+    return slug
+      ? [{ key, label: item.label ?? "", href: pageHref(slug), openInNewTab }]
+      : [];
+  });
 }
 
 export async function resolveHref(
@@ -176,18 +245,7 @@ export async function resolveHref(
     return pageHref(page.slug);
   }
 
-  const payload = await getPayloadClient();
-  try {
-    const { docs } = await payload.find({
-      collection: "pages",
-      draft: false,
-      depth: 0,
-      limit: 1,
-      where: { id: { equals: page }, _status: { equals: "published" } },
-    });
-    const resolved = docs[0];
-    return resolved ? pageHref(resolved.slug) : null;
-  } catch {
-    return null;
-  }
+  const slugsById = await resolvePageSlugsById([page]);
+  const slug = slugsById.get(page);
+  return slug ? pageHref(slug) : null;
 }

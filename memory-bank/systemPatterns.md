@@ -24,6 +24,8 @@
 - Never read with `draft: true` on a public path: `queryDrafts` matches the _latest_ version, so a page with newer drafts saved returns nothing (`draft: true` + published filter) or the draft itself (no filter).
 - Drafts are never rendered on public paths — publishing makes content live. Draft reads are staff-only: video preview (`features/video/lib/playback.ts`) and Live Preview (below).
 - CMS-driven public routes declare `export const dynamic = "force-dynamic"` so publishing shows up immediately; Next 16 Cache Components are not enabled.
+- Header and Footer nav links resolve through one shared `resolveNavLinks` helper; unresolvable targets are dropped, never rendered as `#`.
+- Nav globals read at `depth: 1`, so their page relationships arrive expanded; the bare-id branch covers pages with no published row.
 - Avoid creating separate collections when content belongs naturally inside its parent document.
 
 ## Live Preview

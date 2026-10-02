@@ -11,7 +11,6 @@ import Link from "next/link";
 
 import { KoreWordmark } from "@/components/brand/marks";
 import { getFooterData } from "@/features/pages/lib/globals";
-import { pageHref } from "@/features/pages/lib/pages";
 
 const SOCIAL_ICONS: Record<
   string,
@@ -170,29 +169,20 @@ export default async function SiteFooter() {
                 {exploreColumnTitle}
               </h4>
               <ul className="mt-5 space-y-3">
-                {exploreLinks.map((item, index) => {
-                  const href =
-                    item.type === "external"
-                      ? (item.url ?? "#")
-                      : typeof item.page === "object" && item.page
-                        ? pageHref(item.page.slug)
-                        : "#";
-
-                  return (
-                    <li key={item.id ?? index}>
-                      <Link
-                        href={href}
-                        target={item.openInNewTab ? "_blank" : undefined}
-                        rel={
-                          item.openInNewTab ? "noopener noreferrer" : undefined
-                        }
-                        className="text-sm text-muted-foreground transition-colors hover:text-volt"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  );
-                })}
+                {exploreLinks.map((item) => (
+                  <li key={item.key}>
+                    <Link
+                      href={item.href}
+                      target={item.openInNewTab ? "_blank" : undefined}
+                      rel={
+                        item.openInNewTab ? "noopener noreferrer" : undefined
+                      }
+                      className="text-sm text-muted-foreground transition-colors hover:text-volt"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           )}

@@ -2,7 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 
 import type { Header, Footer, SiteSetting } from "@/payload-types";
-import { getPublishedProgrammes } from "./pages";
+import { getPublishedProgrammes, resolveNavLinks } from "./pages";
 
 async function getPayloadClient() {
   return getPayload({ config });
@@ -26,7 +26,9 @@ export async function getSiteSettings(): Promise<SiteSetting> {
 /**
  * Composes footer content: the Footer global, site-wide social links from
  * SiteSettings, and a live slice of published programmes (newest first).
- * Centralised here so the footer component stays presentation-only.
+ * Explore links are resolved to hrefs here — through the same helper the header
+ * uses — so the footer component stays presentation-only and never has to
+ * decide what an unresolvable page relationship means.
  */
 export async function getFooterData() {
   const [footer, siteSettings, programmes] = await Promise.all([
@@ -53,7 +55,7 @@ export async function getFooterData() {
     showProgrammesColumn: footer.showProgrammesColumn ?? true,
     latestProgrammes,
     exploreColumnTitle: footer.exploreColumnTitle ?? "Explore",
-    exploreLinks: footer.navItems ?? [],
+    exploreLinks: await resolveNavLinks(footer.navItems),
     socialLinks: siteSettings.socialLinks ?? [],
     siteName: siteSettings.siteName,
   };
