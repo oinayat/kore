@@ -9,6 +9,7 @@ import Marquee from "./blocks/marquee";
 import Nutrition from "./blocks/nutrition";
 import NutritionGuideGrid from "./blocks/nutrition-guide-grid";
 import Outcomes from "./blocks/outcomes";
+import PageHeader from "./blocks/page-header";
 import ProgrammeGrid from "./blocks/programme-grid";
 import RichText from "./blocks/rich-text";
 import TestimonialGrid from "./blocks/testimonial-grid";
@@ -30,6 +31,8 @@ export default function RenderBlocks({ layout }: RenderBlocksProps) {
         switch (block.blockType) {
           case "hero":
             return <Hero key={block.id ?? index} block={block} />;
+          case "pageHeader":
+            return <PageHeader key={block.id ?? index} block={block} />;
           case "marquee":
             return <Marquee key={block.id ?? index} block={block} />;
           case "richText":
