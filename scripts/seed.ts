@@ -379,9 +379,10 @@ async function seed() {
       _status: "published",
       layout: [
         {
-          blockType: "hero",
+          blockType: "pageHeader",
+          eyebrow: "Contact",
           heading: "Get In Touch",
-          subtitle: "Have a question about a programme? Send a message below.",
+          lead: "Have a question about a programme? Send a message below.",
         },
         {
           blockType: "contactForm",
@@ -404,9 +405,11 @@ async function seed() {
       _status: "published",
       layout: [
         {
-          blockType: "hero",
+          blockType: "pageHeader",
+          eyebrow: "Nutrition",
           heading: "Nutrition Guides",
-          subtitle: "Practical nutrition advice to support your training.",
+          accentWord: "Guides",
+          lead: "Practical nutrition advice to support your training.",
         },
         { blockType: "nutritionGuideGrid", heading: "Latest Guides" },
       ],
@@ -421,9 +424,11 @@ async function seed() {
       _status: "published",
       layout: [
         {
-          blockType: "hero",
+          blockType: "pageHeader",
+          eyebrow: "About",
           heading: "About Kore",
-          subtitle: "Coaching built on experience, honesty, and results.",
+          accentWord: "Kore",
+          lead: "Coaching built on experience, honesty, and results.",
         },
         {
           blockType: "imageWithText",
@@ -459,9 +464,10 @@ async function seed() {
       _status: "published",
       layout: [
         {
-          blockType: "hero",
+          blockType: "pageHeader",
+          eyebrow: "Legal",
           heading: "Privacy Policy",
-          subtitle: `Last updated ${new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long" })}`,
+          lead: `Last updated ${new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long" })}`,
         },
         {
           blockType: "richText",
@@ -482,9 +488,10 @@ async function seed() {
       _status: "published",
       layout: [
         {
-          blockType: "hero",
+          blockType: "pageHeader",
+          eyebrow: "Legal",
           heading: "Terms of Service",
-          subtitle: `Last updated ${new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long" })}`,
+          lead: `Last updated ${new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long" })}`,
         },
         {
           blockType: "richText",
