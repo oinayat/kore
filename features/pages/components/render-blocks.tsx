@@ -19,6 +19,21 @@ type RenderBlocksProps = {
   layout?: Page["layout"] | null;
 };
 
+/**
+ * Compile-time exhaustiveness guard for the block switch below.
+ *
+ * The `never` parameter is what makes this useful: registering a block in
+ * `cms/blocks/index.ts` adds it to the generated `Page["layout"]` union, so the
+ * build now fails here until its renderer is wired up. Without this, a block
+ * config could ship with no renderer and silently render nothing on a live
+ * page. At runtime it returns `null`, so a block type that only survives in
+ * older data renders an empty section rather than crashing the page.
+ */
+function unrenderedBlock(block: never): null {
+  void block;
+  return null;
+}
+
 /** Renders each block in a page's layout, dispatching on blockType. */
 export default function RenderBlocks({ layout }: RenderBlocksProps) {
   if (!layout || layout.length === 0) {
@@ -58,7 +73,7 @@ export default function RenderBlocks({ layout }: RenderBlocksProps) {
           case "youtubeGrid":
             return <YoutubeGrid key={block.id ?? index} block={block} />;
           default:
-            return null;
+            return unrenderedBlock(block);
         }
       })}
     </>

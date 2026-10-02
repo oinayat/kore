@@ -27,6 +27,7 @@
 - Header and Footer nav links resolve through one shared `resolveNavLinks` helper; unresolvable targets are dropped, never rendered as `#`.
 - Nav globals read at `depth: 1`, so their page relationships arrive expanded; the bare-id branch covers pages with no published row.
 - Avoid creating separate collections when content belongs naturally inside its parent document.
+- Block configs and the `RenderBlocks` switch stay in lockstep: the switch default is `never`-typed and `render-blocks.test.ts` enforces the same parity in CI.
 
 ## Live Preview
 

@@ -31,4 +31,5 @@
 ## Known Issues
 
 - Purchase confirmation email not yet live-verified end-to-end — requires a real Resend key and a live Stripe webhook invocation to confirm; not blocked on further code changes.
+- `Hero` block: the stat figures and the "Built for better results" pill copy are hardcoded in the renderer, not editable in the admin.
 - No custom admin dashboard welcome view (intentional).
