@@ -68,8 +68,7 @@ Migrations are applied by CI/deploy only (`payload migrate` in GitHub Actions an
 ## CI / CD
 
 - GitHub Actions `ci.yml` runs lint, type-check, tests, and migration validation against a disposable PostgreSQL 16 (push mode locally; `payload migrate` in CI only).
-- GitHub Actions `deploy.yml` deploys production on push to `main`: job 1 applies committed migrations to prod via `payload migrate` (secrets `PROD_DATABASE_URL`, `PAYLOAD_SECRET`), job 2 (`needs: [migrate]`) builds with the Vercel CLI prebuilt pattern (`pull` → `build --prod` → `deploy --prebuilt --prod`, secrets `VERCEL_TOKEN`/`VERCEL_ORG_ID`/`VERCEL_PROJECT_ID`; `vercel` is a pinned devDependency).
-- `deploy.yml` pins no tool versions: `pnpm/action-setup` reads `packageManager` and `setup-node` reads `engines.node` from `package.json` (single source of truth).
-- `vercel.json` disables Git-integration auto-deploy for `main` (previews on PRs stay on) so each push deploys exactly once, after migrations succeed.
-- Build-time env for the Vercel build comes from the linked Vercel project environment (dashboard), not the workflow.
+- Production deploys from Vercel's Git integration: `vercel.json` and `deploy.yml` were both removed, so `vercel-build` is the deploy script and `.github/workflows/` holds only `ci.yml`. `vercel-build` runs `payload migrate` only when `VERCEL_ENV=production`.
+- Production cannot run Drizzle schema push: `payload.config.ts` sets `push: false` whenever `VERCEL` is set, and Payload's own adapter additionally requires `NODE_ENV !== 'production'`. The `dev`/`-1` row in `payload_migrations` is written solely by `pushDevSchema`, and the migration runner ignores `batch = -1`.
+- Build-time env for the Vercel build comes from the linked Vercel project environment (dashboard).
 - CI provides fallback values for S3, Mux, Resend, and Sentry.
