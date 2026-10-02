@@ -38,7 +38,6 @@
 
 - `getPublishedNutritionGuides` ignores `featuredOnly`: the `where` spread precedes the explicit published filter, so the latter always wins (`features/pages/lib/pages.ts`). Ticking "featured only" in the block does nothing. Same shape in `getPublishedTestimonials`, which has no clobbering filter but also lacks a published constraint.
 - `NutritionGuides.read` returns `true` instead of using the shared `publicRead` helper, while drafts are enabled — anonymous REST/GraphQL reads can reach never-published docs. Front-end reads are unaffected (they filter `_status` explicitly).
-- `NutritionGuideGrid` admin copy says the limit defaults to 10; `DEFAULT_LIMIT` is 8.
 - Footer Explore links fall back to `"#"` for unexpanded page relations (`site-footer.tsx`), where the header already resolves via `resolvePageSlug`.
 - Purchase confirmation email not yet live-verified end-to-end — requires a real Resend key and a live Stripe webhook invocation to confirm; not blocked on further code changes.
 - No custom admin dashboard welcome view (intentional).
