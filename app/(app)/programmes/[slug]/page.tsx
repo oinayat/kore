@@ -4,10 +4,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PageAtmosphere } from "@/components/page-atmosphere";
+import { PageIntro } from "@/components/page-intro";
 import { Reveal } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { hasProgrammeAccess } from "@/features/billing/access";
 import CheckoutForm from "@/features/billing/components/checkout-form";
 import {
@@ -67,95 +68,67 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
 
   return (
     <div className="relative">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-140 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="absolute -top-48 right-[-10%] h-140 w-140 rounded-full bg-primary/10 blur-[160px]" />
-        <div className="absolute bottom-[-20%] left-[-10%] h-120 w-120 rounded-full bg-muted blur-[120px]" />
-      </div>
+      <PageAtmosphere />
 
-      <section className="relative py-22">
-        <div className="container mx-auto px-4 md:px-6">
+      <section className="relative section-y">
+        <div className="container-kore">
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Sales copy */}
             <div className="lg:col-span-7">
-              <Reveal>
-                <nav
-                  aria-label="Breadcrumb"
-                  className="mb-7 flex items-center gap-2 text-xs font-medium text-muted-foreground"
-                >
-                  <Link
-                    href="/programmes"
-                    className="transition-colors hover:text-foreground"
-                  >
-                    Programmes
-                  </Link>
-                  <span aria-hidden="true">/</span>
-                  <span className="text-foreground">{detail.title}</span>
-                </nav>
-              </Reveal>
-
-              <Reveal delay={60}>
-                <Eyebrow variant="compact">{detail.category}</Eyebrow>
-              </Reveal>
-
-              <Reveal delay={90}>
-                <h1 className="mt-5 text-[clamp(2.4rem,5.6vw,4.4rem)] font-black uppercase leading-[0.94] tracking-[-0.02em]">
-                  {detail.title}
-                </h1>
-              </Reveal>
-
-              {detail.tagline && (
-                <Reveal delay={150}>
-                  <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-                    {detail.tagline}
-                  </p>
+              <PageIntro
+                className="lg:mx-0"
+                breadcrumb={[
+                  { label: "Home", href: "/" },
+                  { label: "Programmes", href: "/programmes" },
+                  { label: detail.title },
+                ]}
+                eyebrow={detail.category}
+                heading={detail.title}
+                lead={detail.tagline}
+              >
+                <Reveal delay={210}>
+                  <dl className="mt-9 grid max-w-xl grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3">
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                        Duration
+                      </dt>
+                      <dd className="mt-1.5 text-base font-semibold">
+                        {detail.duration}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                        Sessions
+                      </dt>
+                      <dd className="mt-1.5 text-base font-semibold">
+                        {detail.totalSessions > 0
+                          ? detail.totalSessions
+                          : detail.sessions}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                        Level
+                      </dt>
+                      <dd className="mt-1.5 text-base font-semibold">
+                        {detail.level}
+                      </dd>
+                    </div>
+                  </dl>
                 </Reveal>
-              )}
 
-              <Reveal delay={210}>
-                <dl className="mt-9 grid max-w-xl grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3">
-                  <div>
-                    <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                      Duration
-                    </dt>
-                    <dd className="mt-1.5 text-base font-semibold">
-                      {detail.duration}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                      Sessions
-                    </dt>
-                    <dd className="mt-1.5 text-base font-semibold">
-                      {detail.totalSessions > 0
-                        ? detail.totalSessions
-                        : detail.sessions}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                      Level
-                    </dt>
-                    <dd className="mt-1.5 text-base font-semibold">
-                      {detail.level}
-                    </dd>
-                  </div>
-                </dl>
-              </Reveal>
-
-              {detail.tags.length > 0 && (
-                <Reveal delay={270}>
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    {detail.tags.map((tag) => (
-                      <Badge key={tag} variant="outline">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </Reveal>
-              )}
+                {detail.tags.length > 0 && (
+                  <Reveal delay={270}>
+                    <div className="mt-7 flex flex-wrap gap-2">
+                      {detail.tags.map((tag) => (
+                        <Badge key={tag} variant="outline">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </Reveal>
+                )}
+              </PageIntro>
             </div>
 
             {/* Purchase card */}
@@ -255,7 +228,7 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
 
       {/* Description + locked curriculum preview */}
       <section className="relative pb-24 md:pb-32">
-        <div className="container mx-auto px-4 md:px-6">
+        <div className="container-kore">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             {detail.description && (
               <div className="lg:col-span-7">

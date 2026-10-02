@@ -8,8 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function Loading() {
   return (
     <div className="relative">
-      <section className="relative py-22">
-        <div className="container mx-auto px-4 md:px-6">
+      <section className="relative section-y">
+        <div className="container-kore">
           <div className="mx-auto max-w-3xl">
             <Skeleton className="h-4 w-56" />
             <Skeleton className="mt-7 h-4 w-32" />
@@ -22,13 +22,13 @@ export default function Loading() {
       </section>
 
       <section className="relative pb-4">
-        <div className="container mx-auto px-4 md:px-6">
+        <div className="container-kore">
           <Skeleton className="mx-auto aspect-video w-full max-w-4xl rounded-4xl" />
         </div>
       </section>
 
       <section className="relative pb-24 md:pb-32">
-        <div className="container mx-auto px-4 md:px-6">
+        <div className="container-kore">
           <div className="mx-auto max-w-3xl">
             <Skeleton className="h-4 w-full" />
             <Skeleton className="mt-3 h-4 w-full" />
