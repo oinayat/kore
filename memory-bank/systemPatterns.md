@@ -91,6 +91,13 @@
 - Built as CmsPage blocks consumed via `render-blocks.tsx`; content stays admin-managed while presentation logic lives in `features/`.
 - Sections compose reusable, colour-token-driven primitives from `components/ui/` (Stat, Rating, Avatar cluster, Trust, ArrowButtonLink) — no custom styling per section.
 - Heading accent words come from the optional `accentWord` block field (rendered in `text-primary`), not a shared word-split component.
+- `hero` is the homepage-only landing hero (stats, trust bar, background grid); interior/content pages use the `pageHeader` block instead — never the reverse.
+
+## Interior Page Headers
+
+- One intro treatment, shared by CMS pages and code-driven routes: `components/page-intro.tsx` (breadcrumb → eyebrow → display heading → lead), with `components/ui/breadcrumb.tsx` (presentation-only trail) and `components/page-atmosphere.tsx` (top-band brand glow).
+- Page rhythm uses the existing `container-kore` and `section-y` utilities from `globals.css` — not hand-rolled `container mx-auto px-4 md:px-6` / `py-22`, which is how routes drifted apart visually.
+- Presentation components used by more than one feature live in `components/`; `components/ui/` stays primitives-only.
 
 ## Brand & Theming
 

@@ -21,6 +21,7 @@
 - Live Preview: staff-gated Draft Preview for Pages; public stays published-only.
 - Nutrition guides: public detail pages at `/nutrition/[slug]`.
 - Nav links: header and footer resolve through one shared `resolveNavLinks` helper (systemPatterns).
+- Interior page headers: shared `pageHeader` CMS block + `PageIntro`/`PageAtmosphere`/`Breadcrumb`, used by all CMS pages, `/nutrition/[slug]` and both `/programmes` routes (systemPatterns).
 
 ## Future
 
