@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { isAdminOrCoach } from "../access";
+import { isAdminOrCoach, publicRead } from "../access";
 
 /**
  * Public nutrition guides — articles, meal plans, dietary advice.
@@ -16,7 +16,7 @@ export const NutritionGuides: CollectionConfig = {
       "Nutrition articles and guides visible to all site visitors. Not purchase-gated.",
   },
   access: {
-    read: () => true,
+    read: publicRead,
     create: isAdminOrCoach,
     update: isAdminOrCoach,
     delete: isAdminOrCoach,
