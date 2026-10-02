@@ -2,6 +2,5 @@
 
 ## Current Focus
 
-Three nutrition defects found and deferred — all logged in `progress.md` Known Issues:
-`featuredOnly` filter is dead (where-clause collision), `NutritionGuides.read` bypasses
-`publicRead` on a drafts-enabled collection, and two stale-copy/dead-anchor nits.
+Footer Explore links still fall back to `"#"` for unexpanded page relations
+(`site-footer.tsx`), where the header already resolves via `resolvePageSlug`.
