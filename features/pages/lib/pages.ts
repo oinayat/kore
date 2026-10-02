@@ -81,6 +81,34 @@ export async function getPublishedNutritionGuides(options?: {
   return docs;
 }
 
+/**
+ * A single published nutrition guide by slug, with `coverImage` populated.
+ *
+ * Used by the public guide detail route (`/nutrition/[slug]`). `depth: 1` is
+ * sufficient here: `content` is richText JSON rather than a relationship, so
+ * the cover image is the only field that needs expanding.
+ */
+export async function getPublishedNutritionGuideBySlug(
+  slug: string,
+): Promise<NutritionGuide | null> {
+  const payload = await getPayloadClient();
+  // Published-only: main-table read + explicit `_status: "published"` — the
+  // Local API bypasses access control by default, so the constraint must be
+  // stated in the query (and drafts only ever live in the versions table).
+  const { docs } = await payload.find({
+    collection: "nutrition-guides",
+    draft: false,
+    limit: 1,
+    depth: 1,
+    where: {
+      slug: { equals: slug },
+      _status: { equals: "published" },
+    },
+  });
+
+  return docs[0] ?? null;
+}
+
 export type BlockLink = {
   type?: ("internal" | "external") | null;
   page?: (number | Page) | null;
