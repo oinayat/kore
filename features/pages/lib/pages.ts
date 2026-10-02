@@ -69,14 +69,20 @@ export async function getPublishedNutritionGuides(options?: {
   // Published-only: main-table read + explicit `_status: "published"` — the
   // Local API bypasses access control by default, so the constraint must be
   // stated in the query (and drafts only ever live in the versions table).
+  //
+  // Both constraints must be merged into a SINGLE `where` object. Spreading a
+  // conditional `where` in front of the explicit one silently overwrites it, so
+  // `featuredOnly` would be dropped and the filter would never apply.
   const { docs } = await payload.find({
     collection: "nutrition-guides",
     draft: false,
     sort: "-featured",
     depth: 1,
     limit: options?.limit ?? DEFAULT_LIMIT,
-    ...(options?.featuredOnly ? { where: { featured: { equals: true } } } : {}),
-    where: { _status: { equals: "published" } },
+    where: {
+      _status: { equals: "published" },
+      ...(options?.featuredOnly ? { featured: { equals: true } } : {}),
+    },
   });
   return docs;
 }

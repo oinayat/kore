@@ -4,7 +4,10 @@ import { getPayload } from "payload";
 
 import type { NutritionGuide } from "@/payload-types";
 
-import { getPublishedNutritionGuideBySlug } from "./pages";
+import {
+  getPublishedNutritionGuideBySlug,
+  getPublishedNutritionGuides,
+} from "./pages";
 
 vi.mock("payload", () => ({ getPayload: vi.fn() }));
 vi.mock("@payload-config", () => ({ default: {} }));
@@ -30,6 +33,46 @@ function mockFind(docs: unknown[]) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+});
+
+describe("getPublishedNutritionGuides", () => {
+  // Regression: the featured filter used to be spread into a `where` key that
+  // the explicit published filter then overwrote, so `featuredOnly` never
+  // applied. Both constraints must survive in the same object.
+  it("keeps the published filter when featuredOnly is on", async () => {
+    const find = mockFind([guide]);
+
+    await getPublishedNutritionGuides({ featuredOnly: true });
+
+    expect(find).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          _status: { equals: "published" },
+          featured: { equals: true },
+        },
+      }),
+    );
+  });
+
+  it("omits the featured filter when featuredOnly is off", async () => {
+    const find = mockFind([guide]);
+
+    await getPublishedNutritionGuides({ featuredOnly: false });
+
+    expect(find).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { _status: { equals: "published" } },
+      }),
+    );
+  });
+
+  it("defaults the limit to 8", async () => {
+    const find = mockFind([guide]);
+
+    await getPublishedNutritionGuides();
+
+    expect(find).toHaveBeenCalledWith(expect.objectContaining({ limit: 8 }));
+  });
 });
 
 describe("getPublishedNutritionGuideBySlug", () => {
