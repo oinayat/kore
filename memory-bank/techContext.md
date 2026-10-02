@@ -40,7 +40,7 @@ pnpm generate:types
 pnpm migrate:create
 ```
 
-Migrations are applied by CI/deploy only (`payload migrate` in GitHub Actions and on the production Vercel deploy). Local dev schema push is opt-in via `PAYLOAD_DB_PUSH=true` (in `.env.local`) and hard-blocked whenever `VERCEL` is set — so demo, preview, and production never push. Never run `pnpm migrate` locally.
+Migrations are applied by CI/deploy only (`payload migrate` in GitHub Actions and in `vercel-build` on production builds). Local dev schema push is opt-in via `PAYLOAD_DB_PUSH=true` (in `.env.local`) and hard-blocked whenever `VERCEL` is set — so demo, preview, and production never push. The adapter independently requires `NODE_ENV !== 'production'`. Never run `pnpm migrate` locally.
 
 ## Technical Constraints
 
@@ -67,8 +67,7 @@ Migrations are applied by CI/deploy only (`payload migrate` in GitHub Actions an
 
 ## CI / CD
 
-- GitHub Actions `ci.yml` runs lint, type-check, tests, and migration validation against a disposable PostgreSQL 16 (push mode locally; `payload migrate` in CI only).
-- Production deploys from Vercel's Git integration: `vercel.json` and `deploy.yml` were both removed, so `vercel-build` is the deploy script and `.github/workflows/` holds only `ci.yml`. `vercel-build` runs `payload migrate` only when `VERCEL_ENV=production`.
-- Production cannot run Drizzle schema push: `payload.config.ts` sets `push: false` whenever `VERCEL` is set, and Payload's own adapter additionally requires `NODE_ENV !== 'production'`. The `dev`/`-1` row in `payload_migrations` is written solely by `pushDevSchema`, and the migration runner ignores `batch = -1`.
+- GitHub Actions `ci.yml` runs lint, type-check, tests, and migration validation against a disposable PostgreSQL 16 (`payload migrate` in CI only).
+- Production deploys from Vercel's Git integration; `vercel-build` runs `payload migrate` only when `VERCEL_ENV=production`. `.github/workflows/` holds only `ci.yml`.
 - Build-time env for the Vercel build comes from the linked Vercel project environment (dashboard).
 - CI provides fallback values for S3, Mux, Resend, and Sentry.
