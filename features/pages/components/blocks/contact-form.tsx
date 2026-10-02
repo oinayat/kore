@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Section } from "@/components/ui/section";
 import {
   submitEnquiryAction,
   type EnquiryActionState,
@@ -44,18 +45,18 @@ export function ContactForm({ block }: ContactFormProps) {
 
   if (state.success) {
     return (
-      <section className="container mx-auto px-4 py-16">
+      <Section>
         <div className="mx-auto max-w-xl rounded-lg border p-8 text-center">
           <p className="text-lg font-medium">
             {block.successMessage ?? "Thank you — we'll be in touch soon."}
           </p>
         </div>
-      </section>
+      </Section>
     );
   }
 
   return (
-    <section className="container mx-auto px-4 py-16">
+    <Section>
       <div className="mx-auto max-w-xl">
         {block.heading && (
           <h2 className="text-3xl font-bold tracking-tight">{block.heading}</h2>
@@ -128,6 +129,6 @@ export function ContactForm({ block }: ContactFormProps) {
           </Button>
         </form>
       </div>
-    </section>
+    </Section>
   );
 }

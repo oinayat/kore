@@ -1,5 +1,6 @@
 import type { ProgrammeGridBlock } from "@/payload-types";
 
+import { Section } from "@/components/ui/section";
 import { ProgrammeGridClient } from "@/features/programmes/components/programme-grid-client";
 import { toProgrammeCardData } from "@/features/programmes/lib/programme-presentation";
 import { getPublishedProgrammes } from "../../lib/pages";
@@ -18,14 +19,12 @@ export default async function ProgrammeGrid({ block }: ProgrammeGridProps) {
   const programmeCards = programmes.map(toProgrammeCardData);
 
   return (
-    <section id="programmes" className="relative scroll-mt-24 py-24 md:py-32">
-      <div className="container mx-auto px-4 md:px-6">
-        <ProgrammeGridClient
-          programmes={programmeCards}
-          heading={block.heading}
-          accent={block.accentWord}
-        />
-      </div>
-    </section>
+    <Section id="programmes">
+      <ProgrammeGridClient
+        programmes={programmeCards}
+        heading={block.heading}
+        accent={block.accentWord}
+      />
+    </Section>
   );
 }

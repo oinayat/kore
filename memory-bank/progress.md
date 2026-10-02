@@ -22,6 +22,7 @@
 - Nutrition guides: public detail pages at `/nutrition/[slug]`.
 - Nav links: header and footer resolve through one shared `resolveNavLinks` helper (systemPatterns).
 - Interior page headers: shared `pageHeader` CMS block + `PageIntro`/`PageAtmosphere`/`Breadcrumb`, used by all CMS pages, `/nutrition/[slug]` and both `/programmes` routes (systemPatterns).
+- Page bands: one `Section` primitive owns width + vertical rhythm for every homepage block; interior routes not yet migrated (systemPatterns).
 
 ## Future
 

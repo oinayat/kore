@@ -1,5 +1,6 @@
 import { RichText } from "@payloadcms/richtext-lexical/react";
 
+import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 import type { ImageWithTextBlock } from "@/payload-types";
 
@@ -16,7 +17,7 @@ export default function ImageWithText({ block }: ImageWithTextProps) {
   const imageOnRight = block.imageOnRight !== false;
 
   return (
-    <section className="container mx-auto px-4 py-16">
+    <Section>
       <div className="grid items-center gap-10 md:grid-cols-2">
         <div>
           {block.heading && (
@@ -41,6 +42,6 @@ export default function ImageWithText({ block }: ImageWithTextProps) {
           </div>
         )}
       </div>
-    </section>
+    </Section>
   );
 }

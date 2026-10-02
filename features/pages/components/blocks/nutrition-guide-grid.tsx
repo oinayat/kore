@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Section } from "@/components/ui/section";
 import type { NutritionGuideGridBlock } from "@/payload-types";
 
 import { getPublishedNutritionGuides } from "../../lib/pages";
@@ -29,7 +30,7 @@ export default async function NutritionGuideGrid({
   }
 
   return (
-    <section className="container mx-auto px-4 py-16">
+    <Section>
       {block.heading && (
         <h2 className="text-3xl font-bold tracking-tight">{block.heading}</h2>
       )}
@@ -68,6 +69,6 @@ export default async function NutritionGuideGrid({
           );
         })}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -5,6 +5,7 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { useState } from "react";
 
 import { Reveal } from "@/components/reveal";
+import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/features/pages/components/section-heading";
 import { cn } from "@/lib/utils";
 import type { Faq } from "@/payload-types";
@@ -35,96 +36,91 @@ export function FaqAccordionClient({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section
-      id="faq"
-      className="scroll-mt-24 border-t border-border py-24 md:py-32"
-    >
-      <div className="mx-auto max-w-225 px-5 md:px-8">
-        <SectionHeading
-          eyebrow={eyebrow}
-          heading={heading}
-          accent={accent}
-          align="center"
-        />
+    <Section id="faq" className="border-t border-border">
+      <SectionHeading
+        eyebrow={eyebrow}
+        heading={heading}
+        accent={accent}
+        align="center"
+      />
 
-        <div className="mt-14 space-y-3">
-          {faqs.map((faq, i) => {
-            const open = openIndex === i;
-            const panelId = `faq-panel-${faq.id ?? i}`;
+      <div className="mt-14 space-y-3">
+        {faqs.map((faq, i) => {
+          const open = openIndex === i;
+          const panelId = `faq-panel-${faq.id ?? i}`;
 
-            return (
-              <Reveal key={faq.id ?? i} delay={i * 60}>
-                <div
-                  className={cn(
-                    "overflow-hidden rounded-2xl border transition-colors duration-300",
-                    open
-                      ? "border-primary/40 bg-surface-elevated"
-                      : "border-border bg-surface/60",
-                  )}
+          return (
+            <Reveal key={faq.id ?? i} delay={i * 60}>
+              <div
+                className={cn(
+                  "overflow-hidden rounded-2xl border transition-colors duration-300",
+                  open
+                    ? "border-primary/40 bg-surface-elevated"
+                    : "border-border bg-surface/60",
+                )}
+              >
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  onClick={() => setOpenIndex(open ? null : i)}
+                  className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left md:px-7"
                 >
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(open ? null : i)}
-                    className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left md:px-7"
-                  >
-                    <span className="font-heading text-base font-bold tracking-tight md:text-lg">
-                      {faq.question}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-300",
-                        open
-                          ? "rotate-45 border-primary bg-primary text-primary-foreground"
-                          : "border-border text-muted-foreground",
-                      )}
-                    >
-                      <PlusIcon className="size-4" />
-                    </span>
-                  </button>
-
-                  <div
-                    id={panelId}
+                  <span className="font-heading text-base font-bold tracking-tight md:text-lg">
+                    {faq.question}
+                  </span>
+                  <span
+                    aria-hidden="true"
                     className={cn(
-                      "grid transition-all duration-400 ease-out",
+                      "grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-300",
                       open
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0",
+                        ? "rotate-45 border-primary bg-primary text-primary-foreground"
+                        : "border-border text-muted-foreground",
                     )}
                   >
-                    <div className="min-h-0 overflow-hidden">
-                      <div className="px-6 pb-6 leading-relaxed text-muted-foreground md:px-7">
-                        {faq.answer ? (
-                          <RichText data={faq.answer} />
-                        ) : (
-                          "Answer coming soon."
-                        )}
-                      </div>
+                    <PlusIcon className="size-4" />
+                  </span>
+                </button>
+
+                <div
+                  id={panelId}
+                  className={cn(
+                    "grid transition-all duration-400 ease-out",
+                    open
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0",
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="px-6 pb-6 leading-relaxed text-muted-foreground md:px-7">
+                      {faq.answer ? (
+                        <RichText data={faq.answer} />
+                      ) : (
+                        "Answer coming soon."
+                      )}
                     </div>
                   </div>
                 </div>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        {supportHref && supportLabel && (
-          <Reveal delay={120}>
-            <p className="mt-10 text-center text-sm text-muted-foreground">
-              Still have questions?{" "}
-              <a
-                href={supportHref}
-                className="font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                {supportLabel}
-              </a>{" "}
-              — we reply within the hour, 7 days a week.
-            </p>
-          </Reveal>
-        )}
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
-    </section>
+
+      {supportHref && supportLabel && (
+        <Reveal delay={120}>
+          <p className="mt-10 text-center text-sm text-muted-foreground">
+            Still have questions?{" "}
+            <a
+              href={supportHref}
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              {supportLabel}
+            </a>{" "}
+            — we reply within the hour, 7 days a week.
+          </p>
+        </Reveal>
+      )}
+    </Section>
   );
 }

@@ -100,6 +100,14 @@
 - Page rhythm uses the existing `container-kore` and `section-y` utilities from `globals.css` — not hand-rolled `container mx-auto px-4 md:px-6` / `py-22`, which is how routes drifted apart visually.
 - Presentation components used by more than one feature live in `components/`; `components/ui/` stays primitives-only.
 
+## Page Bands
+
+- Every band renders inside `Section` (`components/ui/section.tsx`), which owns the content width and the vertical rhythm — blocks never restate `container mx-auto px-*` themselves.
+- Band chrome goes through `className`; band-level decorative layers (glows, background grids) go through `decoration`, which renders outside the width wrapper so `inset-0` measures against the band, not the content column.
+- A block that needs a narrower reading column caps its own child (e.g. `rich-text`'s prose column), never the section width.
+- Marquees are intentionally full-bleed and do not use `Section`.
+- `container-kore` and `section-y` are legacy: the homepage bands no longer use them; interior routes still do.
+
 ## Brand & Theming
 
 - Theming variables in `app/(app)/styles/base.css` support **both** next-themes and Payload theme selectors.
