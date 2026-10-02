@@ -40,7 +40,7 @@ export const TestimonialGrid: Block = {
       min: 1,
       admin: {
         description:
-          "Maximum number of testimonials to show (blank = default).",
+          "Maximum number of testimonials to show (blank = default 8).",
       },
     },
     {

@@ -24,7 +24,8 @@ export const ProgrammeGrid: Block = {
       type: "number",
       min: 1,
       admin: {
-        description: "Maximum number of programmes to show (blank = default).",
+        description:
+          "Maximum number of programmes to show (blank = default 8).",
       },
     },
   ],

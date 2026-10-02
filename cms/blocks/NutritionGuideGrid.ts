@@ -18,7 +18,7 @@ export const NutritionGuideGrid: Block = {
       min: 1,
       admin: {
         description:
-          "Maximum number of guides to show (blank = default 10). Enable featured-only to show pinned guides.",
+          "Maximum number of guides to show (blank = default 8). Enable featured-only to show pinned guides.",
       },
     },
     {

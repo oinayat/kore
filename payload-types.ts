@@ -780,7 +780,7 @@ export interface ProgrammeGridBlock {
    */
   accentWord?: string | null;
   /**
-   * Maximum number of programmes to show (blank = default).
+   * Maximum number of programmes to show (blank = default 8).
    */
   limit?: number | null;
   id?: string | null;
@@ -794,7 +794,7 @@ export interface ProgrammeGridBlock {
 export interface NutritionGuideGridBlock {
   heading?: string | null;
   /**
-   * Maximum number of guides to show (blank = default 10). Enable featured-only to show pinned guides.
+   * Maximum number of guides to show (blank = default 8). Enable featured-only to show pinned guides.
    */
   limit?: number | null;
   /**
@@ -937,7 +937,7 @@ export interface TestimonialGridBlock {
    */
   accentWord?: string | null;
   /**
-   * Maximum number of testimonials to show (blank = default).
+   * Maximum number of testimonials to show (blank = default 8).
    */
   limit?: number | null;
   /**
