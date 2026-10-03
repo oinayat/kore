@@ -1,13 +1,17 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { CheckCircleIcon } from "@phosphor-icons/react/ssr";
 import { useActionState } from "react";
 import { useForm } from "react-hook-form";
 
+import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Section } from "@/components/ui/section";
+import { Textarea } from "@/components/ui/textarea";
+import { SectionHeading } from "@/features/pages/components/section-heading";
 import {
   submitEnquiryAction,
   type EnquiryActionState,
@@ -46,88 +50,116 @@ export function ContactForm({ block }: ContactFormProps) {
   if (state.success) {
     return (
       <Section>
-        <div className="mx-auto max-w-xl rounded-lg border p-8 text-center">
-          <p className="text-lg font-medium">
-            {block.successMessage ?? "Thank you — we'll be in touch soon."}
-          </p>
-        </div>
+        <Reveal className="mx-auto max-w-2xl">
+          <div className="flex flex-col items-center rounded-3xl border border-border bg-surface px-8 py-14 text-center">
+            <span className="grid size-14 place-items-center rounded-full bg-primary">
+              <CheckCircleIcon
+                weight="fill"
+                className="size-7 text-primary-foreground"
+                aria-hidden="true"
+              />
+            </span>
+            <p className="mt-6 text-xl font-semibold text-foreground">
+              {block.successMessage ?? "Thank you — we'll be in touch soon."}
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              We reply to enquiries within 1-2 business days.
+            </p>
+          </div>
+        </Reveal>
       </Section>
     );
   }
 
   return (
     <Section>
-      <div className="mx-auto max-w-xl">
-        {block.heading && (
-          <h2 className="text-3xl font-bold tracking-tight">{block.heading}</h2>
-        )}
-        {block.subtext && (
-          <p className="mt-4 text-muted-foreground">{block.subtext}</p>
-        )}
-
-        <form
-          action={formAction}
-          className="mt-8 flex flex-col gap-5"
-          noValidate
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+        {/* Heading column — the same sticky-intro shape as `outcomes`. */}
+        <SectionHeading
+          heading={block.heading}
+          align="left"
+          className="lg:col-span-5"
         >
-          <Field>
-            <FieldLabel htmlFor="name">Name</FieldLabel>
-            <Input
-              id="name"
-              type="text"
-              autoComplete="name"
-              aria-invalid={!!errors.name}
-              {...register("name")}
-            />
-            <FieldError errors={[errors.name]} />
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              aria-invalid={!!errors.email}
-              {...register("email")}
-            />
-            <FieldError errors={[errors.email]} />
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="phone">Phone (optional)</FieldLabel>
-            <Input
-              id="phone"
-              type="tel"
-              autoComplete="tel"
-              aria-invalid={!!errors.phone}
-              {...register("phone")}
-            />
-            <FieldError errors={[errors.phone]} />
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="message">Message</FieldLabel>
-            <textarea
-              id="message"
-              rows={5}
-              aria-invalid={!!errors.message}
-              className="border-input placeholder:text-muted-foreground focus-visible:ring-ring/50 flex w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50"
-              {...register("message")}
-            />
-            <FieldError errors={[errors.message]} />
-          </Field>
-
-          {state.message && !pending && (
-            <p role="alert" className="text-xs text-destructive">
-              {state.message}
+          {block.subtext && (
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
+              {block.subtext}
             </p>
           )}
+        </SectionHeading>
 
-          <Button type="submit" disabled={pending} size="lg" className="w-full">
-            {pending ? "Sending…" : (block.submitLabel ?? "Send message")}
-          </Button>
-        </form>
+        {/* Form card */}
+        <Reveal delay={90} className="lg:col-span-7">
+          <form
+            action={formAction}
+            className="flex flex-col gap-5 rounded-3xl border border-border/70 bg-card p-7 md:p-9"
+            noValidate
+          >
+            <Field>
+              <FieldLabel htmlFor="name">Name</FieldLabel>
+              <Input
+                id="name"
+                type="text"
+                autoComplete="name"
+                aria-invalid={!!errors.name}
+                {...register("name")}
+              />
+              <FieldError errors={[errors.name]} />
+            </Field>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <Input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  aria-invalid={!!errors.email}
+                  {...register("email")}
+                />
+                <FieldError errors={[errors.email]} />
+              </Field>
+
+              <Field>
+                <FieldLabel htmlFor="phone">Phone (optional)</FieldLabel>
+                <Input
+                  id="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  aria-invalid={!!errors.phone}
+                  {...register("phone")}
+                />
+                <FieldError errors={[errors.phone]} />
+              </Field>
+            </div>
+
+            <Field>
+              <FieldLabel htmlFor="message">Message</FieldLabel>
+              <Textarea
+                id="message"
+                rows={5}
+                placeholder="Tell us about your goals…"
+                aria-invalid={!!errors.message}
+                {...register("message")}
+              />
+              <FieldError errors={[errors.message]} />
+            </Field>
+
+            {state.message && !pending && (
+              <p role="alert" className="text-xs text-destructive">
+                {state.message}
+              </p>
+            )}
+
+            <Button
+              type="submit"
+              disabled={pending}
+              size="lg"
+              className="w-full"
+            >
+              {pending ? "Sending…" : (block.submitLabel ?? "Send message")}
+            </Button>
+          </form>
+        </Reveal>
       </div>
     </Section>
   );
