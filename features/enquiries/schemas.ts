@@ -23,6 +23,12 @@ export const enquirySchema = z.object({
     .string({ error: "Message is required." })
     .trim()
     .min(1, { error: "Message is required." }),
+  /**
+   * Programme id from the optional interest dropdown, submitted as a string by
+   * the native `<select>`. `coerce` converts it to a number; the value is absent
+   * when the dropdown is hidden or left on "Not sure yet".
+   */
+  interestedIn: z.coerce.number().int().positive().optional(),
 });
 
 export type EnquiryValues = z.input<typeof enquirySchema>;

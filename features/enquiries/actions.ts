@@ -26,6 +26,9 @@ export async function submitEnquiryAction(
     email: formData.get("email"),
     phone: formData.get("phone") || undefined,
     message: formData.get("message"),
+    // The dropdown submits "" when hidden or left on "Not sure yet"; only a
+    // present value is forwarded, so `coerce` never sees an empty string.
+    interestedIn: formData.get("interestedIn") || undefined,
   });
 
   if (!parsed.success) {
@@ -48,6 +51,10 @@ export async function submitEnquiryAction(
         email: parsed.data.email,
         phone: parsed.data.phone,
         message: parsed.data.message,
+        // Optional — only set when the interest dropdown was shown and used.
+        ...(parsed.data.interestedIn
+          ? { interestedIn: parsed.data.interestedIn }
+          : {}),
         status: "new",
       },
     });
