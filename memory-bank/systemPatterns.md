@@ -96,8 +96,12 @@
 
 ## Interior Page Headers
 
-- One intro treatment, shared by CMS pages and code-driven routes: `components/page-intro.tsx` (breadcrumb → eyebrow → display heading → lead), with `components/ui/breadcrumb.tsx` (presentation-only trail) and `components/page-atmosphere.tsx` (top-band brand glow).
+- One intro treatment, shared by CMS pages and code-driven routes: `components/page-intro.tsx` (breadcrumb → label → display heading → lead), `components/ui/breadcrumb.tsx` (presentation-only trail), `components/page-atmosphere.tsx` (top-band brand glow).
+- Page intros are left-aligned in the landing `Hero`'s display language and are never centered. Alignment is the component's default, not a per-call-site override.
+- `size="compact"` is the one step down, for an intro that shares its row with other content (the programme sales page).
+- Intro labels use the Hero's pill (`Eyebrow variant="pill"`), not the leading-rule `eyebrow` utility reserved for section headings.
 - Page rhythm uses the existing `container-kore` and `section-y` utilities from `globals.css` — not hand-rolled `container mx-auto px-4 md:px-6` / `py-22`, which is how routes drifted apart visually.
+- Loading skeletons mirror their page's intro scale and alignment, so navigation does not shift layout.
 - Presentation components used by more than one feature live in `components/`; `components/ui/` stays primitives-only.
 
 ## Page Bands

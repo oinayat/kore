@@ -13,11 +13,12 @@ type PageHeaderProps = {
 /**
  * Interior page header — the non-home counterpart to the landing `Hero`.
  *
- * Shares the `PageIntro` treatment with the code-driven detail routes
- * (`/nutrition/[slug]`), so CMS pages and hand-built pages read identically.
- * Content stays admin-driven; the breadcrumb is derived from the page heading
- * rather than stored, and an unresolvable CTA is dropped rather than rendered
- * as a dead anchor.
+ * Renders `PageIntro`'s left-aligned display language (breadcrumb, pill label,
+ * display heading, lead, optional CTA) and shares it with the code-driven
+ * detail routes (`/nutrition/[slug]`), so CMS pages and hand-built pages read
+ * identically. Content stays admin-driven; the breadcrumb is derived from the
+ * page heading rather than stored, and an unresolvable CTA is dropped rather
+ * than rendered as a dead anchor.
  */
 export default async function PageHeader({ block }: PageHeaderProps) {
   const href = await resolveHref(block.link);

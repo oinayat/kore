@@ -76,7 +76,7 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
             {/* Sales copy */}
             <div className="lg:col-span-7">
               <PageIntro
-                className="lg:mx-0"
+                size="compact"
                 breadcrumb={[
                   { label: "Home", href: "/" },
                   { label: "Programmes", href: "/programmes" },

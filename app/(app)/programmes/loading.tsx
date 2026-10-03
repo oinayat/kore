@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 /**
  * Loading UI for `/programmes`. Mirrors the published programmes page layout
- * (shared `PageIntro` header — breadcrumb, eyebrow, heading, lead — then the
+ * (shared `PageIntro` header — breadcrumb, pill label, heading, lead — then the
  * card grid) so the transition doesn't shift the layout or flash a blank screen.
  */
 export default function Loading() {
@@ -10,13 +10,14 @@ export default function Loading() {
     <div className="relative">
       <section className="relative">
         <div className="container-kore relative section-y">
-          <div className="mx-auto max-w-3xl">
+          {/* Mirrors PageIntro's left-aligned, display-scale header. */}
+          <div className="max-w-4xl">
             <Skeleton className="h-4 w-40" />
-            <Skeleton className="mt-7 h-4 w-32" />
-            <Skeleton className="mt-5 h-12 w-full" />
-            <Skeleton className="mt-2 h-12 w-2/3" />
-            <Skeleton className="mt-6 h-5 w-full" />
-            <Skeleton className="mt-3 h-5 w-4/5" />
+            <Skeleton className="mt-7 h-9 w-44 rounded-full" />
+            <Skeleton className="mt-7 h-16 w-full" />
+            <Skeleton className="mt-2 h-16 w-2/3" />
+            <Skeleton className="mt-7 h-5 w-full max-w-xl" />
+            <Skeleton className="mt-3 h-5 w-4/5 max-w-xl" />
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 /**
  * Loading UI for `/programmes/[slug]`. Mirrors the sales-page layout
- * (breadcrumb, eyebrow, title, spec row, purchase card, description/phases)
+ * (breadcrumb, pill label, title, spec row, purchase card, description/phases)
  * so navigation doesn't shift the layout or flash a blank screen.
  */
 export default function Loading() {
@@ -13,8 +13,8 @@ export default function Loading() {
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
               <Skeleton className="h-4 w-40" />
-              <Skeleton className="mt-7 h-5 w-28" />
-              <Skeleton className="mt-5 h-14 w-full max-w-xl" />
+              <Skeleton className="mt-7 h-9 w-28 rounded-full" />
+              <Skeleton className="mt-6 h-14 w-full" />
               <Skeleton className="mt-3 h-14 w-3/4" />
               <Skeleton className="mt-6 h-5 w-full max-w-2xl" />
               <Skeleton className="mt-9 h-16 w-full max-w-xl" />
