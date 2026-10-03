@@ -672,6 +672,10 @@ export interface Page {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
+  /**
+   * Small pill label above the heading, e.g. "Built for better results".
+   */
+  eyebrow?: string | null;
   heading: string;
   /**
    * Optional word to highlight in the heading.
@@ -1526,6 +1530,7 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "HeroBlock_select".
  */
 export interface HeroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   accentWord?: T;
   subtitle?: T;

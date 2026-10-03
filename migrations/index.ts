@@ -11,6 +11,7 @@ import * as migration_20260918_015044 from "./20260918_015044";
 import * as migration_20260921_081236_youtube from "./20260921_081236_youtube";
 import * as migration_20260921_091519_youtube from "./20260921_091519_youtube";
 import * as migration_20261002_195737 from "./20261002_195737";
+import * as migration_20261003_233904_hero_eyebrow from "./20261003_233904_hero_eyebrow";
 
 export const migrations = [
   {
@@ -77,5 +78,10 @@ export const migrations = [
     up: migration_20261002_195737.up,
     down: migration_20261002_195737.down,
     name: "20261002_195737",
+  },
+  {
+    up: migration_20261003_233904_hero_eyebrow.up,
+    down: migration_20261003_233904_hero_eyebrow.down,
+    name: "20261003_233904_hero_eyebrow",
   },
 ];

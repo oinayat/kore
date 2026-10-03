@@ -56,7 +56,9 @@ export default async function Hero({ block }: HeroProps) {
         {/* Copy */}
         <div className={cn("lg:col-span-6", media?.url && "lg:text-left")}>
           <Reveal>
-            <Eyebrow variant="pill">Built for better results</Eyebrow>
+            <Eyebrow variant="pill">
+              {block.eyebrow ?? "Built for better results"}
+            </Eyebrow>
           </Reveal>
 
           <Reveal delay={90}>
