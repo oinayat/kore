@@ -6,7 +6,9 @@ import { notFound } from "next/navigation";
 import { PageAtmosphere } from "@/components/page-atmosphere";
 import { PageIntro } from "@/components/page-intro";
 import { Reveal } from "@/components/reveal";
+import { Section } from "@/components/ui/section";
 import { getPublishedNutritionGuideBySlug } from "@/features/pages/lib/pages";
+import { cn } from "@/lib/utils";
 
 // Nutrition guides are CMS-managed; always render the latest published content.
 export const dynamic = "force-dynamic";
@@ -50,73 +52,62 @@ export default async function NutritionGuidePage({ params }: PageProps) {
   const cover = typeof guide.coverImage === "object" ? guide.coverImage : null;
 
   return (
-    <div className="relative">
-      <PageAtmosphere />
+    <>
+      {/* Header — breadcrumb, pill label, title, summary */}
+      <Section decoration={<PageAtmosphere />}>
+        <PageIntro
+          breadcrumb={[
+            { label: "Home", href: "/" },
+            { label: "Nutrition", href: "/nutrition" },
+            { label: guide.title },
+          ]}
+          eyebrow="Nutrition guide"
+          heading={guide.title}
+          lead={guide.summary}
+        />
+      </Section>
 
-      {/* Header — breadcrumb, eyebrow, title, summary */}
-      <section className="relative section-y">
-        <div className="container-kore relative">
-          <PageIntro
-            breadcrumb={[
-              { label: "Home", href: "/" },
-              { label: "Nutrition", href: "/nutrition" },
-              { label: guide.title },
-            ]}
-            eyebrow="Nutrition guide"
-            heading={guide.title}
-            lead={guide.summary}
-          />
-        </div>
-      </section>
+      {/* Cover image + guide body */}
+      <Section>
+        {cover?.url && (
+          <Reveal delay={120}>
+            <div className="mx-auto max-w-4xl overflow-hidden rounded-4xl border border-border/70">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={cover.url}
+                alt={cover.alt}
+                className="aspect-video w-full object-cover"
+              />
+            </div>
+          </Reveal>
+        )}
 
-      {/* Cover image */}
-      {cover?.url && (
-        <section className="relative pb-4">
-          <div className="container-kore">
-            <Reveal delay={120}>
-              <div className="mx-auto max-w-4xl overflow-hidden rounded-4xl border border-border/70">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={cover.url}
-                  alt={cover.alt}
-                  className="aspect-video w-full object-cover"
-                />
+        <div className={cn("mx-auto max-w-3xl", cover?.url && "mt-14")}>
+          {guide.content ? (
+            <Reveal delay={90}>
+              <div className="prose prose-muted">
+                <RichText data={guide.content} />
               </div>
             </Reveal>
-          </div>
-        </section>
-      )}
+          ) : (
+            // Empty state: a published guide with no body copy yet.
+            <p className="text-muted-foreground">
+              This guide is being written — check back soon.
+            </p>
+          )}
 
-      {/* Guide body */}
-      <section className="relative pb-24 md:pb-32">
-        <div className="container-kore">
-          <div className="mx-auto max-w-3xl">
-            {guide.content ? (
-              <Reveal delay={90}>
-                <div className="prose prose-muted">
-                  <RichText data={guide.content} />
-                </div>
-              </Reveal>
-            ) : (
-              // Empty state: a published guide with no body copy yet.
-              <p className="text-muted-foreground">
-                This guide is being written — check back soon.
-              </p>
-            )}
-
-            <Reveal delay={150}>
-              <div className="mt-14 border-t border-border pt-8">
-                <Link
-                  href="/nutrition"
-                  className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  ← Back to all guides
-                </Link>
-              </div>
-            </Reveal>
-          </div>
+          <Reveal delay={150}>
+            <div className="mt-14 border-t border-border pt-8">
+              <Link
+                href="/nutrition"
+                className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+              >
+                ← Back to all guides
+              </Link>
+            </div>
+          </Reveal>
         </div>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }

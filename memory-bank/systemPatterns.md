@@ -100,7 +100,7 @@
 - Page intros are left-aligned in the landing `Hero`'s display language and are never centered. Alignment is the component's default, not a per-call-site override.
 - `size="compact"` is the one step down, for an intro that shares its row with other content (the programme sales page).
 - Intro labels use the Hero's pill (`Eyebrow variant="pill"`), not the leading-rule `eyebrow` utility reserved for section headings.
-- Page rhythm uses the existing `container-kore` and `section-y` utilities from `globals.css` — not hand-rolled `container mx-auto px-4 md:px-6` / `py-22`, which is how routes drifted apart visually.
+- Interior routes and the `pageHeader` block render their bands through the same `Section` primitive as CMS pages — width and rhythm are owned there, never restated per route.
 - Loading skeletons mirror their page's intro scale and alignment, so navigation does not shift layout.
 - Presentation components used by more than one feature live in `components/`; `components/ui/` stays primitives-only.
 
@@ -110,7 +110,6 @@
 - Band chrome goes through `className`; band-level decorative layers (glows, background grids) go through `decoration`, which renders outside the width wrapper so `inset-0` measures against the band, not the content column.
 - A block that needs a narrower reading column caps its own child (e.g. `rich-text`'s prose column), never the section width.
 - Marquees are intentionally full-bleed and do not use `Section`.
-- `container-kore` and `section-y` are legacy: the homepage bands no longer use them; interior routes still do.
 
 ## Brand & Theming
 

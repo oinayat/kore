@@ -2,6 +2,7 @@ import { PageAtmosphere } from "@/components/page-atmosphere";
 import { PageIntro } from "@/components/page-intro";
 import { Reveal } from "@/components/reveal";
 import { ArrowButtonLink } from "@/components/ui/arrow-button-link";
+import { Section } from "@/components/ui/section";
 import type { PageHeaderBlock } from "@/payload-types";
 
 import { resolveHref } from "../../lib/pages";
@@ -29,28 +30,24 @@ export default async function PageHeader({ block }: PageHeaderProps) {
       : [{ label: "Home", href: "/" }, { label: block.heading }];
 
   return (
-    <section className="relative">
-      <PageAtmosphere />
-
-      <div className="container-kore relative section-y">
-        <PageIntro
-          breadcrumb={breadcrumb}
-          eyebrow={block.eyebrow}
-          heading={block.heading}
-          accent={block.accentWord}
-          lead={block.lead}
-        >
-          {href && block.link?.label && (
-            <Reveal delay={210}>
-              <div className="mt-9 flex justify-start">
-                <ArrowButtonLink href={href} className="p-6 pr-6!">
-                  {block.link.label}
-                </ArrowButtonLink>
-              </div>
-            </Reveal>
-          )}
-        </PageIntro>
-      </div>
-    </section>
+    <Section decoration={<PageAtmosphere />}>
+      <PageIntro
+        breadcrumb={breadcrumb}
+        eyebrow={block.eyebrow}
+        heading={block.heading}
+        accent={block.accentWord}
+        lead={block.lead}
+      >
+        {href && block.link?.label && (
+          <Reveal delay={210}>
+            <div className="mt-9 flex justify-start">
+              <ArrowButtonLink href={href} className="p-6 pr-6!">
+                {block.link.label}
+              </ArrowButtonLink>
+            </div>
+          </Reveal>
+        )}
+      </PageIntro>
+    </Section>
   );
 }

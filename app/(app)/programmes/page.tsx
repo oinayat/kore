@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageAtmosphere } from "@/components/page-atmosphere";
 import { PageIntro } from "@/components/page-intro";
+import { Section } from "@/components/ui/section";
 import { ProgrammeGridClient } from "@/features/programmes/components/programme-grid-client";
 import { toProgrammeCardData } from "@/features/programmes/lib/programme-presentation";
 import { getPublishedProgrammes } from "@/features/programmes/queries";
@@ -28,26 +29,20 @@ export default async function ProgrammesPage() {
   const programmeCards = programmes.map(toProgrammeCardData);
 
   return (
-    <div className="relative">
-      <PageAtmosphere />
+    <>
+      <Section decoration={<PageAtmosphere />}>
+        <PageIntro
+          breadcrumb={[{ label: "Home", href: "/" }, { label: "Programmes" }]}
+          eyebrow="The full catalogue"
+          heading="Find your programme"
+          accent="programme"
+          lead="Every programme is written by a certified coach, structured for real progress, and delivered with video guidance, nutrition targets and weekly check-ins."
+        />
+      </Section>
 
-      <section className="relative">
-        <div className="container-kore relative section-y">
-          <PageIntro
-            breadcrumb={[{ label: "Home", href: "/" }, { label: "Programmes" }]}
-            eyebrow="The full catalogue"
-            heading="Find your programme"
-            accent="programme"
-            lead="Every programme is written by a certified coach, structured for real progress, and delivered with video guidance, nutrition targets and weekly check-ins."
-          />
-        </div>
-      </section>
-
-      <section className="relative pb-24 md:pb-32">
-        <div className="container-kore">
-          <ProgrammeGridClient programmes={programmeCards} />
-        </div>
-      </section>
-    </div>
+      <Section>
+        <ProgrammeGridClient programmes={programmeCards} />
+      </Section>
+    </>
   );
 }

@@ -98,14 +98,6 @@
   }
 }
 
-@utility section-y {
-  @apply py-16 md:py-24 lg:py-32;
-}
-
-@utility container-kore {
-  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
-}
-
 @utility bg-grain {
   position: relative;
 

@@ -2,7 +2,7 @@
 
 ## Current Focus
 
-Migrating the interior routes (`/programmes`, `/programmes/[slug]`, `/nutrition/[slug]`) and the `pageHeader` block onto the shared `Section` primitive, then deleting the `container-kore`/`section-y` utilities.
+Phase 4B polish — site-wide page bands now share one `Section` primitive (homepage, interior routes and the `pageHeader` block); remaining work is the open decisions below and a manual admin walkthrough.
 
 ## Next
 
