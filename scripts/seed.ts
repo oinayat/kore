@@ -41,7 +41,13 @@ import { SEED_PASSWORD, usersData } from "./seed/data/users";
 import { youtubeVideosData } from "./seed/data/youtube-videos";
 import { ensureSeedMedia } from "./seed/lib/media";
 import { ensureSeedVideos } from "./seed/lib/mux-video";
-import { richText } from "./seed/lib/rich-text";
+import {
+  bulletList,
+  heading,
+  paragraph,
+  richText,
+  richTextDoc,
+} from "./seed/lib/rich-text";
 
 if (process.env.NODE_ENV === "production") {
   throw new Error(
@@ -513,9 +519,83 @@ async function seed() {
         },
         {
           blockType: "richText",
-          content: richText([
-            "This is placeholder terms of service content for demo purposes.",
-            "Replace with actual terms covering programme purchases, refund policy, and platform usage before going live.",
+          content: richTextDoc([
+            paragraph(
+              "These terms govern your use of the Kore website and the training programmes and services offered through it. By creating an account, buying a programme or otherwise using the service, you agree to these terms. If you do not agree with them, please do not use the service.",
+            ),
+            heading("Who we are"),
+            paragraph(
+              "References to Kore, we, us and our mean the coaching business operating this site. References to you mean the person using the service.",
+            ),
+            heading("Using the service"),
+            bulletList([
+              "You must be at least 18 years old, or have the consent of a parent or guardian, to buy a programme.",
+              "You agree to give accurate information when you create an account or make a purchase.",
+              "You are responsible for keeping your account details and password secure.",
+            ]),
+            heading("Your account"),
+            paragraph(
+              "You are responsible for all activity that happens under your account. Tell us straight away if you believe someone else has access to it. We may suspend or close an account that breaches these terms.",
+            ),
+            heading("Programmes and pricing"),
+            paragraph(
+              "Programme descriptions, prices and inclusions are shown on each programme page and may change over time. Prices are displayed in US dollars and charged in the same currency. We try to keep everything accurate, but if a mistake in pricing or content is obvious we may correct it and, where necessary, cancel and refund an affected order.",
+            ),
+            heading("Payments"),
+            paragraph(
+              "Payments are processed securely by Stripe. We do not store your full card details. By buying a programme you confirm you are authorised to use the payment method you provide. Your purchase is complete once payment has been confirmed and access to the programme has been granted.",
+            ),
+            heading("Refunds"),
+            paragraph(
+              "Because programmes grant immediate access to digital content and coaching material, purchases are generally non-refundable once access has been provided. If you believe you have been charged in error, or a programme is materially different from its description, contact us within 14 days of purchase and we will review your case. Nothing here affects any statutory rights you may have.",
+            ),
+            heading("Health, safety and medical disclaimer"),
+            paragraph(
+              "Kore provides general fitness and nutrition information for healthy adults. It is not medical advice and is not a substitute for advice from a qualified healthcare professional.",
+            ),
+            bulletList([
+              "Consult a doctor before starting any programme, especially if you are pregnant, recovering from injury or surgery, or managing a medical condition.",
+              "Stop immediately if you feel pain, dizziness or shortness of breath, and seek medical help if needed.",
+              "You train at your own risk and are responsible for using appropriate equipment and technique.",
+            ]),
+            heading("Access to your programme"),
+            paragraph(
+              "Buying a programme grants you a personal, non-transferable licence to access its content through your account, for as long as the service operates. You may not share your login, resell access, or redistribute programme content.",
+            ),
+            heading("Intellectual property"),
+            paragraph(
+              "All programme content, video, text, images and branding on this site belong to Kore or its licensors and are protected by copyright. You may use the material for your own training only. Any other use, including copying, republishing or reselling, is not permitted without our written permission.",
+            ),
+            heading("Acceptable use"),
+            bulletList([
+              "Do not use the service for anything unlawful, or in a way that harms other users.",
+              "Do not attempt to copy, scrape, reverse-engineer or disrupt the service.",
+              "Do not misrepresent your identity or impersonate anyone else.",
+            ]),
+            heading("Availability"),
+            paragraph(
+              "We work to keep the service available, but we cannot guarantee uninterrupted access. The site may be unavailable for maintenance or because of issues outside our control. We may add, change or remove features at any time.",
+            ),
+            heading("Limitation of liability"),
+            paragraph(
+              "To the extent permitted by law, Kore is not liable for indirect or consequential losses, or for any loss arising from your use of, or inability to use, the service. Nothing in these terms limits liability that cannot be limited by law, including for death or personal injury caused by negligence.",
+            ),
+            heading("Suspension and termination"),
+            paragraph(
+              "We may suspend or end your access if you breach these terms. You may stop using the service at any time. Where your access is ended for a breach, you are not entitled to a refund.",
+            ),
+            heading("Governing law"),
+            paragraph(
+              "These terms are governed by the laws of the jurisdiction in which Kore operates, and any dispute will be handled by the courts of that jurisdiction.",
+            ),
+            heading("Changes to these terms"),
+            paragraph(
+              "We may update these terms from time to time. When we do, we will change the date at the top of this page. Continuing to use the service after a change means you accept the updated terms.",
+            ),
+            heading("Contact us"),
+            paragraph(
+              "If you have any questions about these terms, or about a purchase, get in touch through the contact page and we will respond as soon as we can.",
+            ),
           ]),
         },
       ],
