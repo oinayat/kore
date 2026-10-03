@@ -23,6 +23,7 @@
 - Nav links: header and footer resolve through one shared `resolveNavLinks` helper (systemPatterns).
 - Interior page headers: shared `pageHeader` block + `PageIntro`/`PageAtmosphere`/`Breadcrumb` across CMS pages, `/nutrition/[slug]` and both `/programmes` routes — left-aligned, Hero display language (systemPatterns).
 - Marketing copy is single-coach throughout, seeded for about/terms/privacy; legal content is ordinary admin-editable `richText`, not code (systemPatterns).
+- Enquiries: the admin's `showProgrammeField` toggle now drives a real dropdown of published programmes, persisted to `Enquiries.interestedIn`.
 
 ## Future
 

@@ -27,7 +27,7 @@
 - Header and Footer nav links resolve through one shared `resolveNavLinks` helper; unresolvable targets are dropped, never rendered as `#`.
 - Nav globals read at `depth: 1`, so their page relationships arrive expanded; the bare-id branch covers pages with no published row.
 - Avoid creating separate collections when content belongs naturally inside its parent document.
-- Block configs and the `RenderBlocks` switch stay in lockstep: the switch default is `never`-typed and `render-blocks.test.ts` enforces the same parity in CI.
+- Block configs and the `RenderBlocks` switch stay in lockstep: the switch default is `never`-typed and `render-blocks.test.ts` enforces the same parity in CI. The dispatcher itself maps `blockType` to a renderer and never queries Payload; a block needing CMS data inside a client component splits into a server renderer plus a client half.
 - Marketing and legal copy (about, terms, privacy) is ordinary block content — `richText`/`pageHeader` — not code. Seed it via `scripts/seed/lib/rich-text.ts`, whose `heading()`/`bulletList()`/`richTextDoc()` build the Lexical node shapes long-form pages need; keep the voice single-coach.
 
 ## Live Preview
@@ -101,7 +101,6 @@
 - Page intros are left-aligned in the landing `Hero`'s display language and are never centered. Alignment is the component's default, not a per-call-site override.
 - `size="compact"` is the one step down, for an intro that shares its row with other content (the programme sales page).
 - Intro labels use the Hero's pill (`Eyebrow variant="pill"`), not the leading-rule `eyebrow` utility reserved for section headings.
-- Interior routes and the `pageHeader` block render their bands through the same `Section` primitive as CMS pages — width and rhythm are owned there, never restated per route.
 - Loading skeletons mirror their page's intro scale and alignment, so navigation does not shift layout.
 - Presentation components used by more than one feature live in `components/`; `components/ui/` stays primitives-only.
 
@@ -109,8 +108,10 @@
 
 - Every band renders inside `Section` (`components/ui/section.tsx`), which owns the content width and the vertical rhythm — blocks never restate `container mx-auto px-*` themselves.
 - Band chrome goes through `className`; band-level decorative layers (glows, background grids) go through `decoration`, which renders outside the width wrapper so `inset-0` measures against the band, not the content column.
-- A block that needs a narrower reading column caps its own child (e.g. `rich-text`'s prose column), never the section width.
+- A block that needs a narrower reading column caps its own child, never the section width.
 - Marquees are intentionally full-bleed and do not use `Section`.
+- Long-form CMS copy is styled by `components/prose.tsx` using Tailwind child variants; never by a `@utility prose` block in `globals.css`. Theming is token-only.
+- Marketing bands are built from the shared primitives (`Section`, `SectionHeading`, `Reveal`, `Field`/`Input`/`Textarea`); hand-rolled headings or copied input class strings are drift.
 
 ## Brand & Theming
 
@@ -121,6 +122,7 @@
 ## Forms & Validation
 
 - Login/signup forms run Zod validation **client-side** (React Hook Form submit handler) before invoking the Server Action; server-side validation and form-level errors remain intact.
+- Optional form fields stay optional end-to-end: a hidden or unselected control reaches the schema as `undefined`, never `""`.
 
 ## Demo Mode
 
