@@ -28,6 +28,7 @@
 - Nav globals read at `depth: 1`, so their page relationships arrive expanded; the bare-id branch covers pages with no published row.
 - Avoid creating separate collections when content belongs naturally inside its parent document.
 - Block configs and the `RenderBlocks` switch stay in lockstep: the switch default is `never`-typed and `render-blocks.test.ts` enforces the same parity in CI.
+- Marketing and legal copy (about, terms, privacy) is ordinary block content — `richText`/`pageHeader` — not code. Seed it via `scripts/seed/lib/rich-text.ts`, whose `heading()`/`bulletList()`/`richTextDoc()` build the Lexical node shapes long-form pages need; keep the voice single-coach.
 
 ## Live Preview
 
