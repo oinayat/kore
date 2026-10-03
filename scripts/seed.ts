@@ -495,9 +495,103 @@ async function seed() {
         },
         {
           blockType: "richText",
-          content: richText([
-            "This is placeholder privacy policy content for demo purposes.",
-            "Replace with your actual privacy policy before going live — covering what data is collected, how it's used, and user rights under applicable law (e.g. GDPR).",
+          content: richTextDoc([
+            paragraph(
+              "This policy explains what information Kore collects when you use this website, why we collect it, and what choices you have. It covers browsing the site, creating an account, buying a programme and contacting us.",
+            ),
+            heading("Who we are"),
+            paragraph(
+              "Kore is the coaching business operating this site and is the data controller for the personal information described here. If you have any question about your data, or want to exercise a right under this policy, use the contact page and we will respond.",
+            ),
+            heading("Information we collect"),
+            paragraph("We only collect what the service actually needs:"),
+            bulletList([
+              "Account information — your name, email address and hashed password, so we can create and secure your login.",
+              "Enquiry details — if you send us a message through the contact form, the name, email address, chosen programme and message you submit.",
+              "Purchase records — which programmes you have bought, the amount, and the date of each transaction.",
+              "Training progress — the sessions you have completed and any notes recorded against a programme, so your history follows you between devices.",
+              "Technical data — IP address, browser type and pages visited, collected through server logs and analytics to keep the site secure and understand which content is useful.",
+            ]),
+            heading("Payments"),
+            paragraph(
+              "Card details are entered directly with Stripe on Stripe's own secure payment pages. Kore never receives or stores your full card number. We keep only a reference to the transaction and the last four digits so we can support you if there is a billing issue.",
+            ),
+            heading("Programme videos"),
+            paragraph(
+              "Training videos are hosted and streamed by Mux. When you play a video, Mux may set cookies or process technical data such as your IP address to deliver the stream and prevent abuse. Their processing is governed by their own privacy policy.",
+            ),
+            heading("How we use your information"),
+            bulletList([
+              "To provide the service — log you in, deliver the programmes you bought, and track your progress.",
+              "To take payment and manage your purchases, including refunds and billing queries.",
+              "To respond to enquiries and provide support.",
+              "To send you essential service emails, such as your receipt or a notice about changes to your programme.",
+              "To keep the site secure, prevent fraud and abuse, and fix errors.",
+            ]),
+            paragraph(
+              "We do not sell your personal information, and we do not share it with advertisers for their own purposes.",
+            ),
+            heading("Legal bases for processing"),
+            paragraph(
+              "Where the GDPR or an equivalent law applies, we rely on the following bases: performing our contract with you (running your account and programmes), our legitimate interests in operating and securing the service, your consent where we ask for it (such as marketing email), and our legal obligation to keep transaction records.",
+            ),
+            heading("Who we share it with"),
+            paragraph(
+              "We share only the minimum needed to run the service, with the following providers:",
+            ),
+            bulletList([
+              "Stripe — to process payments.",
+              "Mux — to host and stream programme videos.",
+              "Resend — to deliver transactional emails such as your purchase receipt.",
+              "Our hosting and storage providers — to run the site and store uploaded media.",
+            ]),
+            paragraph(
+              "These providers act on our instructions and are not allowed to use your information for their own purposes. We may also disclose information where required by law, or to protect our rights and the safety of others.",
+            ),
+            heading("Cookies"),
+            paragraph(
+              "We use a small number of cookies and similar technologies. Strictly necessary ones keep you logged in and remember choices such as your theme. Analytics cookies help us understand which pages are useful; where these are used, they are set only with your consent, which you can withdraw at any time. You can also block or delete cookies in your browser settings, though some features may then not work.",
+            ),
+            heading("How long we keep it"),
+            paragraph(
+              "We keep your account and training data while your account is active. Purchase records are kept for as long as required for accounting and tax purposes. If you delete your account, we remove or anonymise your personal data, except records we must retain by law. Enquiries are kept only as long as needed to deal with them.",
+            ),
+            heading("Your rights"),
+            paragraph(
+              "Depending on where you live, you may have the right to:",
+            ),
+            bulletList([
+              "Ask for a copy of the personal data we hold about you.",
+              "Ask us to correct data that is inaccurate or incomplete.",
+              "Ask us to delete your data where we have no overriding reason to keep it.",
+              "Restrict or object to certain uses of your data, including marketing.",
+              "Withdraw consent where processing relies on it.",
+              "Receive your data in a portable, machine-readable format.",
+              "Complain to your local data protection regulator.",
+            ]),
+            paragraph(
+              "To exercise any of these rights, contact us and we will respond within a reasonable time. We may need to verify your identity before we can act on a request.",
+            ),
+            heading("Children"),
+            paragraph(
+              "The service is intended for adults. We do not knowingly collect personal information from children under 13 (or the equivalent minimum age in your country). If you believe a child has provided us with personal information, contact us and we will delete it.",
+            ),
+            heading("Security"),
+            paragraph(
+              "We protect your data with encryption in transit, access controls on our systems, and secure payment handling through Stripe. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.",
+            ),
+            heading("International transfers"),
+            paragraph(
+              "Our providers may process data in countries other than your own. Where data is transferred outside the UK or EEA, we rely on appropriate safeguards such as standard contractual clauses.",
+            ),
+            heading("Changes to this policy"),
+            paragraph(
+              "We may update this policy from time to time. When we do, we will change the date at the top of this page. If a change is significant, we will tell you by email or a notice on the site before it takes effect.",
+            ),
+            heading("Contact us"),
+            paragraph(
+              "For any privacy question, or to request access to or deletion of your data, get in touch through the contact page and we will respond as soon as we can.",
+            ),
           ]),
         },
       ],
