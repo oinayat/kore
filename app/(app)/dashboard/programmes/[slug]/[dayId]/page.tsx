@@ -5,6 +5,7 @@ import { getPayload } from "payload";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 
 import config from "@payload-config";
+import { Prose } from "@/components/prose";
 import { hasProgrammeEntitlement } from "@/features/billing/access";
 import { CurriculumDrawer } from "@/features/programmes/components/curriculum-drawer";
 import { CurriculumSidebar } from "@/features/programmes/components/curriculum-sidebar";
@@ -170,9 +171,9 @@ export default async function DashboardProgrammeDayPage({ params }: PageProps) {
             />
           </div>
           {workout.description && (
-            <div className="prose prose-muted mt-6">
+            <Prose className="mt-6">
               <RichText data={workout.description} />
-            </div>
+            </Prose>
           )}
 
           <section className="mt-8">
@@ -218,9 +219,9 @@ export default async function DashboardProgrammeDayPage({ params }: PageProps) {
                       )}
                     </div>
                     {exercise?.description && (
-                      <div className="prose prose-muted mt-3 text-sm">
+                      <Prose size="sm" className="mt-3">
                         <RichText data={exercise.description} />
-                      </div>
+                      </Prose>
                     )}
                   </div>
                 );

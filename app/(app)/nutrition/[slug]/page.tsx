@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { PageAtmosphere } from "@/components/page-atmosphere";
 import { PageIntro } from "@/components/page-intro";
+import { Prose } from "@/components/prose";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/ui/section";
 import { getPublishedNutritionGuideBySlug } from "@/features/pages/lib/pages";
@@ -85,9 +86,9 @@ export default async function NutritionGuidePage({ params }: PageProps) {
         <div className={cn("mx-auto max-w-3xl", cover?.url && "mt-14")}>
           {guide.content ? (
             <Reveal delay={90}>
-              <div className="prose prose-muted">
+              <Prose>
                 <RichText data={guide.content} />
-              </div>
+              </Prose>
             </Reveal>
           ) : (
             // Empty state: a published guide with no body copy yet.

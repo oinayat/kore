@@ -1,5 +1,6 @@
 import { RichText } from "@payloadcms/richtext-lexical/react";
 
+import { Prose } from "@/components/prose";
 import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 import type { ImageWithTextBlock } from "@/payload-types";
@@ -26,9 +27,9 @@ export default function ImageWithText({ block }: ImageWithTextProps) {
             </h2>
           )}
           {block.content && (
-            <div className="prose prose-muted mt-4">
+            <Prose className="mt-4">
               <RichText data={block.content} />
-            </div>
+            </Prose>
           )}
         </div>
         {media?.url && (

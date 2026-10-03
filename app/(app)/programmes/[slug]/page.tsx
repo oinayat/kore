@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { PageAtmosphere } from "@/components/page-atmosphere";
 import { PageIntro } from "@/components/page-intro";
+import { Prose } from "@/components/prose";
 import { Reveal } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -232,9 +233,9 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
                 <h2 className="text-2xl font-bold uppercase tracking-tight md:text-3xl">
                   About this programme
                 </h2>
-                <div className="prose prose-muted mt-5">
+                <Prose className="mt-5">
                   <RichText data={detail.description} />
-                </div>
+                </Prose>
               </Reveal>
             </div>
           )}
