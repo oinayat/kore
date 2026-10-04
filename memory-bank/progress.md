@@ -2,13 +2,13 @@
 
 ## Current Phase
 
-**Phase 4B — Infrastructure & Polish**
+**Phase 4C — Documentation & Demo**
 
 ## Completed
 
 - Foundation: Next.js/Payload/Stripe/Mux architecture, Husky/lint-staged, Memory Bank, canonical CMS routing, dev/prod DB separation.
 - CMS: Payload core model, page builder, Globals, nutrition guides, enquiries; shared `Eyebrow`/`SectionHeading` with `accentWord`.
-- Marketing sections as admin-driven CMS blocks matching reference designs (hero, programme grid, CTA, FAQ, testimonials, nutrition, outcomes, marquee).
+- Marketing sections as admin-driven CMS blocks matching reference designs (hero, programme grid, CTA, FAQ, testimonials, nutrition, outcomes, marquee); the CTA banner carries no hardcoded uneditable offer copy.
 - Auth: roles, dashboard protection, login/signup forms with client-side Zod validation.
 - Billing: Stripe checkout/webhook, minor-unit cents end-to-end via `lib/currency.ts`, entitlements + Resend confirmation email; live-verified.
 - Programmes: price-0 accessible end to end via `hasProgrammeEntitlement`; member workout pages with per-programme progress through one entitlement re-verifying server action.
@@ -31,8 +31,6 @@ Size tags: S = under an hour, M = half a day, L = multi-day.
 
 ### Tier 0 — before demo recording
 
-- CTA banner badge advertises a "14-day free trial · No credit card" this product does not have, and it is not editable — `features/pages/components/blocks/cta-banner.tsx:44` (S)
-- Seed comment claims the dashboard shows an order history; no customer-facing purchase history exists — `scripts/seed/data/purchases.ts:7` (S)
 - Verify in `DEMO_MODE` that a customer opening a programme with no progress row does not error — `features/programmes/lib/progress.ts:253` (S)
 
 ### Tier 1 — product gaps
