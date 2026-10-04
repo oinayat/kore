@@ -3,8 +3,9 @@
  *
  * Runtime purchases are created exclusively by the Stripe webhook; seeding
  * them directly is the explicitly-flagged demo exception so customer accounts
- * have entitlements (and the dashboard shows a realistic order history)
- * without running real checkouts.
+ * carry entitlements (and staff can view purchase records in the admin)
+ * without running real checkouts. There is no customer-facing purchase
+ * history UI.
  *
  * `amount` is intentionally omitted here — the seeder takes it from the
  * programme price (already in minor units/US cents) so the two can never

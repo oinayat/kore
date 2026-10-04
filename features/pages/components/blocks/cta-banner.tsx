@@ -12,9 +12,9 @@ type CTABannerProps = {
 
 /**
  * Full-width call-to-action banner with a heading, description, and a single
- * action link. Matches the Kore brand CTA design: a primary (volt) card with
- * a decorative brand mark, eyebrow badge, and arrow action link. Content stays
- * admin-driven via the CTABannerBlock fields.
+ * action link. Matches the Kore brand CTA design: a primary (volt) card with a
+ * decorative brand mark and arrow action link. Content stays admin-driven via
+ * the CTABannerBlock fields.
  */
 export default async function CTABanner({ block }: CTABannerProps) {
   const href = await resolveHref(block.link);
@@ -36,16 +36,8 @@ export default async function CTABanner({ block }: CTABannerProps) {
           />
 
           <div className="relative max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-primary-foreground/70">
-              <span
-                className="size-1.5 animate-pulse rounded-full bg-primary-foreground"
-                aria-hidden="true"
-              />
-              14-day free trial · No credit card
-            </div>
-
             <Reveal delay={90}>
-              <h2 className="mt-7 text-[clamp(2.8rem,7vw,5.5rem)] font-black uppercase leading-[0.9] tracking-[-0.02em]">
+              <h2 className="text-[clamp(2.8rem,7vw,5.5rem)] font-black uppercase leading-[0.9] tracking-[-0.02em]">
                 {accentWord(block.heading, block.accentWord)}
               </h2>
             </Reveal>
