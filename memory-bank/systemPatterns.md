@@ -22,7 +22,7 @@
 - Public content collections use the shared `publicRead` access helper (in `cms/access/`): the public sees only docs with `_status: "published"`, staff see everything. Reuse this helper rather than reimplementing per-collection.
 - Local API calls that serve public traffic must read published explicitly: `draft: false` (main table, which Payload keeps at the last published state) plus an explicit `_status: { equals: "published" }` filter. The Local API bypasses access control by default (`overrideAccess: true`), so `publicRead` cannot be relied on. This applies to member surfaces too, not only the public site.
 - Never read with `draft: true` on a public path: `queryDrafts` matches the _latest_ version, so a page with newer drafts saved returns nothing (`draft: true` + published filter) or the draft itself (no filter).
-- Drafts are never rendered on public paths — publishing makes content live. Draft reads are staff-only: video preview (`features/video/lib/playback.ts`) and Live Preview (below).
+- Draft reads are staff-only: video preview (`features/video/lib/playback.ts`) and Live Preview (below).
 - CMS-driven public routes declare `export const dynamic = "force-dynamic"` so publishing shows up immediately; Next 16 Cache Components are not enabled.
 - Header and Footer nav links resolve through one shared `resolveNavLinks` helper; unresolvable targets are dropped, never rendered as `#`.
 - Nav globals read at `depth: 1`, so their page relationships arrive expanded; the bare-id branch covers pages with no published row.
@@ -37,7 +37,7 @@
 - `features/pages/components/cms-page.tsx` reads drafts only when `draftMode().isEnabled` AND the user is staff; the public path keeps `draft: false` + explicit `_status: "published"`.
 - `<RefreshRouteOnSave>` (client) calls `router.refresh()` on each autosave; `DraftPreviewBanner` shows preview state with an Exit link to `/api/exit-preview` — both render only in preview.
 - Nested block data (programmes, FAQs, testimonials, globals) stays published-only in preview — only the page document's own draft is previewed.
-- Server-side preview updates only on save/autosave (not per keystroke), so it feels slower than client-side preview by design; Payload's recommended lever is autosave — `Pages` uses `versions.drafts.autosave.interval: 375` (Payload's documented example).
+- Responsiveness comes from autosave — `Pages` uses `versions.drafts.autosave.interval: 375` (Payload's documented example) — not from per-keystroke refresh.
 - Guardrail: if `use cache`/Cache Components are ever enabled, draft mode must stay outside any cache scope.
 
 ## Authentication
@@ -135,6 +135,20 @@
 - No `proxy.ts` write guard: the proxy is an optimistic edge check, not an authorization layer.
 - Seed forces `DEMO_MODE=false` so the throwaway demo DB can be written.
 - Both flags are read at runtime; `NEXT_PUBLIC_DEMO_MODE` is inlined into client bundles, so changing it requires a rebuild.
+
+## Intentional behaviours (not bugs)
+
+Deliberate decisions that read like defects. Do not "fix" one without an explicit decision.
+
+- Free programmes (`price <= 0`) are listed for every signed-in customer on the dashboard — `getAccessibleProgrammes` merges purchases with open programmes, because a free programme is entitled without a purchase record.
+- Staff (admin/coach) can play draft/unpublished workout videos — the coach must be able to verify a replacement before publishing it.
+- Draft saves write version rows; only publishing writes the main table, so an unpublished draft never changes what the public sees.
+- Live Preview still works in demo mode — `/api/preview` carries no demo check, and nothing can be saved there anyway.
+- Opening a programme creates its `programme-progress` row on first view (`getOrCreateProgressIds`), so the record exists before the first completion write.
+- `/home` redirects to `/`, keeping one canonical homepage URL.
+- Unauthorised programme access returns 404, not 403 — an unentitled visitor must not learn the programme exists.
+- Workout completion is one-way; there is no "mark incomplete".
+- Live Preview updates after a pause rather than per keystroke — the server-side path trades immediacy for the draft-mode security boundary in `app/api/preview`.
 
 ## Rules
 
