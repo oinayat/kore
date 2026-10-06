@@ -707,6 +707,7 @@ async function seed() {
         {
           blockType: "hero",
           heading: "Train With Purpose. Live With Confidence.",
+          accentWord: "With Confidence.",
           subtitle:
             "Kore designed for those who refuse to settle. Custom training, precision nutrition, and unwavering support to unlock your true potential.",
           backgroundImage: mediaId("homepageHero"),
