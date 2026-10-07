@@ -39,13 +39,6 @@ export const link: Field = {
         description: "The page to link to (internal links only).",
         condition: (_data, siblingData) => siblingData?.type === "internal",
       },
-      validate: (
-        value: unknown,
-        options: { siblingData?: Record<string, unknown> },
-      ) =>
-        options.siblingData?.type === "internal" && !value
-          ? "Select a page for internal links."
-          : true,
     },
     {
       name: "route",
@@ -61,13 +54,6 @@ export const link: Field = {
         { label: "/login", value: "/login" },
         { label: "/signup", value: "/signup" },
       ],
-      validate: (
-        value: unknown,
-        options: { siblingData?: Record<string, unknown> },
-      ) =>
-        options.siblingData?.type === "route" && !value
-          ? "Select a site route for route links."
-          : true,
     },
     {
       name: "url",
@@ -77,13 +63,6 @@ export const link: Field = {
           "Full external URL, e.g. https://example.com (external links only).",
         condition: (_data, siblingData) => siblingData?.type === "external",
       },
-      validate: (
-        value: unknown,
-        options: { siblingData?: Record<string, unknown> },
-      ) =>
-        options.siblingData?.type === "external" && !value
-          ? "Enter a URL for external links."
-          : true,
     },
   ],
 };
