@@ -34,14 +34,14 @@ export const seedVideosData: SeedVideoSeed[] = [
     file: "367684_small.mp4",
     label: "seed video 1",
     marker: "kore-seed-video-1",
-    assetId: "pPgbq5TtHnYJhGjtLpwtT100sqtYiiPp2wLM01neGc1Fk",
-    playbackId: "O9ad3rR00lgFGRp8aIS5GfwugMKfTr3s8leAnH9oTXLU",
+    assetId: "N5yY4Q01oKilVVMlCyhp5q4s3jD949P5aWqrSHcNdhmY",
+    playbackId: "ACg42ziu9c9U00vLt8WyWOGUugytdd6fUfdZLDA5eiQs",
   },
   {
     file: "no-copyright-hd_1920_1080_60fps.mp4",
     label: "seed video 2",
     marker: "kore-seed-video-2",
-    assetId: "koqTRgf02hobKATOIgybFodoaRLsng6v3fGI00SSdtOzw",
-    playbackId: "VS5ViunzPVJ8hXqqQ7EfAA7pMcBUB9mughmTNm31oRE",
+    assetId: "EcP3ojWgPYIogtzt02q00z6AE4H7RIryaHrGZV43G2B1k",
+    playbackId: "Mk02TIhYcr01018xzy3iZwvDaEEQ02tkjto02AyVkARbNAso",
   },
 ];
