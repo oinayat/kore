@@ -467,7 +467,7 @@ async function seed() {
         {
           blockType: "ctaBanner",
           heading: "Train with me",
-          accentWord: "me",
+          // accentWord: "me",//bug in usage bg
           description:
             "Not sure which programme fits? Send a message and we'll work it out together.",
           link: {
