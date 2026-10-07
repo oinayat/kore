@@ -135,6 +135,22 @@ describe("resolveHref", () => {
     ).resolves.toBe("https://example.com");
   });
 
+  it("resolves a code-driven site route without querying", async () => {
+    await expect(
+      resolveHref({ type: "route", route: "/programmes" } as BlockLink),
+    ).resolves.toBe("/programmes");
+    expect(mockedGetPayload).not.toHaveBeenCalled();
+  });
+
+  it("returns null when a route link has no route selected", async () => {
+    await expect(
+      resolveHref({ type: "route", route: null } as BlockLink),
+    ).resolves.toBeNull();
+    await expect(
+      resolveHref({ type: "route" } as BlockLink),
+    ).resolves.toBeNull();
+  });
+
   it("resolves an already-expanded internal page without querying", async () => {
     await expect(
       resolveHref({

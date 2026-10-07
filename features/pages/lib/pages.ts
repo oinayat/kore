@@ -116,8 +116,9 @@ export async function getPublishedNutritionGuideBySlug(
 }
 
 export type BlockLink = {
-  type?: ("internal" | "external") | null;
+  type?: ("internal" | "route" | "external") | null;
   page?: (number | Page) | null;
+  route?: string | null;
   url?: string | null;
   label?: string | null;
 };
@@ -236,6 +237,13 @@ export async function resolveHref(
 
   if (link.type === "external") {
     return link.url || null;
+  }
+
+  // Code-driven Next route (e.g. /programmes) — no CMS Page involved, so
+  // there is nothing to look up. The field is a select of known routes, so
+  // the value is safe to return verbatim.
+  if (link.type === "route") {
+    return link.route || null;
   }
 
   const page = link.page;

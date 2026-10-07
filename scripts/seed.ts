@@ -713,8 +713,8 @@ async function seed() {
           backgroundImage: mediaId("homepageHero"),
           link: {
             label: "Find your programme",
-            type: "internal",
-            page: contactPage.id,
+            type: "route",
+            route: "/programmes",
           },
         },
         {

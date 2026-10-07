@@ -24,6 +24,7 @@
 - Interior page headers: shared `pageHeader` block + `PageIntro`/`PageAtmosphere`/`Breadcrumb` across CMS pages, `/nutrition/[slug]` and both `/programmes` routes — left-aligned, Hero display language (systemPatterns).
 - Marketing copy is single-coach throughout, seeded for about/terms/privacy; legal content is ordinary admin-editable `richText`, not code (systemPatterns).
 - Enquiries: the admin's `showProgrammeField` toggle now drives a real dropdown of published programmes, persisted to `Enquiries.interestedIn`.
+- Block `link` field gained a `route` type (select of code-driven routes) with sibling-validated targets; the homepage hero CTA now goes to `/programmes`.
 
 ## Backlog
 
@@ -45,7 +46,6 @@ Size tags: S = under an hour, M = half a day, L = multi-day.
 
 - Hero stat figures and the trust-bar review claims are hardcoded in components, not admin-editable — `features/pages/components/hero/hero-stats.tsx:4`, `components/trust.tsx` (S-M)
 - SEO is limited to the page `title`; no description, OG image, canonical or structured data — `features/pages/components/cms-page.tsx:76` (M)
-- The block `link` field can only target CMS Pages, so no CTA can reach the code-driven `/programmes` route — `cms/blocks/fields/link.ts:29` (M)
 
 ### Tier 3 — low
 

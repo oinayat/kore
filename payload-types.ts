@@ -687,11 +687,15 @@ export interface HeroBlock {
      * The button or link text.
      */
     label?: string | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'route' | 'external') | null;
     /**
      * The page to link to (internal links only).
      */
     page?: (number | null) | Page;
+    /**
+     * A code-driven app route, e.g. /programmes or /dashboard. Pick from the list of known routes.
+     */
+    route?: ('/programmes' | '/dashboard' | '/login' | '/signup') | null;
     /**
      * Full external URL, e.g. https://example.com (external links only).
      */
@@ -732,11 +736,15 @@ export interface PageHeaderBlock {
      * The button or link text.
      */
     label?: string | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'route' | 'external') | null;
     /**
      * The page to link to (internal links only).
      */
     page?: (number | null) | Page;
+    /**
+     * A code-driven app route, e.g. /programmes or /dashboard. Pick from the list of known routes.
+     */
+    route?: ('/programmes' | '/dashboard' | '/login' | '/signup') | null;
     /**
      * Full external URL, e.g. https://example.com (external links only).
      */
@@ -939,11 +947,15 @@ export interface OutcomesBlock {
      * The button or link text.
      */
     label?: string | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'route' | 'external') | null;
     /**
      * The page to link to (internal links only).
      */
     page?: (number | null) | Page;
+    /**
+     * A code-driven app route, e.g. /programmes or /dashboard. Pick from the list of known routes.
+     */
+    route?: ('/programmes' | '/dashboard' | '/login' | '/signup') | null;
     /**
      * Full external URL, e.g. https://example.com (external links only).
      */
@@ -1003,11 +1015,15 @@ export interface TestimonialGridBlock {
      * The button or link text.
      */
     label?: string | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'route' | 'external') | null;
     /**
      * The page to link to (internal links only).
      */
     page?: (number | null) | Page;
+    /**
+     * A code-driven app route, e.g. /programmes or /dashboard. Pick from the list of known routes.
+     */
+    route?: ('/programmes' | '/dashboard' | '/login' | '/signup') | null;
     /**
      * Full external URL, e.g. https://example.com (external links only).
      */
@@ -1036,11 +1052,15 @@ export interface FaqAccordionBlock {
      * The button or link text.
      */
     label?: string | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'route' | 'external') | null;
     /**
      * The page to link to (internal links only).
      */
     page?: (number | null) | Page;
+    /**
+     * A code-driven app route, e.g. /programmes or /dashboard. Pick from the list of known routes.
+     */
+    route?: ('/programmes' | '/dashboard' | '/login' | '/signup') | null;
     /**
      * Full external URL, e.g. https://example.com (external links only).
      */
@@ -1066,11 +1086,15 @@ export interface CTABannerBlock {
      * The button or link text.
      */
     label?: string | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'route' | 'external') | null;
     /**
      * The page to link to (internal links only).
      */
     page?: (number | null) | Page;
+    /**
+     * A code-driven app route, e.g. /programmes or /dashboard. Pick from the list of known routes.
+     */
+    route?: ('/programmes' | '/dashboard' | '/login' | '/signup') | null;
     /**
      * Full external URL, e.g. https://example.com (external links only).
      */
@@ -1540,6 +1564,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         page?: T;
+        route?: T;
         url?: T;
       };
   backgroundImage?: T;
@@ -1562,6 +1587,7 @@ export interface PageHeaderBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         page?: T;
+        route?: T;
         url?: T;
       };
   id?: T;
@@ -1685,6 +1711,7 @@ export interface OutcomesBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         page?: T;
+        route?: T;
         url?: T;
       };
   outcomes?:
@@ -1723,6 +1750,7 @@ export interface TestimonialGridBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         page?: T;
+        route?: T;
         url?: T;
       };
   id?: T;
@@ -1742,6 +1770,7 @@ export interface FaqAccordionBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         page?: T;
+        route?: T;
         url?: T;
       };
   id?: T;
@@ -1761,6 +1790,7 @@ export interface CTABannerBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         page?: T;
+        route?: T;
         url?: T;
       };
   id?: T;
