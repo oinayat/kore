@@ -23,7 +23,7 @@
 - Local API calls that serve public traffic must read published explicitly: `draft: false` (main table, which Payload keeps at the last published state) plus an explicit `_status: { equals: "published" }` filter. The Local API bypasses access control by default (`overrideAccess: true`), so `publicRead` cannot be relied on. This applies to member surfaces too, not only the public site.
 - Never read with `draft: true` on a public path: `queryDrafts` matches the _latest_ version, so a page with newer drafts saved returns nothing (`draft: true` + published filter) or the draft itself (no filter).
 - Draft reads are staff-only: video preview (`features/video/lib/playback.ts`) and Live Preview (below).
-- CMS-driven public routes declare `export const dynamic = "force-dynamic"` so publishing shows up immediately; Next 16 Cache Components are not enabled.
+- CMS-driven public routes declare `export const dynamic = "force-dynamic"` for immediate publish visibility; Next 16 Cache Components not enabled. Caching deliberately avoided — freshness prioritized over per-request CPU economy on Vercel Fluid compute.
 - Header and Footer nav links resolve through one shared `resolveNavLinks` helper; unresolvable targets are dropped, never rendered as `#`.
 - Nav globals read at `depth: 1`, so their page relationships arrive expanded; the bare-id branch covers pages with no published row.
 - Avoid creating separate collections when content belongs naturally inside its parent document.
