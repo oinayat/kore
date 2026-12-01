@@ -4,7 +4,7 @@
 
 Built for independent coaches and trainers who sell programmes online.
 
-[▶ Watch the demo video](#) · [Live demo](https://demo-kore.vercel.app) · [Take the tour](#tour-the-product)
+[▶ Watch the demo video](docs/demo/Kore-demo.mp4) · [Live demo](https://demo-kore.vercel.app) · [Take the tour](#tour-the-product)
 
 ![The Kore homepage](docs/images/hero.webp)
 
